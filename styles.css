@@ -32,10 +32,13 @@ body {
 
 /* Header */
 .site-header {
-  background: var(--green);
+  background:
+    linear-gradient(90deg, rgba(20, 51, 38, 0.88) 0%, rgba(27, 67, 50, 0.62) 55%, rgba(20, 51, 38, 0.78) 100%),
+    url("assets/hero-banner.jpg") center / cover no-repeat;
   color: #fff;
-  padding: 20px 0;
+  padding: 36px 0;
   margin-bottom: 24px;
+  border-bottom: 4px solid var(--accent);
 }
 
 .header-inner {
@@ -90,9 +93,30 @@ body {
   background: var(--surface);
   border: 2px solid var(--green);
   border-radius: var(--radius);
-  padding: 22px;
+  overflow: hidden;
   box-shadow: var(--shadow);
   margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+}
+
+.hero-body {
+  padding: 22px;
+}
+
+.hero-art {
+  background: url("assets/vol1-pentateuch.jpg") center / cover no-repeat;
+  min-height: 200px;
+}
+
+@media (max-width: 720px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+  .hero-art {
+    order: -1;
+    min-height: 160px;
+  }
 }
 
 .hero-badge {

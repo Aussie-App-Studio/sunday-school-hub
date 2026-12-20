@@ -63,15 +63,18 @@
     const next = getNextLesson();
     if (!next) return;
     upNextEl.innerHTML = `
-      <span class="hero-badge">Up Next &bull; ${formatDate(next.date)}</span>
-      <h2 class="hero-title">Story ${next.story}: ${next.title}</h2>
-      <p class="hero-meta">${next.passage} &bull; Term ${next.term}, Week ${next.week} &bull; ${next.volume}</p>
-      <div class="teachers" style="margin-bottom: 14px;">
-        ${renderTeacherChips(next.teachers)}
+      <div class="hero-body">
+        <span class="hero-badge">Up Next &bull; ${formatDate(next.date)}</span>
+        <h2 class="hero-title">Story ${next.story}: ${next.title}</h2>
+        <p class="hero-meta">${next.passage} &bull; Term ${next.term}, Week ${next.week} &bull; ${next.volume}</p>
+        <div class="teachers" style="margin-bottom: 14px;">
+          ${renderTeacherChips(next.teachers)}
+        </div>
+        <div class="actions">
+          ${renderActionButtons(next)}
+        </div>
       </div>
-      <div class="actions">
-        ${renderActionButtons(next)}
-      </div>
+      <div class="hero-art" role="img" aria-label="Storybook illustration for Volume 1: Pentateuch"></div>
     `;
   }
 
