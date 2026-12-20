@@ -4,14 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sunday School Hub — The Biggest Story</title>
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <div>
-        <p class="eyebrow" id="church-name">Sunday School Hub</p>
-        <h1>The Biggest Story</h1>
+      <div class="header-top-row">
+        <div>
+          <p class="eyebrow" id="church-name">HopeCCC Sunday School</p>
+          <h1>The Biggest Story</h1>
+        </div>
+        <button type="button" class="scheduler-trigger mobile-only" id="open-scheduler-btn-mobile" aria-haspopup="dialog" title="Open Scheduler">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Scheduler</span>
+        </button>
       </div>
       <div class="header-actions">
         <div class="age-toggle" role="group" aria-label="Age group filter">
@@ -19,8 +25,8 @@
           <button type="button" class="toggle-btn" data-age="k2" aria-pressed="false">G1–2</button>
           <button type="button" class="toggle-btn" data-age="36" aria-pressed="false">G3–6</button>
         </div>
-        <button type="button" class="scheduler-trigger" id="open-scheduler-btn" aria-haspopup="dialog" title="Manage term dates, blockouts &amp; teacher roster">
-          <span aria-hidden="true">&#128197;</span>
+        <button type="button" class="scheduler-trigger desktop-only" id="open-scheduler-btn" aria-haspopup="dialog" title="Manage term dates, blockouts &amp; teacher roster">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <span>Scheduler</span>
           <span class="draft-dot" id="draft-dot" hidden title="Unsaved local schedule changes"></span>
         </button>
@@ -32,30 +38,35 @@
     <!-- Next Sunday Hero -->
     <section id="up-next-section" class="hero-card" aria-live="polite"></section>
 
-    <!-- Controls -->
+    <!-- Navigation & Search -->
     <section class="controls">
-      <div class="term-tabs" role="tablist" aria-label="Filter by schedule or biblical section">
-        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-vol="schedule">Schedule</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Vol 1: Pentateuch">Pentateuch</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Vol 2: History">History</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Vol 3: Poetry & Prophets">Poetry &amp; Prophets</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Vol 4: Gospels">Gospels</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Vol 5: Acts, Epistles & Revelation">Acts–Revelation</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Special" title="Easter &amp; Christmas Special Stories">Special</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="all">All</button>
-      </div>
-      <div class="toolbar-row">
-        <div class="search-wrap">
-          <input
-            type="search"
-            id="search-input"
-            placeholder="Search story, passage, or teacher..."
-            aria-label="Search lessons"
-          />
+      <div class="nav-bar">
+        <div class="tabs-scroll-wrap">
+          <div class="term-tabs" role="tablist" aria-label="Filter by schedule or biblical section">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-vol="schedule">Schedule</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Vol 1: Pentateuch">Pentateuch</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Vol 2: History">History</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Vol 3: Poetry & Prophets">Poetry &amp; Prophets</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Vol 4: Gospels">Gospels</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Vol 5: Acts, Epistles & Revelation">Acts–Revelation</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="Special" title="Easter &amp; Christmas Special Stories">Special</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vol="all">All</button>
+          </div>
         </div>
-        <div class="view-toggle" id="view-toggle" role="group" aria-label="View mode">
-          <button type="button" class="view-btn active" data-view="grid" aria-pressed="true">Grid</button>
-          <button type="button" class="view-btn" data-view="legacy" aria-pressed="false">Legacy</button>
+        <div class="nav-tools">
+          <div class="search-wrap">
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search story, passage, or teacher..."
+              aria-label="Search lessons"
+            />
+          </div>
+          <div class="view-toggle" id="view-toggle" role="group" aria-label="View mode">
+            <button type="button" class="view-btn active" data-view="grid" aria-pressed="true">Grid</button>
+            <button type="button" class="view-btn" data-view="legacy" aria-pressed="false">Detailed</button>
+          </div>
         </div>
       </div>
     </section>
@@ -69,7 +80,7 @@
       <p>
         Curriculum: <strong>The Biggest Story</strong> (Crossway) &bull;
         <a href="https://www.thebiggeststory.com/printables/" target="_blank" rel="noopener">Official Printables</a> &bull;
-        <button type="button" class="footer-link-btn" id="footer-scheduler-btn">Manage Schedule</button>
+        <button type="button" class="footer-link-btn" id="footer-scheduler-btn">Scheduler</button>
         <span id="signout-wrap" hidden> &bull; <button type="button" class="footer-link-btn" id="signout-btn">Lock / Sign Out</button></span>
       </p>
     </div>
@@ -83,22 +94,22 @@
     </div>
   </div>
 
-  <!-- Visual Scheduler & Blockout Manager Modal -->
+  <!-- Visual Scheduler Modal -->
   <div id="scheduler-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="scheduler-title">
     <div class="modal-card scheduler-card">
       <div class="scheduler-header">
         <div>
           <div class="scheduler-title-row">
-            <h2 id="scheduler-title">Schedule &amp; Blockout Manager</h2>
+            <h2 id="scheduler-title">Scheduler</h2>
             <span class="live-sync-pill" id="live-sync-pill" hidden>&#9679; Live Sync On</span>
           </div>
-          <p class="scheduler-sub">Block out school holidays or special Sundays — all curriculum stories shift automatically.</p>
+          <p class="scheduler-sub">Manage holiday blockouts, special Sundays, and your teacher roster.</p>
         </div>
         <button type="button" class="modal-close scheduler-close" id="scheduler-close" aria-label="Close scheduler">&times;</button>
       </div>
 
       <div id="scheduler-draft-banner" class="draft-banner" hidden>
-        <span><strong>Local draft active:</strong> Changes preview live in your browser.</span>
+        <span><strong>Local preview mode:</strong> Changes are saved in this browser.</span>
         <div class="draft-banner-actions">
           <button type="button" class="btn btn-primary btn-sm" id="banner-download-btn">Download Backup</button>
           <button type="button" class="btn btn-sm" id="banner-reset-btn">Discard Draft</button>
@@ -108,6 +119,7 @@
       <div class="scheduler-tabs" role="tablist" aria-label="Scheduler sections">
         <button type="button" class="sched-tab-btn active" role="tab" aria-selected="true" data-sched-tab="timeline">Sundays &amp; Blockouts</button>
         <button type="button" class="sched-tab-btn" role="tab" aria-selected="false" data-sched-tab="teachers">Teacher Roster</button>
+        <button type="button" class="sched-tab-btn" role="tab" aria-selected="false" data-sched-tab="settings">Settings</button>
       </div>
 
       <div id="scheduler-body" class="scheduler-body"></div>
@@ -125,8 +137,8 @@
   <!-- Toast notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="schedule.js?v=18"></script>
-  <script src="schedule-config.js?v=18"></script>
-  <script src="app.js?v=18"></script>
+  <script src="schedule.js?v=19"></script>
+  <script src="schedule-config.js?v=19"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

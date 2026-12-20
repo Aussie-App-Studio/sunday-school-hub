@@ -69,6 +69,19 @@
   let currentModalStory = null;
   let toastTimer = null;
 
+  const ICONS = {
+    play: `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+    book: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+    pdf: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+    copy: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+    print: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+    note: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+    edit: `<svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>`,
+    plus: `<svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+    check: `<svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+    external: `<svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+  };
+
   // DOM refs
   const churchEl = document.getElementById("church-name");
   const upNextEl = document.getElementById("up-next-section");
@@ -82,6 +95,7 @@
   const schedulerBody = document.getElementById("scheduler-body");
   const schedulerCloseBtn = document.getElementById("scheduler-close");
   const openSchedulerBtn = document.getElementById("open-scheduler-btn");
+  const openSchedulerBtnMobile = document.getElementById("open-scheduler-btn-mobile");
   const footerSchedulerBtn = document.getElementById("footer-scheduler-btn");
   const signoutWrap = document.getElementById("signout-wrap");
   const signoutBtn = document.getElementById("signout-btn");
@@ -603,20 +617,21 @@
     const makeChip = (groupKey, groupLabel) => {
       const name = (teachers && teachers[groupKey]) || "TBA";
       const isTba = name.toUpperCase() === "TBA";
+      const prefix = groupLabel ? `<strong>${groupLabel}:</strong> ` : "";
       if (!dateIso) {
-        return `<span class="teacher-chip${isTba ? " is-tba" : ""}"><strong>${groupLabel}:</strong> ${escapeHtml(name)}</span>`;
+        return `<span class="teacher-chip${isTba ? " is-tba" : ""}">${prefix}${escapeHtml(name)}</span>`;
       }
       const display = isTba
-        ? `+ Teacher`
-        : `${escapeHtml(name)} <span class="teacher-chip-edit" aria-hidden="true">&#9998;</span>`;
+        ? `${ICONS.plus}<span>${groupLabel ? `${groupLabel}: Assign` : "Assign teacher"}</span>`
+        : `${prefix}<span>${escapeHtml(name)}</span><span class="teacher-chip-edit" aria-hidden="true">${ICONS.edit}</span>`;
       const actionLabel = isTba
-        ? `Assign ${groupLabel} for ${formatDate(dateIso)}`
-        : `Change ${groupLabel} (${name}) for ${formatDate(dateIso)}`;
-      return `<button type="button" class="teacher-chip teacher-chip-btn${isTba ? " is-tba" : ""}" data-assign-date="${escapeHtml(dateIso)}" data-assign-group="${groupKey}" data-assign-title="${escapeHtml(storyTitle || "")}" aria-label="${escapeHtml(actionLabel)}"><strong>${groupLabel}:</strong> ${display}</button>`;
+        ? `Assign ${groupLabel || "teacher"} for ${formatDate(dateIso)}`
+        : `Change ${groupLabel || "teacher"} (${name}) for ${formatDate(dateIso)}`;
+      return `<button type="button" class="teacher-chip teacher-chip-btn${isTba ? " is-tba" : ""}" data-assign-date="${escapeHtml(dateIso)}" data-assign-group="${groupKey}" data-assign-title="${escapeHtml(storyTitle || "")}" aria-label="${escapeHtml(actionLabel)}">${display}</button>`;
     };
 
     if (!isSplitMode()) {
-      chips.push(makeChip("all", "Teacher"));
+      chips.push(makeChip("all", ""));
     } else {
       if (activeAge === "all" || activeAge === "k2") chips.push(makeChip("k2", "G1–2"));
       if (activeAge === "all" || activeAge === "36") chips.push(makeChip("36", "G3–6"));
@@ -763,39 +778,53 @@
     const officialUrl =
       lesson.officialUrl || `https://www.thebiggeststory.com/lesson/${lesson.story}/`;
     const videoUrl = getVideoUrl(lesson);
-    const localFiles = normalizeFiles(lesson.files);
-    const fileButtons = localFiles
-      .map(
-        (f) =>
-          `<a class="btn btn-accent" href="${f.path}" target="_blank" rel="noopener">${escapeHtml(formatAgeLabel(f.label))}</a>`
-      )
-      .join("");
 
     const videoBtn =
       opts.inlinePlay && lesson.youtubeId
-        ? `<button type="button" class="btn" id="modal-play-inline-btn">&#9654; Play Video Here</button>
-           <a class="btn" href="${videoUrl}" target="_blank" rel="noopener">YouTube &#8599;</a>`
-        : `<a class="btn" href="${videoUrl}" target="_blank" rel="noopener">&#9654; Watch Video</a>`;
+        ? `<button type="button" class="btn" id="modal-play-inline-btn">${ICONS.play} Play Video</button>`
+        : `<a class="btn" href="${videoUrl}" target="_blank" rel="noopener">${ICONS.play} Watch Video</a>`;
+
+    const ytLink =
+      opts.inlinePlay && lesson.youtubeId
+        ? `<a class="text-link" href="${videoUrl}" target="_blank" rel="noopener" style="margin-left:auto;">YouTube ${ICONS.external}</a>`
+        : "";
 
     return `
-      <a class="btn btn-primary" href="${officialUrl}" target="_blank" rel="noopener">Open Lesson</a>
+      <a class="btn btn-primary" href="${officialUrl}" target="_blank" rel="noopener">${ICONS.book} Open Lesson</a>
       ${videoBtn}
-      ${fileButtons}
+      ${ytLink}
+    `;
+  }
+
+  function renderPrintablesBlock(lesson) {
+    const localFiles = normalizeFiles(lesson.files);
+    if (!localFiles.length) return "";
+    const links = localFiles
+      .map(
+        (f) =>
+          `<a class="printable-link" href="${f.path}" target="_blank" rel="noopener">${ICONS.pdf}<span>${escapeHtml(formatAgeLabel(f.label))}</span></a>`
+      )
+      .join("");
+    return `
+      <div class="printables-block">
+        <div class="printables-label">Printables (PDF)</div>
+        <div class="printables-grid">${links}</div>
+      </div>
     `;
   }
 
   function renderExtras(lesson) {
     if (!lesson.extras || !lesson.extras.length) return "";
-    const btns = lesson.extras
+    const links = lesson.extras
       .map(
         (e) =>
-          `<a class="btn" href="${e.path}" target="_blank" rel="noopener">${escapeHtml(e.label)}</a>`
+          `<a class="printable-link" href="${e.path}" target="_blank" rel="noopener">${ICONS.pdf}<span>${escapeHtml(e.label)}</span></a>`
       )
       .join("");
     return `
       <details class="extra-resources">
-        <summary>Extra resources (${lesson.extras.length})</summary>
-        <div class="actions" style="margin-top: 8px;">${btns}</div>
+        <summary>Extra classroom printables (${lesson.extras.length})</summary>
+        <div class="printables-grid" style="margin-top: 8px;">${links}</div>
       </details>
     `;
   }
@@ -810,28 +839,28 @@
     const note = getNoteForDate(nextTeaching.date);
 
     const noticeHtml = immediateBlockout
-      ? `<div class="hero-notice">&#9728; No Sunday School on ${formatDate(immediateBlockout.date)} (${escapeHtml(immediateBlockout.label)}) — next lesson:</div>`
+      ? `<div class="hero-notice">No Sunday School on ${formatDate(immediateBlockout.date)} (${escapeHtml(immediateBlockout.label)}) — next lesson:</div>`
       : "";
 
     upNextEl.innerHTML = `
       <div class="hero-body">
         ${noticeHtml}
-        <span class="hero-badge">Up Next &bull; ${formatDate(nextTeaching.date)}</span>
+        <div class="hero-top-meta">
+          <span class="hero-badge">Up Next &bull; ${formatDate(nextTeaching.date)}</span>
+          <div class="teachers">${renderTeacherChips(teachers, nextTeaching.date, `${formatStoryBadge(next.story)}: ${next.title}`)}</div>
+        </div>
         <h2 class="hero-title">${formatStoryPrefix(next.story)} ${escapeHtml(next.title)}</h2>
         <p class="hero-meta">${escapeHtml(next.passage)} &bull; ${escapeHtml(next.volume)}</p>
-        <div class="teachers" style="margin-bottom: ${note ? "8px" : "14px"};">
-          ${renderTeacherChips(teachers, nextTeaching.date, `${formatStoryBadge(next.story)}: ${next.title}`)}
-        </div>
-        ${note ? `<div class="sunday-note-badge" style="margin-bottom:14px;">&#128221; ${escapeHtml(note)}</div>` : ""}
+        ${note ? `<div class="sunday-note-badge">${ICONS.note} ${escapeHtml(note)}</div>` : ""}
         <div class="actions">
           ${renderActionButtons(next)}
         </div>
+        ${renderPrintablesBlock(next)}
       </div>
       ${
         next.youtubeId
-          ? `<button type="button" class="hero-art" id="hero-play-btn" aria-label="Open ${escapeHtml(formatStoryBadge(next.story))}: ${escapeHtml(next.title)} and play video">
+          ? `<button type="button" class="hero-art" id="hero-play-btn" aria-label="Open ${escapeHtml(formatStoryBadge(next.story))}: ${escapeHtml(next.title)}">
                <img ${getThumbAttrs(next.youtubeId, `${formatStoryBadge(next.story)}: ${next.title}`, false)} />
-               <span class="play-badge" aria-hidden="true">&#9654;</span>
              </button>`
           : ""
       }
@@ -839,7 +868,7 @@
 
     const heroPlayBtn = document.getElementById("hero-play-btn");
     if (heroPlayBtn) {
-      heroPlayBtn.addEventListener("click", () => openLessonModal(next.story, true));
+      heroPlayBtn.addEventListener("click", () => openLessonModal(next.story, false));
     }
     bindTeacherChipButtons(upNextEl);
   }
@@ -876,7 +905,6 @@
            </div>`
         : `<button type="button" class="card-thumb" id="modal-thumb-play" aria-label="Play video for ${escapeHtml(formatStoryBadge(l.story))}: ${escapeHtml(l.title)}">
              <img ${getThumbAttrs(l.youtubeId, `${formatStoryBadge(l.story)}: ${l.title}`, false)} />
-             <span class="play-badge" aria-hidden="true">&#9654;</span>
            </button>`
       : "";
 
@@ -892,27 +920,28 @@
         <div class="teachers">
           ${renderTeacherChips(teachers, scheduledDate, `${formatStoryBadge(l.story)}: ${l.title}`)}
         </div>
+        <div class="actions" style="align-items:center;">
+          ${renderActionButtons(l, { inlinePlay: true })}
+        </div>
+        ${renderPrintablesBlock(l)}
+        ${renderExtras(l)}
         ${
           scheduledDate
             ? `<form class="modal-note-box" id="modal-note-form">
-                 <label for="modal-note-input">&#128221; Sunday Note (e.g. prep reminders or room changes)</label>
+                 <label for="modal-note-input">${ICONS.note} Sunday Note</label>
                  <div class="modal-note-row">
-                   <input type="text" id="modal-note-input" placeholder="Add a quick note for this Sunday..." value="${escapeHtml(note)}" maxlength="240" />
-                   <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                   <input type="text" id="modal-note-input" placeholder="e.g. Bring scissors & glue, or room change..." value="${escapeHtml(note)}" maxlength="240" />
+                   <button type="submit" class="btn btn-sm" id="modal-note-save-btn" disabled>Save</button>
                  </div>
                </form>`
             : ""
         }
-        <div class="actions">
-          ${renderActionButtons(l, { inlinePlay: true })}
-        </div>
-        ${renderExtras(l)}
         <div class="modal-footer-bar">
           <div class="modal-nav-group">
             <button type="button" class="btn btn-sm" id="modal-prev-btn"${prevLesson ? "" : " disabled"}>&larr; Previous</button>
             <button type="button" class="btn btn-sm" id="modal-next-btn"${nextLessonNav ? "" : " disabled"}>Next &rarr;</button>
           </div>
-          <button type="button" class="btn btn-sm" id="modal-copy-link-btn">Copy Lesson Link</button>
+          <button type="button" class="btn btn-sm" id="modal-copy-link-btn">${ICONS.copy} Copy Link</button>
         </div>
       </div>
     `;
@@ -952,10 +981,19 @@
     }
 
     const noteForm = document.getElementById("modal-note-form");
+    const noteInput = document.getElementById("modal-note-input");
+    const noteSaveBtn = document.getElementById("modal-note-save-btn");
+    if (noteInput && noteSaveBtn) {
+      noteInput.addEventListener("input", () => {
+        const dirty = noteInput.value.trim() !== (note || "").trim();
+        noteSaveBtn.disabled = !dirty;
+        noteSaveBtn.classList.toggle("btn-primary", dirty);
+      });
+    }
     if (noteForm && scheduledDate) {
       noteForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const val = document.getElementById("modal-note-input").value;
+        const val = noteInput.value;
         setNoteForDate(scheduledDate, val);
         if (!ScheduleStore.isRemote()) {
           showToast(val.trim() ? "Sunday note saved!" : "Sunday note cleared.");
@@ -1116,33 +1154,30 @@
 
     const toolbarHtml = `
       <div class="schedule-toolbar">
-        <div class="schedule-toolbar-row">
-          <div class="schedule-filter-group">
-            <div class="view-toggle" role="group" aria-label="Jump to school term">
-              <button type="button" class="view-btn${scheduleTermFilter === "all" ? " active" : ""}" data-term="all">${scheduleScope === "upcoming" && scheduleYearFilter === "all" ? "Upcoming" : "All Terms"}</button>
-              <button type="button" class="view-btn${scheduleTermFilter === "1" ? " active" : ""}" data-term="1">Term 1</button>
-              <button type="button" class="view-btn${scheduleTermFilter === "2" ? " active" : ""}" data-term="2">Term 2</button>
-              <button type="button" class="view-btn${scheduleTermFilter === "3" ? " active" : ""}" data-term="3">Term 3</button>
-              <button type="button" class="view-btn${scheduleTermFilter === "4" ? " active" : ""}" data-term="4">Term 4</button>
-            </div>
-            ${
-              allYears.length > 1
-                ? `<select class="schedule-select" id="schedule-year-select" aria-label="Filter by year">
-                     <option value="all"${scheduleYearFilter === "all" ? " selected" : ""}>All Years</option>
-                     ${yearOptions}
-                   </select>`
-                : ""
-            }
-            <select class="schedule-select" id="schedule-teacher-select" aria-label="Filter by teacher">
-              <option value="all"${scheduleTeacherFilter === "all" ? " selected" : ""}>All Teachers</option>
-              ${teacherOptions}
-            </select>
+        <div class="schedule-filter-group">
+          <div class="view-toggle" role="group" aria-label="Jump to school term">
+            <button type="button" class="view-btn${scheduleTermFilter === "all" ? " active" : ""}" data-term="all">${scheduleScope === "upcoming" && scheduleYearFilter === "all" ? "Upcoming" : "All Terms"}</button>
+            <button type="button" class="view-btn${scheduleTermFilter === "1" ? " active" : ""}" data-term="1">Term 1</button>
+            <button type="button" class="view-btn${scheduleTermFilter === "2" ? " active" : ""}" data-term="2">Term 2</button>
+            <button type="button" class="view-btn${scheduleTermFilter === "3" ? " active" : ""}" data-term="3">Term 3</button>
+            <button type="button" class="view-btn${scheduleTermFilter === "4" ? " active" : ""}" data-term="4">Term 4</button>
           </div>
-          <div class="schedule-filter-group">
-            <button type="button" class="btn btn-sm" id="copy-whatsapp-btn">&#128203; Copy for WhatsApp</button>
-            <button type="button" class="btn btn-sm" id="print-roster-btn">&#128424; Print Roster</button>
-            <button type="button" class="btn btn-sm btn-primary" id="inline-open-scheduler-btn">&#128197; Edit Schedule</button>
-          </div>
+          ${
+            allYears.length > 1
+              ? `<select class="schedule-select" id="schedule-year-select" aria-label="Filter by year">
+                   <option value="all"${scheduleYearFilter === "all" ? " selected" : ""}>All Years</option>
+                   ${yearOptions}
+                 </select>`
+              : ""
+          }
+          <select class="schedule-select" id="schedule-teacher-select" aria-label="Filter by teacher">
+            <option value="all"${scheduleTeacherFilter === "all" ? " selected" : ""}>All Teachers</option>
+            ${teacherOptions}
+          </select>
+        </div>
+        <div class="schedule-filter-group">
+          <button type="button" class="btn btn-sm" id="copy-whatsapp-btn">${ICONS.copy} Copy for WhatsApp</button>
+          <button type="button" class="btn btn-sm" id="print-roster-btn">${ICONS.print} Print Roster</button>
         </div>
       </div>
     `;
@@ -1199,11 +1234,11 @@
             </div>
             <div class="schedule-info-col">
               <div class="schedule-info-title">
-                <span class="story-pill${isSpecial ? " special-pill" : ""}" style="margin-right:6px;">${escapeHtml(formatStoryBadge(l.story))}</span>
-                ${escapeHtml(l.title)}
+                <span class="story-pill${isSpecial ? " special-pill" : ""}">${escapeHtml(formatStoryBadge(l.story))}</span>
+                <span>${escapeHtml(l.title)}</span>
               </div>
               <div class="schedule-info-meta">${escapeHtml(l.passage)} &bull; ${escapeHtml(l.volume)}</div>
-              ${note ? `<div class="sunday-note-badge">&#128221; ${escapeHtml(note)}</div>` : ""}
+              ${note ? `<div class="sunday-note-badge">${ICONS.note} ${escapeHtml(note)}</div>` : ""}
             </div>
             <div class="schedule-teachers-col">
               ${renderTeacherChips(item.teachers, item.date, `${formatStoryBadge(l.story)}: ${l.title}`)}
@@ -1388,6 +1423,7 @@
                 <div class="actions">
                   ${renderActionButtons(l)}
                 </div>
+                ${renderPrintablesBlock(l)}
                 ${renderExtras(l)}
               </div>
             </div>
@@ -1551,9 +1587,18 @@
     }
   }
 
+  function isPresetApplied(presetList, existingList) {
+    const existingDates = new Set((existingList || []).map((item) => item.date));
+    return presetList.every((p) => existingDates.has(p.date));
+  }
+
   function renderScheduler() {
     if (activeSchedTab === "teachers") {
       renderSchedulerTeachersTab();
+      return;
+    }
+    if (activeSchedTab === "settings") {
+      renderSchedulerSettingsTab();
       return;
     }
 
@@ -1567,12 +1612,11 @@
         ? computedTimeline
         : computedTimeline.filter((i) => i.date.startsWith(schedYearFilter));
 
-    const storyOptions = regularLessons
-      .map(
-        (l) =>
-          `<option value="${l.story}"${Number(activeConfig.startStory) === l.story ? " selected" : ""}>Story ${l.story}: ${escapeHtml(l.title)}</option>`
-      )
-      .join("");
+    const nsw2027On = isPresetApplied(NSW_PRESETS["2027"], activeConfig.blockouts);
+    const nsw2028On = isPresetApplied(NSW_PRESETS["2028"], activeConfig.blockouts);
+    const easter2027On = isPresetApplied(SPECIAL_PRESETS.easter2027, activeConfig.specials);
+    const xmas2027On = isPresetApplied(SPECIAL_PRESETS.christmas2027, activeConfig.specials);
+    const hasHolidays = (activeConfig.blockouts || []).some((b) => b.type === "holiday");
 
     const teacherDatalist = `
       <datalist id="teachers-datalist">
@@ -1624,9 +1668,9 @@
             </select>
             ${
               isSplitMode()
-                ? `<input type="text" list="teachers-datalist" class="teacher-input" data-date="${item.date}" data-group="k2" value="${escapeHtml(k2Val)}" placeholder="G1–2 TBA" aria-label="G1–2 teacher for ${item.date}" />
-                   <input type="text" list="teachers-datalist" class="teacher-input" data-date="${item.date}" data-group="36" value="${escapeHtml(g36Val)}" placeholder="G3–6 TBA" aria-label="G3–6 teacher for ${item.date}" />`
-                : `<input type="text" list="teachers-datalist" class="teacher-input" style="grid-column: span 2;" data-date="${item.date}" data-group="all" value="${escapeHtml(allVal)}" placeholder="Teacher (G1–6) TBA" aria-label="Teacher for ${item.date}" />`
+                ? `<input type="text" list="teachers-datalist" class="teacher-input" data-date="${item.date}" data-group="k2" value="${escapeHtml(k2Val)}" placeholder="G1–2 teacher" aria-label="G1–2 teacher for ${item.date}" />
+                   <input type="text" list="teachers-datalist" class="teacher-input" data-date="${item.date}" data-group="36" value="${escapeHtml(g36Val)}" placeholder="G3–6 teacher" aria-label="G3–6 teacher for ${item.date}" />`
+                : `<input type="text" list="teachers-datalist" class="teacher-input" style="grid-column: span 2;" data-date="${item.date}" data-group="all" value="${escapeHtml(allVal)}" placeholder="Assign teacher" aria-label="Teacher for ${item.date}" />`
             }
             <button type="button" class="btn btn-sm btn-amber" data-toggle-block="${item.date}">Block</button>
           </div>
@@ -1637,48 +1681,38 @@
     schedulerBody.innerHTML = `
       ${teacherDatalist}
       <div class="sched-panel">
-        <h3>1. Curriculum Start &amp; Quick Presets</h3>
-        <div class="sched-grid">
-          <label class="sched-field">
-            First Sunday
-            <input type="date" id="sched-start-date" value="${activeConfig.startDate}" />
-          </label>
-          <label class="sched-field" style="flex:1;min-width:220px;">
-            Starting Story
-            <select id="sched-start-story">${storyOptions}</select>
-          </label>
-        </div>
+        <h3>School Holidays &amp; Special Sundays</h3>
         <div class="preset-row">
-          <button type="button" class="btn btn-sm btn-amber" id="preset-nsw-2027">+ NSW 2027 Holidays</button>
-          <button type="button" class="btn btn-sm btn-amber" id="preset-nsw-2028">+ NSW 2028 Holidays</button>
-          <button type="button" class="btn btn-sm btn-accent" id="preset-easter-2027">+ Easter 2027</button>
-          <button type="button" class="btn btn-sm btn-accent" id="preset-xmas-2027">+ Christmas 2027</button>
-          <button type="button" class="btn btn-sm" id="preset-clear-holidays">Clear Holiday Blockouts</button>
+          <button type="button" class="btn btn-sm ${nsw2027On ? "btn-preset-active" : ""}" id="preset-nsw-2027">${nsw2027On ? ICONS.check : ICONS.plus} NSW 2027 Holidays</button>
+          <button type="button" class="btn btn-sm ${nsw2028On ? "btn-preset-active" : ""}" id="preset-nsw-2028">${nsw2028On ? ICONS.check : ICONS.plus} NSW 2028 Holidays</button>
+          <button type="button" class="btn btn-sm ${easter2027On ? "btn-preset-active" : ""}" id="preset-easter-2027">${easter2027On ? ICONS.check : ICONS.plus} Easter 2027</button>
+          <button type="button" class="btn btn-sm ${xmas2027On ? "btn-preset-active" : ""}" id="preset-xmas-2027">${xmas2027On ? ICONS.check : ICONS.plus} Christmas 2027</button>
+          ${hasHolidays ? `<button type="button" class="btn btn-sm btn-danger-ghost" id="preset-clear-holidays">Clear Holidays</button>` : ""}
         </div>
       </div>
 
       <div class="sched-panel">
-        <h3>2. Quick-Add Blockout Range (School Holidays, Church Camp, etc.)</h3>
+        <h3>Block Out Custom Dates (Church Camp, All-Age Service, etc.)</h3>
         <div class="sched-grid">
           <label class="sched-field">
             From Date
-            <input type="date" id="range-from" value="${activeConfig.startDate}" />
+            <input type="date" id="range-from" value="" />
           </label>
           <label class="sched-field">
             To Date
-            <input type="date" id="range-to" value="${addDays(activeConfig.startDate, 14)}" />
+            <input type="date" id="range-to" value="" />
           </label>
           <label class="sched-field" style="flex:1;min-width:180px;">
             Reason / Label
-            <input type="text" id="range-label" placeholder="e.g. School Holidays or Church Camp" value="School Holidays" />
+            <input type="text" id="range-label" placeholder="e.g. Church Camp or Combined Service" value="" />
           </label>
-          <button type="button" class="btn btn-primary" id="range-add-btn">+ Block Sundays</button>
+          <button type="button" class="btn btn-primary" id="range-add-btn">${ICONS.plus} Block Sundays</button>
         </div>
       </div>
 
       <div class="sched-panel" style="background:var(--surface);">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
-          <h3 style="margin:0;">3. Sunday-by-Sunday Timeline (${visibleRows.length} Sundays)</h3>
+          <h3 style="margin:0;">Sunday-by-Sunday Schedule (${visibleRows.length} Sundays)</h3>
           <div class="view-toggle" role="group" aria-label="Filter scheduler by year">
             <button type="button" class="view-btn${schedYearFilter === "all" ? " active" : ""}" data-sched-year="all">All</button>
             ${years
@@ -1693,23 +1727,6 @@
       </div>
     `;
 
-    // Bind scheduler timeline controls
-    document.getElementById("sched-start-date").addEventListener("change", (e) => {
-      const snapped = snapToSunday(e.target.value);
-      activeConfig.startDate = snapped;
-      saveDraft();
-      renderScheduler();
-      if (snapped !== e.target.value) {
-        showToast(`Snapped start date to Sunday (${formatDate(snapped, true)}).`);
-      }
-    });
-
-    document.getElementById("sched-start-story").addEventListener("change", (e) => {
-      activeConfig.startStory = Number(e.target.value) || 1;
-      saveDraft();
-      renderScheduler();
-    });
-
     document.getElementById("preset-nsw-2027").addEventListener("click", () => applyHolidayPreset("2027"));
     document.getElementById("preset-nsw-2028").addEventListener("click", () => applyHolidayPreset("2028"));
     document.getElementById("preset-easter-2027").addEventListener("click", () =>
@@ -1719,17 +1736,27 @@
       applySpecialPreset("christmas2027", "Christmas 2027")
     );
 
-    document.getElementById("preset-clear-holidays").addEventListener("click", () => {
-      activeConfig.blockouts = (activeConfig.blockouts || []).filter((b) => b.type !== "holiday");
-      saveDraft();
-      renderScheduler();
-      showToast("Cleared NSW holiday blockouts.");
-    });
+    const clearHolidaysBtn = document.getElementById("preset-clear-holidays");
+    if (clearHolidaysBtn) {
+      clearHolidaysBtn.addEventListener("click", () => {
+        if (!window.confirm("Remove all NSW school holiday blockouts? Custom blockouts will stay.")) {
+          return;
+        }
+        activeConfig.blockouts = (activeConfig.blockouts || []).filter((b) => b.type !== "holiday");
+        saveDraft("Cleared NSW holiday blockouts.");
+        renderScheduler();
+        if (!ScheduleStore.isRemote()) showToast("Cleared NSW holiday blockouts.");
+      });
+    }
 
     document.getElementById("range-add-btn").addEventListener("click", () => {
       const from = document.getElementById("range-from").value;
-      const to = document.getElementById("range-to").value;
+      const to = document.getElementById("range-to").value || from;
       const label = document.getElementById("range-label").value.trim() || "No Sunday School";
+      if (!from) {
+        showToast("Please pick a start date first.");
+        return;
+      }
       const sundays = getSundaysInRange(from, to);
       if (!sundays.length) {
         showToast("No Sundays found in that date range.");
@@ -1738,9 +1765,11 @@
       const map = new Map((activeConfig.blockouts || []).map((b) => [b.date, b]));
       sundays.forEach((d) => map.set(d, { date: d, label, type: "custom" }));
       activeConfig.blockouts = Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
-      saveDraft();
+      saveDraft(`Blocked ${sundays.length} Sunday${sundays.length === 1 ? "" : "s"} (${label}).`);
       renderScheduler();
-      showToast(`Blocked ${sundays.length} Sunday${sundays.length === 1 ? "" : "s"} (${label}).`);
+      if (!ScheduleStore.isRemote()) {
+        showToast(`Blocked ${sundays.length} Sunday${sundays.length === 1 ? "" : "s"} (${label}).`);
+      }
     });
 
     schedulerBody.querySelectorAll("[data-sched-year]").forEach((btn) => {
@@ -1771,32 +1800,19 @@
 
   function renderSchedulerTeachersTab() {
     const teachers = activeConfig.teachersList || [];
-    const previewCode = generateConfigFileText(activeConfig);
-    const isLive = ScheduleStore.isRemote();
 
     schedulerBody.innerHTML = `
       <div class="sched-panel">
-        <h3>Class Setup</h3>
-        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
-          Choose whether Sunday School runs as one combined G1–6 class (1 teacher) or splits into two rooms (G1–2 &amp; G3–6).
-        </p>
-        <div class="view-toggle" role="group" aria-label="Teacher class setup">
-          <button type="button" class="view-btn${!isSplitMode() ? " active" : ""}" data-teacher-mode="combined">1 Combined Class (G1–6)</button>
-          <button type="button" class="view-btn${isSplitMode() ? " active" : ""}" data-teacher-mode="split">2 Split Classes (G1–2 &amp; G3–6)</button>
-        </div>
-      </div>
-
-      <div class="sched-panel">
         <h3>Saved Teacher Roster</h3>
         <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
-          Add your regular teachers here so anyone can assign or swap them with one tap on any Sunday.
+          Add one teacher name at a time so anyone can assign or swap them with one tap on any Sunday.
         </p>
         <div class="sched-grid">
           <label class="sched-field" style="flex:1;min-width:220px;">
-            Add Teacher Name
-            <input type="text" id="new-teacher-name" placeholder="e.g. Sarah, David, Grace..." />
+            Teacher Name
+            <input type="text" id="new-teacher-name" placeholder="e.g. Sarah" />
           </label>
-          <button type="button" class="btn btn-primary" id="add-teacher-btn">+ Add Teacher</button>
+          <button type="button" class="btn btn-primary" id="add-teacher-btn">${ICONS.plus} Add Teacher</button>
         </div>
         <div class="teacher-chips-list">
           ${
@@ -1811,27 +1827,6 @@
           }
         </div>
       </div>
-
-      ${
-        isLive
-          ? `<div class="sched-panel" style="background:var(--green-soft);border-color:#c6dfd1;">
-               <h3 style="margin-bottom:4px;">&#9679; Live Cloud Sync Active</h3>
-               <p style="margin:0;font-size:0.84rem;color:var(--green);">
-                 All teacher assignments, Sunday notes, and holiday blockouts save automatically and appear live for every teacher.
-               </p>
-             </div>`
-          : ""
-      }
-
-      <details class="backup-details"${isLive ? "" : " open"}>
-        <summary>Backup &amp; Export Schedule</summary>
-        <div class="actions" style="margin-bottom:12px;">
-          <button type="button" class="btn btn-primary btn-sm" id="export-download-btn">Download Backup File</button>
-          <button type="button" class="btn btn-sm" id="export-copy-btn">Copy Backup</button>
-          ${isLive ? "" : `<button type="button" class="btn btn-sm btn-amber" id="export-reset-btn">Discard Local Draft</button>`}
-        </div>
-        <textarea class="export-preview" readonly aria-label="Schedule backup file">${escapeHtml(previewCode)}</textarea>
-      </details>
     `;
 
     const addTeacher = () => {
@@ -1846,18 +1841,6 @@
       }
       inp.value = "";
     };
-
-    schedulerBody.querySelectorAll("[data-teacher-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeConfig.teacherMode = btn.dataset.teacherMode;
-        saveDraft(
-          activeConfig.teacherMode === "split"
-            ? "Switched to 2 split classes (G1–2 & G3–6)."
-            : "Switched to 1 combined class (G1–6)."
-        );
-        renderScheduler();
-      });
-    });
 
     document.getElementById("add-teacher-btn").addEventListener("click", addTeacher);
     document.getElementById("new-teacher-name").addEventListener("keydown", (e) => {
@@ -1874,6 +1857,85 @@
         saveDraft(`Removed ${target} from the teacher roster.`);
         renderScheduler();
       });
+    });
+  }
+
+  function renderSchedulerSettingsTab() {
+    const previewCode = generateConfigFileText(activeConfig);
+    const isLive = ScheduleStore.isRemote();
+    const storyOptions = regularLessons
+      .map(
+        (l) =>
+          `<option value="${l.story}"${Number(activeConfig.startStory) === l.story ? " selected" : ""}>Story ${l.story}: ${escapeHtml(l.title)}</option>`
+      )
+      .join("");
+
+    schedulerBody.innerHTML = `
+      <div class="sched-panel">
+        <h3>Class Setup</h3>
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
+          Choose whether Sunday School runs as one combined G1–6 class (1 teacher) or splits into two rooms (G1–2 &amp; G3–6).
+        </p>
+        <div class="view-toggle" role="group" aria-label="Teacher class setup">
+          <button type="button" class="view-btn${!isSplitMode() ? " active" : ""}" data-teacher-mode="combined">1 Combined Class (G1–6)</button>
+          <button type="button" class="view-btn${isSplitMode() ? " active" : ""}" data-teacher-mode="split">2 Split Classes (G1–2 &amp; G3–6)</button>
+        </div>
+      </div>
+
+      <div class="sched-panel">
+        <h3>Curriculum Start Date</h3>
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
+          Changing the start date or starting story shifts all 104 lessons automatically.
+        </p>
+        <div class="sched-grid">
+          <label class="sched-field">
+            First Sunday
+            <input type="date" id="sched-start-date" value="${activeConfig.startDate}" />
+          </label>
+          <label class="sched-field" style="flex:1;min-width:220px;">
+            Starting Story
+            <select id="sched-start-story">${storyOptions}</select>
+          </label>
+        </div>
+      </div>
+
+      <details class="backup-details"${isLive ? "" : " open"}>
+        <summary>Backup &amp; Export Schedule</summary>
+        <div class="actions" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="export-download-btn">Download Backup File</button>
+          <button type="button" class="btn btn-sm" id="export-copy-btn">${ICONS.copy} Copy Backup</button>
+          ${isLive ? "" : `<button type="button" class="btn btn-sm btn-danger-ghost" id="export-reset-btn">Discard Local Draft</button>`}
+        </div>
+        <textarea class="export-preview" readonly aria-label="Schedule backup file">${escapeHtml(previewCode)}</textarea>
+      </details>
+    `;
+
+    schedulerBody.querySelectorAll("[data-teacher-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeConfig.teacherMode = btn.dataset.teacherMode;
+        saveDraft(
+          activeConfig.teacherMode === "split"
+            ? "Switched to 2 split classes (G1–2 & G3–6)."
+            : "Switched to 1 combined class (G1–6)."
+        );
+        renderScheduler();
+      });
+    });
+
+    document.getElementById("sched-start-date").addEventListener("change", (e) => {
+      const snapped = snapToSunday(e.target.value);
+      activeConfig.startDate = snapped;
+      saveDraft(`Updated curriculum start to ${formatDate(snapped, true)}.`);
+      renderScheduler();
+      if (snapped !== e.target.value) {
+        showToast(`Snapped start date to Sunday (${formatDate(snapped, true)}).`);
+      }
+    });
+
+    document.getElementById("sched-start-story").addEventListener("change", (e) => {
+      activeConfig.startStory = Number(e.target.value) || 1;
+      saveDraft("Updated starting story.");
+      renderScheduler();
     });
 
     document.getElementById("export-download-btn").addEventListener("click", downloadConfigFile);
@@ -1952,6 +2014,9 @@
 
   // Scheduler modal events
   openSchedulerBtn.addEventListener("click", () => openScheduler("timeline"));
+  if (openSchedulerBtnMobile) {
+    openSchedulerBtnMobile.addEventListener("click", () => openScheduler("timeline"));
+  }
   footerSchedulerBtn.addEventListener("click", () => openScheduler("timeline"));
   schedulerCloseBtn.addEventListener("click", closeScheduler);
   schedulerBackdrop.addEventListener("click", (e) => {

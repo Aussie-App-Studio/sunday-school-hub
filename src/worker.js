@@ -130,6 +130,12 @@ function renderPinGateHtml(redirectPath) {
       color: #5c6b63;
       cursor: pointer;
     }
+    .remember input {
+      accent-color: #1b4332;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
     .btn {
       width: 100%;
       padding: 12px 16px;
