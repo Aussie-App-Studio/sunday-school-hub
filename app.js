@@ -221,11 +221,24 @@
     return JSON.parse(JSON.stringify(cfg));
   }
 
+  function resolveApiEndpoint(rawEndpoint) {
+    if (!rawEndpoint) return "";
+    if (rawEndpoint === "auto") {
+      const host = window.location.hostname || "";
+      if (!host || host === "localhost" || host === "127.0.0.1" || host.endsWith(".github.io")) {
+        return "";
+      }
+      return "/api/schedule";
+    }
+    return rawEndpoint;
+  }
+
   function getBaseConfig() {
     if (typeof SCHEDULE_CONFIG !== "undefined" && SCHEDULE_CONFIG) {
       return {
         churchName: SCHEDULE_CONFIG.churchName || (typeof CONFIG !== "undefined" && CONFIG.churchName) || "Sunday School Hub",
-        apiEndpoint: SCHEDULE_CONFIG.apiEndpoint || "",
+        apiEndpoint: resolveApiEndpoint(SCHEDULE_CONFIG.apiEndpoint),
+        rawApiEndpoint: SCHEDULE_CONFIG.apiEndpoint || "",
         startDate: snapToSunday(SCHEDULE_CONFIG.startDate || "2027-02-07"),
         startStory: Number(SCHEDULE_CONFIG.startStory) || 1,
         teachersList: Array.isArray(SCHEDULE_CONFIG.teachersList) ? [...SCHEDULE_CONFIG.teachersList] : [],
@@ -1123,7 +1136,7 @@
   function generateConfigFileText(cfg) {
     const clean = {
       churchName: cfg.churchName,
-      apiEndpoint: cfg.apiEndpoint || "",
+      apiEndpoint: cfg.rawApiEndpoint || cfg.apiEndpoint || "auto",
       startDate: snapToSunday(cfg.startDate),
       startStory: Number(cfg.startStory) || 1,
       teachersList: [...(cfg.teachersList || [])].sort(),
