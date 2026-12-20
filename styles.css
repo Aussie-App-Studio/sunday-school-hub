@@ -32,13 +32,10 @@ body {
 
 /* Header */
 .site-header {
-  background:
-    linear-gradient(90deg, rgba(20, 51, 38, 0.88) 0%, rgba(27, 67, 50, 0.62) 55%, rgba(20, 51, 38, 0.78) 100%),
-    url("assets/hero-banner.jpg") center / cover no-repeat;
+  background: var(--green);
   color: #fff;
-  padding: 36px 0;
+  padding: 22px 0;
   margin-bottom: 24px;
-  border-bottom: 4px solid var(--accent);
 }
 
 .header-inner {
@@ -105,8 +102,18 @@ body {
 }
 
 .hero-art {
-  background: url("assets/vol1-pentateuch.jpg") center / cover no-repeat;
+  position: relative;
+  display: block;
+  background: #143326;
   min-height: 200px;
+  overflow: hidden;
+}
+
+.hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 @media (max-width: 720px) {

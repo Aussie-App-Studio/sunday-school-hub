@@ -82,7 +82,14 @@
           ${renderActionButtons(next)}
         </div>
       </div>
-      <div class="hero-art" role="img" aria-label="Storybook illustration for Volume 1: Pentateuch"></div>
+      ${
+        next.youtubeId
+          ? `<a class="hero-art" href="${getVideoUrl(next)}" target="_blank" rel="noopener" aria-label="Watch video for Story ${next.story}: ${next.title}">
+               <img src="https://img.youtube.com/vi/${next.youtubeId}/hqdefault.jpg" alt="Story ${next.story}: ${next.title}" />
+               <span class="play-badge">&#9654;</span>
+             </a>`
+          : ""
+      }
     `;
   }
 
