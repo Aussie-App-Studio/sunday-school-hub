@@ -1,0 +1,12 @@
+.git
+.gitignore
+.assetsignore
+.cloudflare
+.wrangler
+node_modules
+src
+functions
+package.json
+package-lock.json
+cloudflare.config.ts
+wrangler.config.ts

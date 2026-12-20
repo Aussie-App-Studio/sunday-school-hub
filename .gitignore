@@ -1,2 +1,5 @@
 # Keep downloaded publisher PDFs/ZIPs local (do not publish to public GitHub)
 printables/
+node_modules/
+.cloudflare/
+.wrangler/
