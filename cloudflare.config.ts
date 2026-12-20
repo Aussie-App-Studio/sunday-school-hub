@@ -6,9 +6,10 @@ export default defineConfig({
     compatibilityDate: "2026-12-20",
     entrypoint: "./src/worker.js",
     assets: {
-      runWorkerFirst: ["/api/*"],
+      runWorkerFirst: true,
     },
     env: {
+      ASSETS: bindings.assets(),
       SCHEDULE_KV: bindings.kv({
         id: "8af1917350a3473db999b05cc5e47519",
       }),

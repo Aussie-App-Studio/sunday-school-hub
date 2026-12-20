@@ -37,4 +37,8 @@ const SCHEDULE_CONFIG = {
     // Keyed by Sunday ISO date, e.g.:
     // "2027-02-07": { k2: "Sarah", "36": "David" }
   },
+  notes: {
+    // Optional Sunday prep notes keyed by ISO date, e.g.:
+    // "2027-02-07": "Bring scissors & glue sticks"
+  },
 };

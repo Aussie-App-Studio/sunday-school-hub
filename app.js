@@ -60,6 +60,9 @@
   let activeAge = loadPref(PREF_AGE_KEY, ["all", "k2", "36"], "all");
   let activeView = loadPref(PREF_VIEW_KEY, ["grid", "legacy"], "grid");
   let scheduleScope = "upcoming"; // "upcoming" | "all"
+  let scheduleTermFilter = "all"; // "all" | "1" | "2" | "3" | "4"
+  let scheduleYearFilter = "all"; // "all" | "2027" | ...
+  let scheduleTeacherFilter = "all"; // "all" | teacher name
   let searchQuery = "";
   let activeSchedTab = "timeline"; // "timeline" | "teachers"
   let schedYearFilter = "all";
@@ -80,6 +83,9 @@
   const schedulerCloseBtn = document.getElementById("scheduler-close");
   const openSchedulerBtn = document.getElementById("open-scheduler-btn");
   const footerSchedulerBtn = document.getElementById("footer-scheduler-btn");
+  const signoutWrap = document.getElementById("signout-wrap");
+  const signoutBtn = document.getElementById("signout-btn");
+  const liveSyncPill = document.getElementById("live-sync-pill");
   const draftDot = document.getElementById("draft-dot");
   const draftBanner = document.getElementById("scheduler-draft-banner");
   const bannerDownloadBtn = document.getElementById("banner-download-btn");
@@ -182,6 +188,16 @@
     return d.toLocaleDateString("en-AU", { month: "long", year: "numeric" });
   }
 
+  function getNswTerm(isoDate) {
+    if (!isoDate) return null;
+    const md = isoDate.slice(5); // "MM-DD"
+    if (md >= "01-25" && md <= "04-20") return "1";
+    if (md >= "04-21" && md <= "07-10") return "2";
+    if (md >= "07-11" && md <= "10-05") return "3";
+    if (md >= "10-06" && md <= "12-31") return "4";
+    return "1";
+  }
+
   function formatStoryBadge(story) {
     return typeof story === "number" ? `Story ${story}` : String(story);
   }
@@ -245,17 +261,20 @@
         blockouts: Array.isArray(SCHEDULE_CONFIG.blockouts) ? cloneConfig(SCHEDULE_CONFIG.blockouts) : [],
         specials: Array.isArray(SCHEDULE_CONFIG.specials) ? cloneConfig(SCHEDULE_CONFIG.specials) : [],
         roster: SCHEDULE_CONFIG.roster ? cloneConfig(SCHEDULE_CONFIG.roster) : {},
+        notes: SCHEDULE_CONFIG.notes ? cloneConfig(SCHEDULE_CONFIG.notes) : {},
       };
     }
     return {
       churchName: (typeof CONFIG !== "undefined" && CONFIG.churchName) || "Sunday School Hub",
       apiEndpoint: "",
+      rawApiEndpoint: "",
       startDate: "2027-02-07",
       startStory: 1,
       teachersList: [],
       blockouts: [],
       specials: [],
       roster: {},
+      notes: {},
     };
   }
 
@@ -274,12 +293,14 @@
           ...base,
           ...parsed,
           apiEndpoint: base.apiEndpoint,
+          rawApiEndpoint: base.rawApiEndpoint,
           startDate: snapToSunday(parsed.startDate || base.startDate),
           startStory: Number(parsed.startStory) || 1,
           teachersList: Array.isArray(parsed.teachersList) ? parsed.teachersList : [],
           blockouts: Array.isArray(parsed.blockouts) ? parsed.blockouts : [],
           specials: Array.isArray(parsed.specials) ? parsed.specials : [],
           roster: parsed.roster && typeof parsed.roster === "object" ? parsed.roster : {},
+          notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {},
         };
       }
     } catch {
@@ -289,7 +310,7 @@
     return base;
   }
 
-  // Storage adapter: localStorage on static GitHub Pages; live KV sync when apiEndpoint is set on Cloudflare Pages
+  // Storage adapter: localStorage on static GitHub Pages; live KV sync when apiEndpoint is set on Cloudflare
   const ScheduleStore = {
     isRemote() {
       return Boolean(activeConfig.apiEndpoint);
@@ -307,15 +328,20 @@
             ...activeConfig,
             ...data,
             apiEndpoint: activeConfig.apiEndpoint,
+            rawApiEndpoint: activeConfig.rawApiEndpoint,
             startDate: snapToSunday(data.startDate),
             startStory: Number(data.startStory) || 1,
             teachersList: Array.isArray(data.teachersList) ? data.teachersList : [],
             blockouts: Array.isArray(data.blockouts) ? data.blockouts : [],
             specials: Array.isArray(data.specials) ? data.specials : [],
             roster: data.roster && typeof data.roster === "object" ? data.roster : {},
+            notes: data.notes && typeof data.notes === "object" ? data.notes : {},
           };
           syncDraftIndicators();
           recomputeAndRender();
+        } else if (data && data.empty) {
+          remoteSyncActive = true;
+          syncDraftIndicators();
         }
       } catch {
         // offline or not yet deployed — silently keep local config
@@ -382,8 +408,37 @@
   }
 
   function syncDraftIndicators() {
-    draftDot.hidden = !hasDraft;
-    draftBanner.hidden = !hasDraft;
+    const isLive = ScheduleStore.isRemote();
+    draftDot.hidden = !hasDraft || isLive;
+    draftBanner.hidden = !hasDraft || isLive;
+    if (liveSyncPill) liveSyncPill.hidden = !isLive;
+    if (signoutWrap) signoutWrap.hidden = !isLive;
+  }
+
+  function getNoteForDate(isoDate) {
+    if (!isoDate || !activeConfig.notes) return "";
+    return activeConfig.notes[isoDate] || "";
+  }
+
+  function setNoteForDate(isoDate, text) {
+    if (!isoDate) return;
+    if (!activeConfig.notes) activeConfig.notes = {};
+    const clean = (text || "").trim();
+    if (clean) {
+      activeConfig.notes[isoDate] = clean;
+    } else {
+      delete activeConfig.notes[isoDate];
+    }
+    saveDraft("Sunday note saved live!");
+  }
+
+  function getAllKnownTeachers() {
+    const set = new Set(activeConfig.teachersList || []);
+    Object.values(activeConfig.roster || {}).forEach((r) => {
+      if (r && r.k2 && r.k2.toUpperCase() !== "TBA") set.add(r.k2);
+      if (r && r["36"] && r["36"].toUpperCase() !== "TBA") set.add(r["36"]);
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
   }
 
   // ---------- Auto-Cascading Schedule Engine ----------
@@ -721,6 +776,7 @@
     if (!nextTeaching) return;
     const next = nextTeaching.lesson;
     const teachers = nextTeaching.teachers;
+    const note = getNoteForDate(nextTeaching.date);
 
     const noticeHtml = immediateBlockout
       ? `<div class="hero-notice">&#9728; No Sunday School on ${formatDate(immediateBlockout.date)} (${escapeHtml(immediateBlockout.label)}) — next lesson:</div>`
@@ -732,9 +788,10 @@
         <span class="hero-badge">Up Next &bull; ${formatDate(nextTeaching.date)}</span>
         <h2 class="hero-title">${formatStoryPrefix(next.story)} ${escapeHtml(next.title)}</h2>
         <p class="hero-meta">${escapeHtml(next.passage)} &bull; ${escapeHtml(next.volume)}</p>
-        <div class="teachers" style="margin-bottom: 14px;">
+        <div class="teachers" style="margin-bottom: ${note ? "8px" : "14px"};">
           ${renderTeacherChips(teachers, nextTeaching.date, `${formatStoryBadge(next.story)}: ${next.title}`)}
         </div>
+        ${note ? `<div class="sunday-note-badge" style="margin-bottom:14px;">&#128221; ${escapeHtml(note)}</div>` : ""}
         <div class="actions">
           ${renderActionButtons(next)}
         </div>
@@ -766,6 +823,12 @@
     const scheduledDate = getLessonDate(l);
     const teachers = getLessonTeachers(l);
     const isSpecial = typeof l.story !== "number";
+    const note = getNoteForDate(scheduledDate);
+
+    // Determine previous / next lessons for quick navigation inside modal
+    const lessonIdx = LESSONS.findIndex((item) => String(item.story) === String(l.story));
+    const prevLesson = lessonIdx > 0 ? LESSONS[lessonIdx - 1] : null;
+    const nextLessonNav = lessonIdx >= 0 && lessonIdx < LESSONS.length - 1 ? LESSONS[lessonIdx + 1] : null;
 
     const existingIframe = preserveMedia && modalContent.querySelector("iframe");
     const mediaHtml = existingIframe
@@ -798,12 +861,26 @@
         <div class="teachers">
           ${renderTeacherChips(teachers, scheduledDate, `${formatStoryBadge(l.story)}: ${l.title}`)}
         </div>
+        ${
+          scheduledDate
+            ? `<form class="modal-note-box" id="modal-note-form">
+                 <label for="modal-note-input">&#128221; Sunday Note (e.g. prep reminders or room changes)</label>
+                 <div class="modal-note-row">
+                   <input type="text" id="modal-note-input" placeholder="Add a quick note for this Sunday..." value="${escapeHtml(note)}" maxlength="240" />
+                   <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                 </div>
+               </form>`
+            : ""
+        }
         <div class="actions">
           ${renderActionButtons(l, { inlinePlay: true })}
         </div>
         ${renderExtras(l)}
         <div class="modal-footer-bar">
-          <span>Share directly with a teacher</span>
+          <div class="modal-nav-group">
+            <button type="button" class="btn btn-sm" id="modal-prev-btn"${prevLesson ? "" : " disabled"}>&larr; Previous</button>
+            <button type="button" class="btn btn-sm" id="modal-next-btn"${nextLessonNav ? "" : " disabled"}>Next &rarr;</button>
+          </div>
           <button type="button" class="btn btn-sm" id="modal-copy-link-btn">Copy Lesson Link</button>
         </div>
       </div>
@@ -843,6 +920,27 @@
       });
     }
 
+    const noteForm = document.getElementById("modal-note-form");
+    if (noteForm && scheduledDate) {
+      noteForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("modal-note-input").value;
+        setNoteForDate(scheduledDate, val);
+        if (!ScheduleStore.isRemote()) {
+          showToast(val.trim() ? "Sunday note saved!" : "Sunday note cleared.");
+        }
+      });
+    }
+
+    const prevBtn = document.getElementById("modal-prev-btn");
+    if (prevBtn && prevLesson) {
+      prevBtn.addEventListener("click", () => openLessonModal(prevLesson.story, false));
+    }
+    const nextBtn = document.getElementById("modal-next-btn");
+    if (nextBtn && nextLessonNav) {
+      nextBtn.addEventListener("click", () => openLessonModal(nextLessonNav.story, false));
+    }
+
     bindTeacherChipButtons(modalContent);
 
     const hash = storyToHash(l.story);
@@ -869,19 +967,77 @@
 
   // ---------- Main List & Chronological Schedule View ----------
 
+  function buildWhatsAppRosterText(items) {
+    const headingParts = [activeConfig.churchName || "Sunday School"];
+    if (scheduleTermFilter !== "all") headingParts.push(`Term ${scheduleTermFilter}`);
+    if (scheduleYearFilter !== "all") headingParts.push(scheduleYearFilter);
+    if (scheduleTeacherFilter !== "all") headingParts.push(`(${scheduleTeacherFilter})`);
+
+    const lines = [`*${headingParts.join(" — ")}*`, ""];
+    items.forEach((item) => {
+      if (item.type === "blockout") {
+        lines.push(`• ${formatDate(item.date)} — *No Sunday School* (${item.label})`);
+        return;
+      }
+      const l = item.lesson;
+      const t = item.teachers;
+      const note = getNoteForDate(item.date);
+      const tText =
+        activeAge === "k2"
+          ? `K–2: ${t.k2}`
+          : activeAge === "36"
+          ? `3–6: ${t["36"]}`
+          : `K–2: ${t.k2} | 3–6: ${t["36"]}`;
+      let line = `• ${formatDate(item.date)} — ${formatStoryBadge(l.story)}: ${l.title} (${tText})`;
+      if (note) line += ` — Note: ${note}`;
+      lines.push(line);
+    });
+    return lines.join("\n");
+  }
+
   function renderScheduleView() {
     const q = searchQuery.trim().toLowerCase();
     const today = getLocalIsoDate();
     const { nextTeaching } = getNextSundayContext();
+    const allYears = Array.from(new Set(computedTimeline.map((i) => i.date.slice(0, 4)))).sort();
+    const allTeachers = getAllKnownTeachers();
+
+    if (scheduleTeacherFilter !== "all" && !allTeachers.includes(scheduleTeacherFilter)) {
+      scheduleTeacherFilter = "all";
+    }
+    if (scheduleYearFilter !== "all" && !allYears.includes(scheduleYearFilter)) {
+      scheduleYearFilter = "all";
+    }
 
     let items = computedTimeline;
-    if (scheduleScope === "upcoming" && !q) {
+    if (scheduleScope === "upcoming" && scheduleTermFilter === "all" && scheduleYearFilter === "all" && !q) {
       items = items.filter((item) => item.date >= today);
       if (!items.length) items = computedTimeline.slice(-12);
     }
 
+    if (scheduleYearFilter !== "all") {
+      items = items.filter((item) => item.date.startsWith(scheduleYearFilter));
+    }
+
+    if (scheduleTermFilter !== "all") {
+      items = items.filter((item) => getNswTerm(item.date) === scheduleTermFilter);
+    }
+
+    if (scheduleTeacherFilter !== "all") {
+      const target = scheduleTeacherFilter.toLowerCase();
+      items = items.filter((item) => {
+        if (item.type === "blockout") return false;
+        const t = item.teachers || {};
+        return (
+          (t.k2 && t.k2.toLowerCase() === target) ||
+          (t["36"] && t["36"].toLowerCase() === target)
+        );
+      });
+    }
+
     if (q) {
       items = items.filter((item) => {
+        const note = getNoteForDate(item.date);
         if (item.type === "blockout") {
           return (
             item.label.toLowerCase().includes(q) ||
@@ -899,6 +1055,7 @@
           formatDate(item.date, true),
           t.k2,
           t["36"],
+          note,
         ]
           .join(" ")
           .toLowerCase();
@@ -909,23 +1066,60 @@
     listEl.classList.remove("compact-grid");
     listEl.classList.add("schedule-list");
 
-    const blockoutCount = computedTimeline.filter((i) => i.type === "blockout").length;
+    const teacherOptions = allTeachers
+      .map(
+        (name) =>
+          `<option value="${escapeHtml(name)}"${scheduleTeacherFilter === name ? " selected" : ""}>My Sundays: ${escapeHtml(name)}</option>`
+      )
+      .join("");
+
+    const yearOptions = allYears
+      .map(
+        (y) =>
+          `<option value="${y}"${scheduleYearFilter === y ? " selected" : ""}>${y}</option>`
+      )
+      .join("");
+
     const toolbarHtml = `
       <div class="schedule-toolbar">
-        <div class="schedule-filter-group">
-          <div class="view-toggle" role="group" aria-label="Schedule time range">
-            <button type="button" class="view-btn${scheduleScope === "upcoming" ? " active" : ""}" data-scope="upcoming">Upcoming</button>
-            <button type="button" class="view-btn${scheduleScope === "all" ? " active" : ""}" data-scope="all">Full Plan (${computedTimeline.length} wks)</button>
+        <div class="schedule-toolbar-row">
+          <div class="schedule-filter-group">
+            <div class="view-toggle" role="group" aria-label="Jump to school term">
+              <button type="button" class="view-btn${scheduleTermFilter === "all" ? " active" : ""}" data-term="all">${scheduleScope === "upcoming" && scheduleYearFilter === "all" ? "Upcoming" : "All Terms"}</button>
+              <button type="button" class="view-btn${scheduleTermFilter === "1" ? " active" : ""}" data-term="1">Term 1</button>
+              <button type="button" class="view-btn${scheduleTermFilter === "2" ? " active" : ""}" data-term="2">Term 2</button>
+              <button type="button" class="view-btn${scheduleTermFilter === "3" ? " active" : ""}" data-term="3">Term 3</button>
+              <button type="button" class="view-btn${scheduleTermFilter === "4" ? " active" : ""}" data-term="4">Term 4</button>
+            </div>
+            ${
+              allYears.length > 1
+                ? `<select class="schedule-select" id="schedule-year-select" aria-label="Filter by year">
+                     <option value="all"${scheduleYearFilter === "all" ? " selected" : ""}>All Years</option>
+                     ${yearOptions}
+                   </select>`
+                : ""
+            }
+            <select class="schedule-select" id="schedule-teacher-select" aria-label="Filter by teacher">
+              <option value="all"${scheduleTeacherFilter === "all" ? " selected" : ""}>All Teachers</option>
+              ${teacherOptions}
+            </select>
           </div>
-          <span>${blockoutCount} blockout Sunday${blockoutCount === 1 ? "" : "s"} active</span>
+          <div class="schedule-filter-group">
+            <button type="button" class="btn btn-sm" id="copy-whatsapp-btn">&#128203; Copy for WhatsApp</button>
+            <button type="button" class="btn btn-sm" id="print-roster-btn">&#128424; Print Roster</button>
+            <button type="button" class="btn btn-sm btn-primary" id="inline-open-scheduler-btn">&#128197; Edit Schedule</button>
+          </div>
         </div>
-        <button type="button" class="btn btn-sm btn-primary" id="inline-open-scheduler-btn">&#128197; Edit Dates &amp; Blockouts</button>
       </div>
     `;
 
     if (!items.length) {
-      listEl.innerHTML = `${toolbarHtml}<div class="empty-state">No scheduled Sundays match "${escapeHtml(searchQuery)}".</div>`;
-      bindScheduleViewControls();
+      listEl.innerHTML = `${toolbarHtml}<div class="empty-state">${
+        scheduleTeacherFilter !== "all"
+          ? `No Sundays assigned to ${escapeHtml(scheduleTeacherFilter)} in this view yet.`
+          : `No scheduled Sundays match your current filter.`
+      }</div>`;
+      bindScheduleViewControls(items);
       return;
     }
 
@@ -954,6 +1148,7 @@
         }
 
         const l = item.lesson;
+        const note = getNoteForDate(item.date);
         const isNext = nextTeaching && nextTeaching.date === item.date && nextTeaching.lesson.story === l.story;
         const isPast = item.date < today;
         const isSpecial = item.type === "special";
@@ -963,7 +1158,7 @@
           <div role="button" tabindex="0" class="schedule-row${isNext ? " is-next" : ""}${isPast ? " is-past" : ""}" data-story="${escapeHtml(l.story)}">
             <div class="schedule-date-col">
               <span class="schedule-date-main">${formatDate(item.date)}</span>
-              <span class="schedule-date-sub">${isNext ? "Up Next" : isPast ? "Completed" : formatStoryBadge(l.story)}</span>
+              <span class="schedule-date-sub">${isNext ? "Up Next" : isPast ? "Completed" : `Term ${getNswTerm(item.date)}`}</span>
             </div>
             <div class="schedule-row-thumb">
               ${l.youtubeId ? `<img ${getThumbAttrs(l.youtubeId, l.title, true)} />` : ""}
@@ -974,6 +1169,7 @@
                 ${escapeHtml(l.title)}
               </div>
               <div class="schedule-info-meta">${escapeHtml(l.passage)} &bull; ${escapeHtml(l.volume)}</div>
+              ${note ? `<div class="sunday-note-badge">&#128221; ${escapeHtml(note)}</div>` : ""}
             </div>
             <div class="schedule-teachers-col">
               ${renderTeacherChips(item.teachers, item.date, `${formatStoryBadge(l.story)}: ${l.title}`)}
@@ -984,16 +1180,56 @@
       .join("");
 
     listEl.innerHTML = toolbarHtml + rowsHtml;
-    bindScheduleViewControls();
+    bindScheduleViewControls(items);
   }
 
-  function bindScheduleViewControls() {
-    listEl.querySelectorAll("[data-scope]").forEach((btn) => {
+  function bindScheduleViewControls(visibleItems) {
+    listEl.querySelectorAll("[data-term]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        scheduleScope = btn.dataset.scope;
+        const chosen = btn.dataset.term;
+        scheduleTermFilter = chosen;
+        // When jumping to a specific Term, default to the first year if All Years was set
+        if (chosen !== "all" && scheduleYearFilter === "all") {
+          const firstYear = computedTimeline[0] ? computedTimeline[0].date.slice(0, 4) : "all";
+          scheduleYearFilter = firstYear;
+        }
         renderList();
       });
     });
+
+    const yearSelect = document.getElementById("schedule-year-select");
+    if (yearSelect) {
+      yearSelect.addEventListener("change", (e) => {
+        scheduleYearFilter = e.target.value;
+        renderList();
+      });
+    }
+
+    const teacherSelect = document.getElementById("schedule-teacher-select");
+    if (teacherSelect) {
+      teacherSelect.addEventListener("change", (e) => {
+        scheduleTeacherFilter = e.target.value;
+        renderList();
+      });
+    }
+
+    const whatsappBtn = document.getElementById("copy-whatsapp-btn");
+    if (whatsappBtn) {
+      whatsappBtn.addEventListener("click", () => {
+        const text = buildWhatsAppRosterText(visibleItems || []);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("Roster copied — ready to paste into WhatsApp!"));
+        } else {
+          showToast("Copy supported in modern browsers.");
+        }
+      });
+    }
+
+    const printBtn = document.getElementById("print-roster-btn");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => window.print());
+    }
+
     const inlineBtn = document.getElementById("inline-open-scheduler-btn");
     if (inlineBtn) inlineBtn.addEventListener("click", () => openScheduler("timeline"));
 
@@ -1145,6 +1381,11 @@
       roster: Object.fromEntries(
         Object.entries(cfg.roster || {})
           .filter(([, v]) => v && ((v.k2 && v.k2 !== "TBA") || (v["36"] && v["36"] !== "TBA")))
+          .sort(([a], [b]) => a.localeCompare(b))
+      ),
+      notes: Object.fromEntries(
+        Object.entries(cfg.notes || {})
+          .filter(([, v]) => typeof v === "string" && v.trim())
           .sort(([a], [b]) => a.localeCompare(b))
       ),
     };
@@ -1483,10 +1724,14 @@
   function renderSchedulerTeachersTab() {
     const teachers = activeConfig.teachersList || [];
     const previewCode = generateConfigFileText(activeConfig);
+    const isLive = ScheduleStore.isRemote();
 
     schedulerBody.innerHTML = `
       <div class="sched-panel">
-        <h3>Saved Teacher Roster (for quick autocomplete)</h3>
+        <h3>Saved Teacher Roster</h3>
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
+          Add your regular teachers here so anyone can assign or swap them with one tap on any Sunday.
+        </p>
         <div class="sched-grid">
           <label class="sched-field" style="flex:1;min-width:220px;">
             Add Teacher Name
@@ -1503,24 +1748,31 @@
                       `<span class="roster-pill">${escapeHtml(name)} <button type="button" data-remove-teacher="${escapeHtml(name)}" aria-label="Remove ${escapeHtml(name)}">&times;</button></span>`
                   )
                   .join("")
-              : `<span style="font-size:0.83rem;color:var(--muted);">No saved teachers yet. Add names here so they appear as autocomplete suggestions on every Sunday.</span>`
+              : `<span style="font-size:0.83rem;color:var(--muted);">No regular teachers added yet.</span>`
           }
         </div>
       </div>
 
-      <div class="sched-panel">
-        <h3>Publish Schedule to GitHub / Live Site</h3>
-        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
-          Your edits preview immediately in this browser. To share them with all teachers, click
-          <strong>Download schedule-config.js</strong> and replace <code>schedule-config.js</code> in your project folder.
-        </p>
+      ${
+        isLive
+          ? `<div class="sched-panel" style="background:var(--green-soft);border-color:#c6dfd1;">
+               <h3 style="margin-bottom:4px;">&#9679; Live Cloud Sync Active</h3>
+               <p style="margin:0;font-size:0.84rem;color:var(--green);">
+                 All teacher assignments, Sunday notes, and holiday blockouts save automatically and appear live for every teacher.
+               </p>
+             </div>`
+          : ""
+      }
+
+      <details class="backup-details"${isLive ? "" : " open"}>
+        <summary>Backup &amp; Export Schedule</summary>
         <div class="actions" style="margin-bottom:12px;">
-          <button type="button" class="btn btn-primary" id="export-download-btn">Download schedule-config.js</button>
-          <button type="button" class="btn" id="export-copy-btn">Copy Code</button>
-          <button type="button" class="btn btn-amber" id="export-reset-btn">Reset to Repo Config</button>
+          <button type="button" class="btn btn-primary btn-sm" id="export-download-btn">Download Backup File</button>
+          <button type="button" class="btn btn-sm" id="export-copy-btn">Copy Backup</button>
+          ${isLive ? "" : `<button type="button" class="btn btn-sm btn-amber" id="export-reset-btn">Discard Local Draft</button>`}
         </div>
-        <textarea class="export-preview" readonly aria-label="Generated schedule-config.js code">${escapeHtml(previewCode)}</textarea>
-      </div>
+        <textarea class="export-preview" readonly aria-label="Schedule backup file">${escapeHtml(previewCode)}</textarea>
+      </details>
     `;
 
     const addTeacher = () => {
@@ -1530,7 +1782,7 @@
       if (!activeConfig.teachersList.includes(name)) {
         activeConfig.teachersList.push(name);
         activeConfig.teachersList.sort();
-        saveDraft();
+        saveDraft(`Added ${name} to the teacher roster.`);
         renderScheduler();
       }
       inp.value = "";
@@ -1548,7 +1800,7 @@
       btn.addEventListener("click", () => {
         const target = btn.dataset.removeTeacher;
         activeConfig.teachersList = activeConfig.teachersList.filter((t) => t !== target);
-        saveDraft();
+        saveDraft(`Removed ${target} from the teacher roster.`);
         renderScheduler();
       });
     });
@@ -1558,10 +1810,11 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard
           .writeText(generateConfigFileText(activeConfig))
-          .then(() => showToast("Copied schedule-config.js to clipboard!"));
+          .then(() => showToast("Backup copied to clipboard!"));
       }
     });
-    document.getElementById("export-reset-btn").addEventListener("click", discardDraft);
+    const resetBtn = document.getElementById("export-reset-btn");
+    if (resetBtn) resetBtn.addEventListener("click", discardDraft);
   }
 
   // ---------- Render & Event Wiring ----------
@@ -1653,6 +1906,14 @@
   teacherPickerBackdrop.addEventListener("click", (e) => {
     if (e.target === teacherPickerBackdrop) closeTeacherPicker();
   });
+
+  if (signoutBtn) {
+    signoutBtn.addEventListener("click", () => {
+      fetch("/api/logout", { method: "POST" }).finally(() => {
+        window.location.reload();
+      });
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {

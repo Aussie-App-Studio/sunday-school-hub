@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sunday School Hub — The Biggest Story</title>
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <header class="site-header">
@@ -70,6 +70,7 @@
         Curriculum: <strong>The Biggest Story</strong> (Crossway) &bull;
         <a href="https://www.thebiggeststory.com/printables/" target="_blank" rel="noopener">Official Printables</a> &bull;
         <button type="button" class="footer-link-btn" id="footer-scheduler-btn">Manage Schedule</button>
+        <span id="signout-wrap" hidden> &bull; <button type="button" class="footer-link-btn" id="signout-btn">Lock / Sign Out</button></span>
       </p>
     </div>
   </footer>
@@ -87,23 +88,26 @@
     <div class="modal-card scheduler-card">
       <div class="scheduler-header">
         <div>
-          <h2 id="scheduler-title">Schedule &amp; Blockout Manager</h2>
-          <p class="scheduler-sub">Block out school holidays or special Sundays — all curriculum stories cascade automatically.</p>
+          <div class="scheduler-title-row">
+            <h2 id="scheduler-title">Schedule &amp; Blockout Manager</h2>
+            <span class="live-sync-pill" id="live-sync-pill" hidden>&#9679; Live Sync On</span>
+          </div>
+          <p class="scheduler-sub">Block out school holidays or special Sundays — all curriculum stories shift automatically.</p>
         </div>
         <button type="button" class="modal-close scheduler-close" id="scheduler-close" aria-label="Close scheduler">&times;</button>
       </div>
 
       <div id="scheduler-draft-banner" class="draft-banner" hidden>
-        <span><strong>Local draft active:</strong> Changes preview live in your browser. Export <code>schedule-config.js</code> to publish for everyone.</span>
+        <span><strong>Local draft active:</strong> Changes preview live in your browser.</span>
         <div class="draft-banner-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="banner-download-btn">Download Config</button>
+          <button type="button" class="btn btn-primary btn-sm" id="banner-download-btn">Download Backup</button>
           <button type="button" class="btn btn-sm" id="banner-reset-btn">Discard Draft</button>
         </div>
       </div>
 
       <div class="scheduler-tabs" role="tablist" aria-label="Scheduler sections">
         <button type="button" class="sched-tab-btn active" role="tab" aria-selected="true" data-sched-tab="timeline">Sundays &amp; Blockouts</button>
-        <button type="button" class="sched-tab-btn" role="tab" aria-selected="false" data-sched-tab="teachers">Teachers &amp; Export</button>
+        <button type="button" class="sched-tab-btn" role="tab" aria-selected="false" data-sched-tab="teachers">Teacher Roster</button>
       </div>
 
       <div id="scheduler-body" class="scheduler-body"></div>
@@ -121,8 +125,8 @@
   <!-- Toast notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="schedule.js?v=16"></script>
-  <script src="schedule-config.js?v=16"></script>
-  <script src="app.js?v=16"></script>
+  <script src="schedule.js?v=17"></script>
+  <script src="schedule-config.js?v=17"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
