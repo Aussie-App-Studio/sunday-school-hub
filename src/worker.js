@@ -60,7 +60,10 @@ function renderPinGateHtml(redirectPath) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b4332" />
   <title>Teacher Access — Sunday School Hub</title>
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/app-icon.png" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -77,13 +80,44 @@ function renderPinGateHtml(redirectPath) {
     .card {
       background: #fff;
       border: 1px solid #e4e0d8;
-      border-top: 5px solid #1b4332;
-      border-radius: 16px;
-      box-shadow: 0 12px 36px rgba(27, 67, 50, 0.1);
-      max-width: 390px;
+      border-radius: 18px;
+      box-shadow: 0 16px 44px rgba(27, 67, 50, 0.12);
+      max-width: 400px;
       width: 100%;
-      padding: 28px 26px 26px;
+      overflow: hidden;
       text-align: center;
+    }
+    .banner-wrap {
+      position: relative;
+      height: 155px;
+      background: #1b4332;
+    }
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .emblem-badge {
+      position: absolute;
+      left: 50%;
+      bottom: -26px;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.22);
+      background: #1b4332;
+      overflow: hidden;
+    }
+    .emblem-badge img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .card-body {
+      padding: 36px 26px 26px;
     }
     .eyebrow {
       margin: 0;
@@ -161,29 +195,37 @@ function renderPinGateHtml(redirectPath) {
 </head>
 <body>
   <main class="card">
-    <p class="eyebrow">HopeCCC Sunday School</p>
-    <h1>Teacher Access</h1>
-    <p class="sub">Enter the 4-digit teacher PIN to view lessons, printables, and the roster.</p>
-    <form id="pin-form">
-      <input
-        id="pin-input"
-        class="pin-input"
-        type="password"
-        inputmode="numeric"
-        pattern="[0-9]*"
-        maxlength="8"
-        placeholder="••••"
-        autocomplete="one-time-code"
-        autofocus
-        required
-      />
-      <label class="remember">
-        <input type="checkbox" id="remember-box" checked />
-        Remember this browser
-      </label>
-      <button type="submit" class="btn" id="submit-btn">Unlock Sunday School Hub</button>
-      <p class="error" id="error-msg" role="alert"></p>
-    </form>
+    <div class="banner-wrap">
+      <img class="banner-img" src="/assets/pin-banner.jpg" alt="" />
+      <div class="emblem-badge">
+        <img src="/assets/app-icon.png" alt="Sunday School Hub" />
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">HopeCCC Sunday School</p>
+      <h1>Teacher Access</h1>
+      <p class="sub">Enter the 4-digit teacher PIN to view lessons, printables, and the roster.</p>
+      <form id="pin-form">
+        <input
+          id="pin-input"
+          class="pin-input"
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="8"
+          placeholder="••••"
+          autocomplete="one-time-code"
+          autofocus
+          required
+        />
+        <label class="remember">
+          <input type="checkbox" id="remember-box" checked />
+          Remember this browser
+        </label>
+        <button type="submit" class="btn" id="submit-btn">Unlock Sunday School Hub</button>
+        <p class="error" id="error-msg" role="alert"></p>
+      </form>
+    </div>
   </main>
   <script>
     const form = document.getElementById("pin-form");
@@ -265,6 +307,13 @@ export default {
       const secure = isHttps ? "; Secure" : "";
       const clearCookie = `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax${secure}; Max-Age=0`;
       return jsonResponse({ ok: true }, 200, { "Set-Cookie": clearCookie });
+    }
+
+    // 2b. Allow public decorative brand assets (favicon + PIN screen banner only — never printables!)
+    if (request.method === "GET" && url.pathname.startsWith("/assets/")) {
+      if (env && env.ASSETS) {
+        return env.ASSETS.fetch(request);
+      }
     }
 
     // 3. Enforce PIN cookie on every other route (site, PDFs, and API)
