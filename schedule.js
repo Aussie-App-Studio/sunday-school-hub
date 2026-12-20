@@ -17,6 +17,7 @@ const LESSONS = [
     date: "2027-02-07",
     title: "And So It Begins",
     passage: "Genesis 1–2",
+    youtubeId: "FAzQIA_rF1s",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-01/Coloring_Page_Story001.pdf", age: "k2" },
@@ -33,6 +34,7 @@ const LESSONS = [
     date: "2027-02-14",
     title: "A Very Bad Day",
     passage: "Genesis 3",
+    youtubeId: "dqRNtoGjKqI",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-02/Coloring_Page_Story002.pdf", age: "k2" },
@@ -47,6 +49,7 @@ const LESSONS = [
     date: "2027-02-21",
     title: "From Bad to Worse",
     passage: "Genesis 3–4",
+    youtubeId: "jjcut2pkV5I",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-03/Coloring_Page_Story003.pdf", age: "k2" },
@@ -61,6 +64,7 @@ const LESSONS = [
     date: "2027-02-28",
     title: "Rain, Rain, Go Away",
     passage: "Genesis 6–9",
+    youtubeId: "-0nQgt1bwEU",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-04/Coloring_Page_Story004.pdf", age: "k2" },
@@ -77,6 +81,7 @@ const LESSONS = [
     date: "2027-03-07",
     title: "A Table and a Tower",
     passage: "Genesis 10–11",
+    youtubeId: "E7BKBo4M_jg",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-05/Coloring_Page_Story005.pdf", age: "k2" },
@@ -92,6 +97,7 @@ const LESSONS = [
     date: "2027-03-14",
     title: "The Father of Nations",
     passage: "Genesis 11–13",
+    youtubeId: "U51akpbUMaQ",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-06/Coloring_Page_Story006.pdf", age: "k2" },
@@ -108,6 +114,7 @@ const LESSONS = [
     date: "2027-03-21",
     title: "Let’s Make a Deal",
     passage: "Genesis 15; 17",
+    youtubeId: "5FHRF2LW-lU",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-07/Coloring_Page_Story007.pdf", age: "k2" },
@@ -124,6 +131,7 @@ const LESSONS = [
     date: "2027-03-28",
     title: "The Judge Judges Justly",
     passage: "Genesis 18–19",
+    youtubeId: "C7KOafU4fH0",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-08/Coloring_Page_Story008.pdf", age: "k2" },
@@ -139,6 +147,7 @@ const LESSONS = [
     date: "2027-04-04",
     title: "It’s a Boy!",
     passage: "Genesis 21–22",
+    youtubeId: "ZwQIzVvXvrQ",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-09/Coloring_Page_Story009.pdf", age: "k2" },
@@ -154,6 +163,7 @@ const LESSONS = [
     date: "2027-04-11",
     title: "God’s Tricky, Hairy, Blessed People",
     passage: "Genesis 25; 27",
+    youtubeId: "jgeWdivIx4o",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-10/Coloring_Page_Story010.pdf", age: "k2" },

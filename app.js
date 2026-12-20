@@ -43,9 +43,15 @@
     return chips.join("");
   }
 
+  function getVideoUrl(lesson) {
+    return lesson.youtubeId
+      ? `https://www.youtube.com/watch?v=${lesson.youtubeId}`
+      : `https://www.thebiggeststory.com/lesson/${lesson.story}/read/`;
+  }
+
   function renderActionButtons(lesson) {
     const officialUrl = `https://www.thebiggeststory.com/lesson/${lesson.story}/`;
-    const videoUrl = `https://www.thebiggeststory.com/lesson/${lesson.story}/read/`;
+    const videoUrl = getVideoUrl(lesson);
     const localFiles = filterFiles(lesson.files);
     const fileButtons = localFiles
       .map(
@@ -106,17 +112,27 @@
       .map(
         (l) => `
         <article class="lesson-card">
-          <div class="lesson-top">
-            <span class="story-pill">Story ${l.story}</span>
-            <span>Term ${l.term} Wk ${l.week} &bull; ${formatDate(l.date)}</span>
-          </div>
-          <h3>${l.title}</h3>
-          <p class="passage">${l.passage}</p>
-          <div class="teachers">
-            ${renderTeacherChips(l.teachers)}
-          </div>
-          <div class="actions">
-            ${renderActionButtons(l)}
+          ${
+            l.youtubeId
+              ? `<a class="card-thumb" href="${getVideoUrl(l)}" target="_blank" rel="noopener" aria-label="Watch video for Story ${l.story}: ${l.title}">
+                   <img src="https://img.youtube.com/vi/${l.youtubeId}/hqdefault.jpg" alt="Story ${l.story}: ${l.title}" loading="lazy" />
+                   <span class="play-badge">&#9654;</span>
+                 </a>`
+              : ""
+          }
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <span class="story-pill">Story ${l.story}</span>
+              <span>Term ${l.term} Wk ${l.week} &bull; ${formatDate(l.date)}</span>
+            </div>
+            <h3>${l.title}</h3>
+            <p class="passage">${l.passage}</p>
+            <div class="teachers">
+              ${renderTeacherChips(l.teachers)}
+            </div>
+            <div class="actions">
+              ${renderActionButtons(l)}
+            </div>
           </div>
         </article>
       `
