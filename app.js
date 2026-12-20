@@ -1,5 +1,5 @@
 (function () {
-  let activeTerm = "1";
+  let activeVol = "Vol 1: Pentateuch";
   let activeAge = "all";
   let searchQuery = "";
 
@@ -74,7 +74,7 @@
       <div class="hero-body">
         <span class="hero-badge">Up Next &bull; ${formatDate(next.date)}</span>
         <h2 class="hero-title">Story ${next.story}: ${next.title}</h2>
-        <p class="hero-meta">${next.passage} &bull; Term ${next.term}, Week ${next.week} &bull; ${next.volume}</p>
+        <p class="hero-meta">${next.passage} &bull; ${next.volume}</p>
         <div class="teachers" style="margin-bottom: 14px;">
           ${renderTeacherChips(next.teachers)}
         </div>
@@ -89,12 +89,13 @@
   function renderList() {
     const q = searchQuery.trim().toLowerCase();
     const filtered = LESSONS.filter((l) => {
-      if (activeTerm !== "all" && String(l.term) !== activeTerm) return false;
+      if (activeVol !== "all" && l.volume !== activeVol) return false;
       if (!q) return true;
       const haystack = [
         `story ${l.story}`,
         l.title,
         l.passage,
+        l.volume,
         l.teachers.k2,
         l.teachers["36"],
       ]
@@ -104,7 +105,11 @@
     });
 
     if (!filtered.length) {
-      listEl.innerHTML = `<div class="empty-state">No lessons match "${searchQuery}".</div>`;
+      listEl.innerHTML = `<div class="empty-state">${
+        q
+          ? `No stories match "${searchQuery}".`
+          : `No stories added for ${activeVol} yet.`
+      }</div>`;
       return;
     }
 
@@ -123,7 +128,7 @@
           <div class="lesson-body">
             <div class="lesson-top">
               <span class="story-pill">Story ${l.story}</span>
-              <span>Term ${l.term} Wk ${l.week} &bull; ${formatDate(l.date)}</span>
+              <span>${l.volume} &bull; ${formatDate(l.date)}</span>
             </div>
             <h3>${l.title}</h3>
             <p class="passage">${l.passage}</p>
@@ -149,7 +154,7 @@
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      activeTerm = btn.dataset.term;
+      activeVol = btn.dataset.vol;
       renderList();
     });
   });
