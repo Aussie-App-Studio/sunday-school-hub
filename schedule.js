@@ -33,7 +33,9 @@ const LESSONS = [
     title: "A Very Bad Day",
     passage: "Genesis 3",
     teachers: { k2: "TBA", "36": "TBA" },
-    files: [],
+    files: [
+      { label: "Story 2 Printables (ZIP)", path: "printables/term-1/printables-002.zip", age: "all" },
+    ],
   },
   {
     story: 3,
@@ -42,9 +44,11 @@ const LESSONS = [
     week: 3,
     date: "2027-02-21",
     title: "From Bad to Worse",
-    passage: "Genesis 4",
+    passage: "Genesis 3–4",
     teachers: { k2: "TBA", "36": "TBA" },
-    files: [],
+    files: [
+      { label: "Story 3 Printables (ZIP)", path: "printables/term-1/printables-003.zip", age: "all" },
+    ],
   },
   {
     story: 4,
@@ -52,10 +56,12 @@ const LESSONS = [
     term: 1,
     week: 4,
     date: "2027-02-28",
-    title: "A Whole Lot of Water",
+    title: "Rain, Rain, Go Away",
     passage: "Genesis 6–9",
     teachers: { k2: "TBA", "36": "TBA" },
-    files: [],
+    files: [
+      { label: "Story 4 Printables (ZIP)", path: "printables/term-1/printables-004.zip", age: "all" },
+    ],
   },
   {
     story: 5,
@@ -63,10 +69,12 @@ const LESSONS = [
     term: 1,
     week: 5,
     date: "2027-03-07",
-    title: "A Tall Tower and Lots of Languages",
-    passage: "Genesis 11",
+    title: "A Table and a Tower",
+    passage: "Genesis 10–11",
     teachers: { k2: "TBA", "36": "TBA" },
-    files: [],
+    files: [
+      { label: "Story 5 Printables (ZIP)", path: "printables/term-1/printables-005.zip", age: "all" },
+    ],
   },
   {
     story: 6,
@@ -74,10 +82,12 @@ const LESSONS = [
     term: 1,
     week: 6,
     date: "2027-03-14",
-    title: "God Calls Abram",
-    passage: "Genesis 12",
+    title: "The Father of Nations",
+    passage: "Genesis 11–13",
     teachers: { k2: "TBA", "36": "TBA" },
-    files: [],
+    files: [
+      { label: "Story 6 Printables (ZIP)", path: "printables/term-1/printables-006.zip", age: "all" },
+    ],
   },
   {
     story: 7,
@@ -85,10 +95,12 @@ const LESSONS = [
     term: 1,
     week: 7,
     date: "2027-03-21",
-    title: "God Makes a Covenant with Abram",
-    passage: "Genesis 15",
+    title: "Let’s Make a Deal",
+    passage: "Genesis 15; 17",
     teachers: { k2: "TBA", "36": "TBA" },
-    files: [],
+    files: [
+      { label: "Story 7 Printables (ZIP)", path: "printables/term-1/printables-007.zip", age: "all" },
+    ],
   },
   {
     story: 8,
@@ -96,10 +108,12 @@ const LESSONS = [
     term: 1,
     week: 8,
     date: "2027-03-28",
-    title: "Laughter in the Tent",
-    passage: "Genesis 18",
+    title: "The Judge Judges Justly",
+    passage: "Genesis 18–19",
     teachers: { k2: "TBA", "36": "TBA" },
-    files: [],
+    files: [
+      { label: "Story 8 Printables (ZIP)", path: "printables/term-1/printables-008.zip", age: "all" },
+    ],
   },
   {
     story: 9,
@@ -107,10 +121,12 @@ const LESSONS = [
     term: 1,
     week: 9,
     date: "2027-04-04",
-    title: "God Provides a Ram",
-    passage: "Genesis 22",
+    title: "It’s a Boy!",
+    passage: "Genesis 21–22",
     teachers: { k2: "TBA", "36": "TBA" },
-    files: [],
+    files: [
+      { label: "Story 9 Printables (ZIP)", path: "printables/term-1/printables-009.zip", age: "all" },
+    ],
   },
   {
     story: 10,
@@ -118,10 +134,12 @@ const LESSONS = [
     term: 1,
     week: 10,
     date: "2027-04-11",
-    title: "Jacob and Esau",
-    passage: "Genesis 25, 27",
+    title: "God’s Tricky, Hairy, Blessed People",
+    passage: "Genesis 25; 27",
     teachers: { k2: "TBA", "36": "TBA" },
-    files: [],
+    files: [
+      { label: "Story 10 Printables (ZIP)", path: "printables/term-1/printables-010.zip", age: "all" },
+    ],
   },
 
   // ---- TERM 2 (Volume 1: Pentateuch, Stories 11–20) ----
