@@ -1,50 +1,208 @@
 (function () {
-  let activeVol = "Vol 1: Pentateuch";
-  let activeAge = "all";
-  let activeView = "grid";
-  let searchQuery = "";
+  const PREF_AGE_KEY = "ssh_pref_age";
+  const PREF_VIEW_KEY = "ssh_pref_view";
+  const DRAFT_KEY = "ssh_schedule_draft_v1";
 
+  const NSW_PRESETS = {
+    "2027": [
+      { date: "2027-04-11", label: "NSW Autumn School Holidays", type: "holiday" },
+      { date: "2027-04-18", label: "NSW Autumn School Holidays", type: "holiday" },
+      { date: "2027-04-25", label: "NSW Autumn School Holidays", type: "holiday" },
+      { date: "2027-07-04", label: "NSW Winter School Holidays", type: "holiday" },
+      { date: "2027-07-11", label: "NSW Winter School Holidays", type: "holiday" },
+      { date: "2027-07-18", label: "NSW Winter School Holidays", type: "holiday" },
+      { date: "2027-09-26", label: "NSW Spring School Holidays", type: "holiday" },
+      { date: "2027-10-03", label: "NSW Spring School Holidays", type: "holiday" },
+      { date: "2027-10-10", label: "NSW Spring School Holidays", type: "holiday" },
+      { date: "2027-12-26", label: "NSW Summer School Holidays", type: "holiday" },
+      { date: "2028-01-02", label: "NSW Summer School Holidays", type: "holiday" },
+      { date: "2028-01-09", label: "NSW Summer School Holidays", type: "holiday" },
+      { date: "2028-01-16", label: "NSW Summer School Holidays", type: "holiday" },
+      { date: "2028-01-23", label: "NSW Summer School Holidays", type: "holiday" },
+      { date: "2028-01-30", label: "NSW Summer School Holidays", type: "holiday" },
+    ],
+    "2028": [
+      { date: "2028-04-09", label: "NSW Autumn School Holidays", type: "holiday" },
+      { date: "2028-04-16", label: "NSW Autumn School Holidays", type: "holiday" },
+      { date: "2028-04-23", label: "NSW Autumn School Holidays", type: "holiday" },
+      { date: "2028-07-09", label: "NSW Winter School Holidays", type: "holiday" },
+      { date: "2028-07-16", label: "NSW Winter School Holidays", type: "holiday" },
+      { date: "2028-07-23", label: "NSW Winter School Holidays", type: "holiday" },
+      { date: "2028-10-01", label: "NSW Spring School Holidays", type: "holiday" },
+      { date: "2028-10-08", label: "NSW Spring School Holidays", type: "holiday" },
+      { date: "2028-10-15", label: "NSW Spring School Holidays", type: "holiday" },
+      { date: "2028-12-24", label: "NSW Summer School Holidays", type: "holiday" },
+      { date: "2028-12-31", label: "NSW Summer School Holidays", type: "holiday" },
+      { date: "2029-01-07", label: "NSW Summer School Holidays", type: "holiday" },
+      { date: "2029-01-14", label: "NSW Summer School Holidays", type: "holiday" },
+      { date: "2029-01-21", label: "NSW Summer School Holidays", type: "holiday" },
+      { date: "2029-01-28", label: "NSW Summer School Holidays", type: "holiday" },
+    ],
+  };
+
+  const SPECIAL_PRESETS = {
+    easter2027: [
+      { date: "2027-03-07", story: "Easter 1", pausesRegular: true },
+      { date: "2027-03-14", story: "Easter 2", pausesRegular: true },
+      { date: "2027-03-21", story: "Easter 3", pausesRegular: true },
+      { date: "2027-03-28", story: "Easter 4", pausesRegular: true },
+    ],
+    christmas2027: [
+      { date: "2027-11-28", story: "Christmas 1", pausesRegular: true },
+      { date: "2027-12-05", story: "Christmas 2", pausesRegular: true },
+      { date: "2027-12-12", story: "Christmas 3", pausesRegular: true },
+      { date: "2027-12-19", story: "Christmas 4", pausesRegular: true },
+    ],
+  };
+
+  // State
+  let activeVol = "schedule";
+  let activeAge = loadPref(PREF_AGE_KEY, ["all", "k2", "36"], "all");
+  let activeView = loadPref(PREF_VIEW_KEY, ["grid", "legacy"], "grid");
+  let scheduleScope = "upcoming"; // "upcoming" | "all"
+  let searchQuery = "";
+  let activeSchedTab = "timeline"; // "timeline" | "teachers"
+  let schedYearFilter = "all";
+  let toastTimer = null;
+
+  // DOM refs
   const churchEl = document.getElementById("church-name");
   const upNextEl = document.getElementById("up-next-section");
   const listEl = document.getElementById("lesson-list");
   const searchInput = document.getElementById("search-input");
+  const viewToggleEl = document.getElementById("view-toggle");
   const modalBackdrop = document.getElementById("lesson-modal");
   const modalContent = document.getElementById("modal-content");
   const modalCloseBtn = document.getElementById("modal-close");
+  const schedulerBackdrop = document.getElementById("scheduler-modal");
+  const schedulerBody = document.getElementById("scheduler-body");
+  const schedulerCloseBtn = document.getElementById("scheduler-close");
+  const openSchedulerBtn = document.getElementById("open-scheduler-btn");
+  const footerSchedulerBtn = document.getElementById("footer-scheduler-btn");
+  const draftDot = document.getElementById("draft-dot");
+  const draftBanner = document.getElementById("scheduler-draft-banner");
+  const bannerDownloadBtn = document.getElementById("banner-download-btn");
+  const bannerResetBtn = document.getElementById("banner-reset-btn");
+  const toastEl = document.getElementById("toast");
 
-  if (CONFIG && CONFIG.churchName) {
-    churchEl.textContent = CONFIG.churchName;
+  // ---------- Helpers ----------
+
+  function loadPref(key, allowed, fallback) {
+    try {
+      const val = localStorage.getItem(key);
+      return allowed.includes(val) ? val : fallback;
+    } catch {
+      return fallback;
+    }
   }
 
-  function formatDate(isoDate) {
-    const d = new Date(isoDate + "T00:00:00");
+  function savePref(key, val) {
+    try {
+      localStorage.setItem(key, val);
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2600);
+  }
+
+  function getLocalIsoDate(dateObj) {
+    const d = dateObj || new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function parseIsoDate(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function addDays(iso, days) {
+    const d = parseIsoDate(iso);
+    d.setDate(d.getDate() + days);
+    return getLocalIsoDate(d);
+  }
+
+  function snapToSunday(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "2027-02-07";
+    const d = parseIsoDate(iso);
+    const dow = d.getDay(); // 0 = Sun
+    if (dow === 0) return iso;
+    // Snap to upcoming Sunday
+    d.setDate(d.getDate() + (7 - dow));
+    return getLocalIsoDate(d);
+  }
+
+  function getSundaysInRange(fromIso, toIso) {
+    if (!fromIso || !toIso || fromIso > toIso) return [];
+    const sundays = [];
+    let cur = snapToSunday(fromIso);
+    while (cur <= toIso) {
+      sundays.push(cur);
+      cur = addDays(cur, 7);
+    }
+    return sundays;
+  }
+
+  function formatDate(isoDate, includeYear) {
+    if (!isoDate) return "Unscheduled";
+    const d = parseIsoDate(isoDate);
     return d.toLocaleDateString("en-AU", {
       weekday: "short",
       day: "numeric",
       month: "short",
+      ...(includeYear ? { year: "numeric" } : {}),
     });
   }
 
-  function getNextLesson() {
-    const today = new Date().toISOString().slice(0, 10);
-    return LESSONS.find((l) => l.date >= today) || LESSONS[0];
+  function formatMonthYear(isoDate) {
+    const d = parseIsoDate(isoDate);
+    return d.toLocaleDateString("en-AU", { month: "long", year: "numeric" });
   }
 
-  function filterFiles(files) {
-    if (!files || !files.length) return [];
-    if (activeAge === "all") return files;
-    return files.filter((f) => f.age === "all" || f.age === activeAge);
+  function formatStoryBadge(story) {
+    return typeof story === "number" ? `Story ${story}` : String(story);
   }
 
-  function renderTeacherChips(teachers) {
-    const chips = [];
-    if (activeAge === "all" || activeAge === "k2") {
-      chips.push(`<span class="teacher-chip"><strong>K–2:</strong> ${teachers.k2}</span>`);
-    }
-    if (activeAge === "all" || activeAge === "36") {
-      chips.push(`<span class="teacher-chip"><strong>3–6:</strong> ${teachers["36"]}</span>`);
-    }
-    return chips.join("");
+  function formatStoryPrefix(story) {
+    return typeof story === "number" ? `Story ${story}:` : `${story}:`;
+  }
+
+  function storyToHash(story) {
+    return "#story-" + String(story).toLowerCase().replace(/\s+/g, "-");
+  }
+
+  function hashToLesson(hash) {
+    if (!hash || !hash.startsWith("#story-")) return null;
+    const slug = hash.slice("#story-".length).toLowerCase();
+    return LESSONS.find(
+      (l) => String(l.story).toLowerCase().replace(/\s+/g, "-") === slug
+    );
+  }
+
+  function getThumbAttrs(youtubeId, alt, lazy) {
+    // Use true 16:9 thumbnails (maxresdefault -> fallback mqdefault) to avoid 4:3 hqdefault black bars
+    const src = `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`;
+    const fallback = `https://img.youtube.com/vi/${youtubeId}/mqdefault.jpg`;
+    return `src="${src}" alt="${escapeHtml(alt)}"${lazy ? ' loading="lazy"' : ""} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallback}';}"`;
   }
 
   function getVideoUrl(lesson) {
@@ -53,20 +211,288 @@
       : `https://www.thebiggeststory.com/lesson/${lesson.story}/read/`;
   }
 
-  function renderActionButtons(lesson) {
-    const officialUrl = lesson.officialUrl || `https://www.thebiggeststory.com/lesson/${lesson.story}/`;
+  // ---------- Config & Draft Persistence ----------
+
+  function cloneConfig(cfg) {
+    return JSON.parse(JSON.stringify(cfg));
+  }
+
+  function getBaseConfig() {
+    if (typeof SCHEDULE_CONFIG !== "undefined" && SCHEDULE_CONFIG) {
+      return {
+        churchName: SCHEDULE_CONFIG.churchName || (typeof CONFIG !== "undefined" && CONFIG.churchName) || "Sunday School Hub",
+        startDate: snapToSunday(SCHEDULE_CONFIG.startDate || "2027-02-07"),
+        startStory: Number(SCHEDULE_CONFIG.startStory) || 1,
+        teachersList: Array.isArray(SCHEDULE_CONFIG.teachersList) ? [...SCHEDULE_CONFIG.teachersList] : [],
+        blockouts: Array.isArray(SCHEDULE_CONFIG.blockouts) ? cloneConfig(SCHEDULE_CONFIG.blockouts) : [],
+        specials: Array.isArray(SCHEDULE_CONFIG.specials) ? cloneConfig(SCHEDULE_CONFIG.specials) : [],
+        roster: SCHEDULE_CONFIG.roster ? cloneConfig(SCHEDULE_CONFIG.roster) : {},
+      };
+    }
+    return {
+      churchName: (typeof CONFIG !== "undefined" && CONFIG.churchName) || "Sunday School Hub",
+      startDate: "2027-02-07",
+      startStory: 1,
+      teachersList: [],
+      blockouts: [],
+      specials: [],
+      roster: {},
+    };
+  }
+
+  let hasDraft = false;
+  let activeConfig = loadActiveConfig();
+
+  function loadActiveConfig() {
+    const base = getBaseConfig();
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        hasDraft = true;
+        return {
+          ...base,
+          ...parsed,
+          startDate: snapToSunday(parsed.startDate || base.startDate),
+          startStory: Number(parsed.startStory) || 1,
+          teachersList: Array.isArray(parsed.teachersList) ? parsed.teachersList : [],
+          blockouts: Array.isArray(parsed.blockouts) ? parsed.blockouts : [],
+          specials: Array.isArray(parsed.specials) ? parsed.specials : [],
+          roster: parsed.roster && typeof parsed.roster === "object" ? parsed.roster : {},
+        };
+      }
+    } catch {
+      // ignore corrupted draft
+    }
+    hasDraft = false;
+    return base;
+  }
+
+  function saveDraft() {
+    hasDraft = true;
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(activeConfig));
+    } catch {
+      // ignore
+    }
+    syncDraftIndicators();
+    recomputeAndRender();
+  }
+
+  function discardDraft() {
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // ignore
+    }
+    activeConfig = getBaseConfig();
+    hasDraft = false;
+    syncDraftIndicators();
+    recomputeAndRender();
+    if (!schedulerBackdrop.hidden) renderScheduler();
+    showToast("Local draft discarded — restored repo schedule.");
+  }
+
+  function syncDraftIndicators() {
+    draftDot.hidden = !hasDraft;
+    draftBanner.hidden = !hasDraft;
+  }
+
+  // ---------- Auto-Cascading Schedule Engine ----------
+
+  const regularLessons = LESSONS.filter((l) => typeof l.story === "number").sort(
+    (a, b) => a.story - b.story
+  );
+  const specialLessons = LESSONS.filter((l) => typeof l.story !== "number");
+
+  let computedTimeline = [];
+  let lessonScheduleMap = new Map();
+
+  function computeSchedule(cfg) {
+    const startIso = snapToSunday(cfg.startDate);
+    const startStory = Math.max(1, Math.min(104, Number(cfg.startStory) || 1));
+
+    const blockoutMap = new Map();
+    (cfg.blockouts || []).forEach((b) => {
+      if (b && b.date) blockoutMap.set(b.date, b);
+    });
+
+    const specialMap = new Map();
+    (cfg.specials || []).forEach((s) => {
+      if (s && s.date && s.story) specialMap.set(s.date, s);
+    });
+
+    const roster = cfg.roster || {};
+    const queue = regularLessons.filter((l) => l.story >= startStory);
+
+    const timeline = [];
+    const scheduleMap = new Map();
+
+    // Find the latest explicit blockout/special date so we don't cut off early
+    let curDate = startIso;
+    let qIdx = 0;
+    let safety = 0;
+
+    while (qIdx < queue.length && safety < 400) {
+      safety++;
+      const blockout = blockoutMap.get(curDate);
+      const special = specialMap.get(curDate);
+      const dayTeachers = {
+        k2: (roster[curDate] && roster[curDate].k2) || "TBA",
+        "36": (roster[curDate] && roster[curDate]["36"]) || "TBA",
+      };
+
+      if (blockout) {
+        timeline.push({
+          type: "blockout",
+          date: curDate,
+          label: blockout.label || "No Sunday School",
+          category: blockout.type || "custom",
+        });
+      } else if (special) {
+        const spLesson = specialLessons.find((l) => l.story === special.story);
+        if (spLesson) {
+          timeline.push({
+            type: "special",
+            date: curDate,
+            lesson: spLesson,
+            teachers: dayTeachers,
+            pausesRegular: special.pausesRegular !== false,
+          });
+          scheduleMap.set(String(spLesson.story), {
+            date: curDate,
+            teachers: dayTeachers,
+          });
+        }
+        if (special.pausesRegular === false) {
+          const reg = queue[qIdx++];
+          scheduleMap.set(String(reg.story), {
+            date: curDate,
+            teachers: dayTeachers,
+          });
+        }
+      } else {
+        const reg = queue[qIdx++];
+        timeline.push({
+          type: "lesson",
+          date: curDate,
+          lesson: reg,
+          teachers: dayTeachers,
+        });
+        scheduleMap.set(String(reg.story), {
+          date: curDate,
+          teachers: dayTeachers,
+        });
+      }
+
+      curDate = addDays(curDate, 7);
+    }
+
+    computedTimeline = timeline;
+    lessonScheduleMap = scheduleMap;
+  }
+
+  function getLessonDate(lesson) {
+    const entry = lessonScheduleMap.get(String(lesson.story));
+    return entry ? entry.date : null;
+  }
+
+  function getLessonTeachers(lesson) {
+    const entry = lessonScheduleMap.get(String(lesson.story));
+    if (entry && entry.teachers) return entry.teachers;
+    return lesson.teachers || { k2: "TBA", "36": "TBA" };
+  }
+
+  function getNextSundayContext() {
+    const today = getLocalIsoDate();
+    const upcomingEntries = computedTimeline.filter((item) => item.date >= today);
+    const nextTeaching =
+      upcomingEntries.find((item) => item.type === "lesson" || item.type === "special") ||
+      computedTimeline.find((item) => item.type === "lesson" || item.type === "special") ||
+      null;
+
+    // Check if the very next Sunday is a blockout before the next teaching Sunday
+    const immediateBlockout =
+      upcomingEntries.length && upcomingEntries[0].type === "blockout"
+        ? upcomingEntries[0]
+        : null;
+
+    return { nextTeaching, immediateBlockout };
+  }
+
+  // ---------- File & Button Rendering ----------
+
+  function normalizeFiles(files) {
+    if (!files || !files.length) return [];
+    const rank = (f) => {
+      const l = (f.label || "").toLowerCase();
+      if (l.includes("coloring")) return 1;
+      if (l.includes("activity")) return 2;
+      if (f.age === "k2") return 3;
+      if (f.age === "36") return 4;
+      return 5;
+    };
+    const sorted = [...files].sort((a, b) => rank(a) - rank(b));
+    if (activeAge === "all") return sorted;
+    return sorted.filter((f) => f.age === "all" || f.age === activeAge);
+  }
+
+  function renderTeacherChips(teachers) {
+    const chips = [];
+    if (activeAge === "all" || activeAge === "k2") {
+      const name = teachers.k2 || "TBA";
+      const tbaClass = name.toUpperCase() === "TBA" ? " is-tba" : "";
+      chips.push(
+        `<span class="teacher-chip${tbaClass}"><strong>K–2:</strong> ${escapeHtml(name)}</span>`
+      );
+    }
+    if (activeAge === "all" || activeAge === "36") {
+      const name = teachers["36"] || "TBA";
+      const tbaClass = name.toUpperCase() === "TBA" ? " is-tba" : "";
+      chips.push(
+        `<span class="teacher-chip${tbaClass}"><strong>3–6:</strong> ${escapeHtml(name)}</span>`
+      );
+    }
+    return chips.join("");
+  }
+
+  function renderCompactTeachers(teachers) {
+    const parts = [];
+    if (activeAge === "all" || activeAge === "k2") {
+      const name = teachers.k2 || "TBA";
+      const cls = name.toUpperCase() === "TBA" ? ' class="tba-tag"' : "";
+      parts.push(`<span${cls}>K–2: ${escapeHtml(name)}</span>`);
+    }
+    if (activeAge === "all" || activeAge === "36") {
+      const name = teachers["36"] || "TBA";
+      const cls = name.toUpperCase() === "TBA" ? ' class="tba-tag"' : "";
+      parts.push(`<span${cls}>3–6: ${escapeHtml(name)}</span>`);
+    }
+    return `<span class="compact-teachers">${parts.join("")}</span>`;
+  }
+
+  function renderActionButtons(lesson, options) {
+    const opts = options || {};
+    const officialUrl =
+      lesson.officialUrl || `https://www.thebiggeststory.com/lesson/${lesson.story}/`;
     const videoUrl = getVideoUrl(lesson);
-    const localFiles = filterFiles(lesson.files);
+    const localFiles = normalizeFiles(lesson.files);
     const fileButtons = localFiles
       .map(
         (f) =>
-          `<a class="btn btn-accent" href="${f.path}" target="_blank" rel="noopener">${f.label}</a>`
+          `<a class="btn btn-accent" href="${f.path}" target="_blank" rel="noopener">${escapeHtml(f.label)}</a>`
       )
       .join("");
 
+    const videoBtn =
+      opts.inlinePlay && lesson.youtubeId
+        ? `<button type="button" class="btn" id="modal-play-inline-btn">&#9654; Play Video Here</button>
+           <a class="btn" href="${videoUrl}" target="_blank" rel="noopener">YouTube &#8599;</a>`
+        : `<a class="btn" href="${videoUrl}" target="_blank" rel="noopener">&#9654; Watch Video</a>`;
+
     return `
       <a class="btn btn-primary" href="${officialUrl}" target="_blank" rel="noopener">Open Lesson</a>
-      <a class="btn" href="${videoUrl}" target="_blank" rel="noopener">&#9654; Watch Video</a>
+      ${videoBtn}
       ${fileButtons}
     `;
   }
@@ -76,7 +502,7 @@
     const btns = lesson.extras
       .map(
         (e) =>
-          `<a class="btn" href="${e.path}" target="_blank" rel="noopener">${e.label}</a>`
+          `<a class="btn" href="${e.path}" target="_blank" rel="noopener">${escapeHtml(e.label)}</a>`
       )
       .join("");
     return `
@@ -87,16 +513,26 @@
     `;
   }
 
+  // ---------- Up Next Hero ----------
+
   function renderUpNext() {
-    const next = getNextLesson();
-    if (!next) return;
+    const { nextTeaching, immediateBlockout } = getNextSundayContext();
+    if (!nextTeaching) return;
+    const next = nextTeaching.lesson;
+    const teachers = nextTeaching.teachers;
+
+    const noticeHtml = immediateBlockout
+      ? `<div class="hero-notice">&#9728; No Sunday School on ${formatDate(immediateBlockout.date)} (${escapeHtml(immediateBlockout.label)}) — next lesson:</div>`
+      : "";
+
     upNextEl.innerHTML = `
       <div class="hero-body">
-        <span class="hero-badge">Up Next &bull; ${formatDate(next.date)}</span>
-        <h2 class="hero-title">Story ${next.story}: ${next.title}</h2>
-        <p class="hero-meta">${next.passage} &bull; ${next.volume}</p>
+        ${noticeHtml}
+        <span class="hero-badge">Up Next &bull; ${formatDate(nextTeaching.date)}</span>
+        <h2 class="hero-title">${formatStoryPrefix(next.story)} ${escapeHtml(next.title)}</h2>
+        <p class="hero-meta">${escapeHtml(next.passage)} &bull; ${escapeHtml(next.volume)}</p>
         <div class="teachers" style="margin-bottom: 14px;">
-          ${renderTeacherChips(next.teachers)}
+          ${renderTeacherChips(teachers)}
         </div>
         <div class="actions">
           ${renderActionButtons(next)}
@@ -104,65 +540,285 @@
       </div>
       ${
         next.youtubeId
-          ? `<a class="hero-art" href="${getVideoUrl(next)}" target="_blank" rel="noopener" aria-label="Watch video for Story ${next.story}: ${next.title}">
-               <img src="https://img.youtube.com/vi/${next.youtubeId}/hqdefault.jpg" alt="Story ${next.story}: ${next.title}" />
-               <span class="play-badge">&#9654;</span>
-             </a>`
+          ? `<button type="button" class="hero-art" id="hero-play-btn" aria-label="Open ${escapeHtml(formatStoryBadge(next.story))}: ${escapeHtml(next.title)} and play video">
+               <img ${getThumbAttrs(next.youtubeId, `${formatStoryBadge(next.story)}: ${next.title}`, false)} />
+               <span class="play-badge" aria-hidden="true">&#9654;</span>
+             </button>`
           : ""
       }
     `;
+
+    const heroPlayBtn = document.getElementById("hero-play-btn");
+    if (heroPlayBtn) {
+      heroPlayBtn.addEventListener("click", () => openLessonModal(next.story, true));
+    }
   }
 
-  function openLessonModal(storyNum) {
+  // ---------- Lesson Detail Modal ----------
+
+  function openLessonModal(storyNum, autoPlayVideo) {
     const l = LESSONS.find((item) => String(item.story) === String(storyNum));
     if (!l) return;
+
+    const scheduledDate = getLessonDate(l);
+    const teachers = getLessonTeachers(l);
+    const isSpecial = typeof l.story !== "number";
+
+    const mediaHtml = l.youtubeId
+      ? autoPlayVideo
+        ? `<div class="modal-video-wrap">
+             <iframe
+               src="https://www.youtube-nocookie.com/embed/${l.youtubeId}?autoplay=1&rel=0"
+               title="${escapeHtml(l.title)}"
+               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+               allowfullscreen
+             ></iframe>
+           </div>`
+        : `<button type="button" class="card-thumb" id="modal-thumb-play" aria-label="Play video for ${escapeHtml(formatStoryBadge(l.story))}: ${escapeHtml(l.title)}">
+             <img ${getThumbAttrs(l.youtubeId, `${formatStoryBadge(l.story)}: ${l.title}`, false)} />
+             <span class="play-badge" aria-hidden="true">&#9654;</span>
+           </button>`
+      : "";
+
     modalContent.innerHTML = `
-      ${
-        l.youtubeId
-          ? `<a class="card-thumb" href="${getVideoUrl(l)}" target="_blank" rel="noopener" aria-label="Watch video for Story ${l.story}: ${l.title}">
-               <img src="https://img.youtube.com/vi/${l.youtubeId}/hqdefault.jpg" alt="Story ${l.story}: ${l.title}" />
-               <span class="play-badge">&#9654;</span>
-             </a>`
-          : ""
-      }
+      <div id="modal-media-slot">${mediaHtml}</div>
       <div class="modal-body">
         <div class="lesson-top">
-          <span class="story-pill">Story ${l.story}</span>
-          <span>${l.volume} &bull; ${formatDate(l.date)}</span>
+          <span class="story-pill${isSpecial ? " special-pill" : ""}">${escapeHtml(formatStoryBadge(l.story))}</span>
+          <span>${escapeHtml(l.volume)} &bull; ${scheduledDate ? formatDate(scheduledDate, true) : "Unscheduled"}</span>
         </div>
-        <h2 id="modal-title">${l.title}</h2>
-        <p class="passage">${l.passage}</p>
+        <h2 id="modal-title">${escapeHtml(l.title)}</h2>
+        <p class="passage">${escapeHtml(l.passage)}</p>
         <div class="teachers">
-          ${renderTeacherChips(l.teachers)}
+          ${renderTeacherChips(teachers)}
         </div>
         <div class="actions">
-          ${renderActionButtons(l)}
+          ${renderActionButtons(l, { inlinePlay: true })}
         </div>
         ${renderExtras(l)}
+        <div class="modal-footer-bar">
+          <span>Share directly with a teacher</span>
+          <button type="button" class="btn btn-sm" id="modal-copy-link-btn">Copy Lesson Link</button>
+        </div>
       </div>
     `;
+
+    const activateInlinePlayer = () => {
+      if (!l.youtubeId) return;
+      const slot = document.getElementById("modal-media-slot");
+      if (!slot) return;
+      slot.innerHTML = `
+        <div class="modal-video-wrap">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/${l.youtubeId}?autoplay=1&rel=0"
+            title="${escapeHtml(l.title)}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      `;
+    };
+
+    const thumbPlay = document.getElementById("modal-thumb-play");
+    if (thumbPlay) thumbPlay.addEventListener("click", activateInlinePlayer);
+
+    const inlinePlayBtn = document.getElementById("modal-play-inline-btn");
+    if (inlinePlayBtn) inlinePlayBtn.addEventListener("click", activateInlinePlayer);
+
+    const copyLinkBtn = document.getElementById("modal-copy-link-btn");
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener("click", () => {
+        const shareUrl = `${window.location.origin}${window.location.pathname}${storyToHash(l.story)}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => showToast("Lesson link copied!"));
+        } else {
+          showToast(shareUrl);
+        }
+      });
+    }
+
+    const hash = storyToHash(l.story);
+    if (window.location.hash !== hash) {
+      history.replaceState(null, "", hash);
+    }
+
     modalBackdrop.hidden = false;
     document.body.style.overflow = "hidden";
+    modalCloseBtn.focus();
   }
 
   function closeLessonModal() {
     modalBackdrop.hidden = true;
-    document.body.style.overflow = "";
+    modalContent.innerHTML = ""; // stops any playing iframe
+    if (schedulerBackdrop.hidden) {
+      document.body.style.overflow = "";
+    }
+    if (window.location.hash.startsWith("#story-")) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
+
+  // ---------- Main List & Chronological Schedule View ----------
+
+  function renderScheduleView() {
+    const q = searchQuery.trim().toLowerCase();
+    const today = getLocalIsoDate();
+    const { nextTeaching } = getNextSundayContext();
+
+    let items = computedTimeline;
+    if (scheduleScope === "upcoming" && !q) {
+      items = items.filter((item) => item.date >= today);
+      if (!items.length) items = computedTimeline.slice(-12);
+    }
+
+    if (q) {
+      items = items.filter((item) => {
+        if (item.type === "blockout") {
+          return (
+            item.label.toLowerCase().includes(q) ||
+            formatDate(item.date, true).toLowerCase().includes(q) ||
+            "holiday blockout".includes(q)
+          );
+        }
+        const l = item.lesson;
+        const t = item.teachers;
+        const haystack = [
+          formatStoryBadge(l.story),
+          l.title,
+          l.passage,
+          l.volume,
+          formatDate(item.date, true),
+          t.k2,
+          t["36"],
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    listEl.classList.remove("compact-grid");
+    listEl.classList.add("schedule-list");
+
+    const blockoutCount = computedTimeline.filter((i) => i.type === "blockout").length;
+    const toolbarHtml = `
+      <div class="schedule-toolbar">
+        <div class="schedule-filter-group">
+          <div class="view-toggle" role="group" aria-label="Schedule time range">
+            <button type="button" class="view-btn${scheduleScope === "upcoming" ? " active" : ""}" data-scope="upcoming">Upcoming</button>
+            <button type="button" class="view-btn${scheduleScope === "all" ? " active" : ""}" data-scope="all">Full Plan (${computedTimeline.length} wks)</button>
+          </div>
+          <span>${blockoutCount} blockout Sunday${blockoutCount === 1 ? "" : "s"} active</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" id="inline-open-scheduler-btn">&#128197; Edit Dates &amp; Blockouts</button>
+      </div>
+    `;
+
+    if (!items.length) {
+      listEl.innerHTML = `${toolbarHtml}<div class="empty-state">No scheduled Sundays match "${escapeHtml(searchQuery)}".</div>`;
+      bindScheduleViewControls();
+      return;
+    }
+
+    let currentMonth = "";
+    const rowsHtml = items
+      .map((item) => {
+        const monthHeading = formatMonthYear(item.date);
+        let headingHtml = "";
+        if (monthHeading !== currentMonth) {
+          currentMonth = monthHeading;
+          headingHtml = `<h3 class="schedule-month-heading">${escapeHtml(monthHeading)}</h3>`;
+        }
+
+        if (item.type === "blockout") {
+          return `
+            ${headingHtml}
+            <div class="schedule-blockout-row">
+              <div class="schedule-blockout-left">
+                <span class="schedule-blockout-date">${formatDate(item.date)}</span>
+                <span class="schedule-blockout-badge">No Sunday School</span>
+                <strong>${escapeHtml(item.label)}</strong>
+              </div>
+              <span style="font-size:0.78rem;">Curriculum pauses &amp; resumes next week</span>
+            </div>
+          `;
+        }
+
+        const l = item.lesson;
+        const isNext = nextTeaching && nextTeaching.date === item.date && nextTeaching.lesson.story === l.story;
+        const isPast = item.date < today;
+        const isSpecial = item.type === "special";
+
+        return `
+          ${headingHtml}
+          <button type="button" class="schedule-row${isNext ? " is-next" : ""}${isPast ? " is-past" : ""}" data-story="${escapeHtml(l.story)}">
+            <div class="schedule-date-col">
+              <span class="schedule-date-main">${formatDate(item.date)}</span>
+              <span class="schedule-date-sub">${isNext ? "Up Next" : isPast ? "Completed" : formatStoryBadge(l.story)}</span>
+            </div>
+            <div class="schedule-row-thumb">
+              ${l.youtubeId ? `<img ${getThumbAttrs(l.youtubeId, l.title, true)} />` : ""}
+            </div>
+            <div class="schedule-info-col">
+              <div class="schedule-info-title">
+                <span class="story-pill${isSpecial ? " special-pill" : ""}" style="margin-right:6px;">${escapeHtml(formatStoryBadge(l.story))}</span>
+                ${escapeHtml(l.title)}
+              </div>
+              <div class="schedule-info-meta">${escapeHtml(l.passage)} &bull; ${escapeHtml(l.volume)}</div>
+            </div>
+            <div class="schedule-teachers-col">
+              ${renderTeacherChips(item.teachers)}
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+
+    listEl.innerHTML = toolbarHtml + rowsHtml;
+    bindScheduleViewControls();
+  }
+
+  function bindScheduleViewControls() {
+    listEl.querySelectorAll("[data-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scheduleScope = btn.dataset.scope;
+        renderList();
+      });
+    });
+    const inlineBtn = document.getElementById("inline-open-scheduler-btn");
+    if (inlineBtn) inlineBtn.addEventListener("click", () => openScheduler("timeline"));
+
+    listEl.querySelectorAll(".schedule-row").forEach((row) => {
+      row.addEventListener("click", () => openLessonModal(row.dataset.story, false));
+    });
   }
 
   function renderList() {
+    // Toggle Grid/Legacy switcher visibility on Schedule tab
+    viewToggleEl.style.display = activeVol === "schedule" ? "none" : "inline-flex";
+
+    if (activeVol === "schedule") {
+      renderScheduleView();
+      return;
+    }
+
+    listEl.classList.remove("schedule-list");
     const q = searchQuery.trim().toLowerCase();
-    const nextLesson = getNextLesson();
+    const { nextTeaching } = getNextSundayContext();
+
     const filtered = LESSONS.filter((l) => {
       if (activeVol !== "all" && l.volume !== activeVol) return false;
       if (!q) return true;
+      const teachers = getLessonTeachers(l);
+      const scheduledDate = getLessonDate(l);
       const haystack = [
-        `story ${l.story}`,
+        formatStoryBadge(l.story),
         l.title,
         l.passage,
         l.volume,
-        l.teachers.k2,
-        l.teachers["36"],
+        scheduledDate ? formatDate(scheduledDate, true) : "",
+        teachers.k2,
+        teachers["36"],
       ]
         .join(" ")
         .toLowerCase();
@@ -173,8 +829,8 @@
       listEl.classList.remove("compact-grid");
       listEl.innerHTML = `<div class="empty-state">${
         q
-          ? `No stories match "${searchQuery}".`
-          : `No stories added for ${activeVol} yet.`
+          ? `No stories match "${escapeHtml(searchQuery)}".`
+          : `No stories added for ${escapeHtml(activeVol)} yet.`
       }</div>`;
       return;
     }
@@ -182,109 +838,601 @@
     if (activeView === "grid") {
       listEl.classList.add("compact-grid");
       listEl.innerHTML = filtered
-        .map(
-          (l) => `
-          <button type="button" class="compact-card" data-story="${l.story}">
-            <div class="compact-thumb">
-              ${
-                l.youtubeId
-                  ? `<img src="https://img.youtube.com/vi/${l.youtubeId}/hqdefault.jpg" alt="Story ${l.story}: ${l.title}" loading="lazy" />`
-                  : ""
-              }
-            </div>
-            <div class="compact-body">
-              <span class="compact-kicker">${l.story}. ${l.passage}</span>
-              <span class="compact-title">${l.title}</span>
-              <span class="compact-date">${formatDate(l.date)}</span>
-              ${
-                nextLesson && nextLesson.story === l.story
-                  ? `<span class="current-pill">Current Lesson</span>`
-                  : ""
-              }
-            </div>
-          </button>
-        `
-        )
+        .map((l) => {
+          const scheduledDate = getLessonDate(l);
+          const teachers = getLessonTeachers(l);
+          const isNext = nextTeaching && String(nextTeaching.lesson.story) === String(l.story);
+          return `
+            <button type="button" class="compact-card" data-story="${escapeHtml(l.story)}">
+              <div class="compact-thumb">
+                ${
+                  l.youtubeId
+                    ? `<img ${getThumbAttrs(l.youtubeId, `${formatStoryBadge(l.story)}: ${l.title}`, true)} />`
+                    : ""
+                }
+              </div>
+              <div class="compact-body">
+                <span class="compact-kicker">${escapeHtml(formatStoryBadge(l.story))} &bull; ${escapeHtml(l.passage)}</span>
+                <span class="compact-title">${escapeHtml(l.title)}</span>
+                <span class="compact-date">${scheduledDate ? formatDate(scheduledDate, true) : "Not scheduled yet"}</span>
+                ${renderCompactTeachers(teachers)}
+                ${isNext ? `<span class="current-pill">Up Next</span>` : ""}
+              </div>
+            </button>
+          `;
+        })
         .join("");
 
       listEl.querySelectorAll(".compact-card").forEach((card) => {
-        card.addEventListener("click", () => openLessonModal(card.dataset.story));
+        card.addEventListener("click", () => openLessonModal(card.dataset.story, false));
       });
       return;
     }
 
     listEl.classList.remove("compact-grid");
     listEl.innerHTML = filtered
-      .map(
-        (l) => `
-        <article class="lesson-card">
-          ${
-            l.youtubeId
-              ? `<a class="card-thumb" href="${getVideoUrl(l)}" target="_blank" rel="noopener" aria-label="Watch video for Story ${l.story}: ${l.title}">
-                   <img src="https://img.youtube.com/vi/${l.youtubeId}/hqdefault.jpg" alt="Story ${l.story}: ${l.title}" loading="lazy" />
-                   <span class="play-badge">&#9654;</span>
-                 </a>`
-              : ""
-          }
-          <div class="lesson-body">
-            <div class="lesson-top">
-              <span class="story-pill">Story ${l.story}</span>
-              <span>${l.volume} &bull; ${formatDate(l.date)}</span>
+      .map((l) => {
+        const scheduledDate = getLessonDate(l);
+        const teachers = getLessonTeachers(l);
+        const isSpecial = typeof l.story !== "number";
+        return `
+          <article class="lesson-card">
+            ${
+              l.youtubeId
+                ? `<button type="button" class="card-thumb legacy-play-thumb" data-story="${escapeHtml(l.story)}" aria-label="Open ${escapeHtml(formatStoryBadge(l.story))}: ${escapeHtml(l.title)}">
+                     <img ${getThumbAttrs(l.youtubeId, `${formatStoryBadge(l.story)}: ${l.title}`, true)} />
+                     <span class="play-badge" aria-hidden="true">&#9654;</span>
+                   </button>`
+                : ""
+            }
+            <div class="lesson-body">
+              <div class="lesson-top">
+                <span class="story-pill${isSpecial ? " special-pill" : ""}">${escapeHtml(formatStoryBadge(l.story))}</span>
+                <span>${escapeHtml(l.volume)} &bull; ${scheduledDate ? formatDate(scheduledDate, true) : "Unscheduled"}</span>
+              </div>
+              <h3>${escapeHtml(l.title)}</h3>
+              <p class="passage">${escapeHtml(l.passage)}</p>
+              <div class="teachers">
+                ${renderTeacherChips(teachers)}
+              </div>
+              <div class="lesson-bottom">
+                <div class="actions">
+                  ${renderActionButtons(l)}
+                </div>
+                ${renderExtras(l)}
+              </div>
             </div>
-            <h3>${l.title}</h3>
-            <p class="passage">${l.passage}</p>
-            <div class="teachers">
-              ${renderTeacherChips(l.teachers)}
-            </div>
-            <div class="actions">
-              ${renderActionButtons(l)}
-            </div>
-            ${renderExtras(l)}
-          </div>
-        </article>
-      `
-      )
+          </article>
+        `;
+      })
       .join("");
+
+    listEl.querySelectorAll(".legacy-play-thumb").forEach((btn) => {
+      btn.addEventListener("click", () => openLessonModal(btn.dataset.story, true));
+    });
   }
 
-  function render() {
+  // ---------- Visual Scheduler & Blockout Manager ----------
+
+  function generateConfigFileText(cfg) {
+    const clean = {
+      churchName: cfg.churchName,
+      startDate: snapToSunday(cfg.startDate),
+      startStory: Number(cfg.startStory) || 1,
+      teachersList: [...(cfg.teachersList || [])].sort(),
+      blockouts: [...(cfg.blockouts || [])].sort((a, b) => a.date.localeCompare(b.date)),
+      specials: [...(cfg.specials || [])].sort((a, b) => a.date.localeCompare(b.date)),
+      roster: Object.fromEntries(
+        Object.entries(cfg.roster || {})
+          .filter(([, v]) => v && ((v.k2 && v.k2 !== "TBA") || (v["36"] && v["36"] !== "TBA")))
+          .sort(([a], [b]) => a.localeCompare(b))
+      ),
+    };
+    return (
+      `// ============================================================================\n` +
+      `// SUNDAY SCHOOL SCHEDULE CONFIGURATION\n` +
+      `// Generated via the in-app Scheduler. Replace this file in your repo to publish.\n` +
+      `// ============================================================================\n\n` +
+      `const SCHEDULE_CONFIG = ${JSON.stringify(clean, null, 2)};\n`
+    );
+  }
+
+  function downloadConfigFile() {
+    const content = generateConfigFileText(activeConfig);
+    const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "schedule-config.js";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Downloaded schedule-config.js");
+  }
+
+  function applyHolidayPreset(year) {
+    const preset = NSW_PRESETS[year];
+    if (!preset) return;
+    const map = new Map((activeConfig.blockouts || []).map((b) => [b.date, b]));
+    preset.forEach((b) => map.set(b.date, { ...b }));
+    activeConfig.blockouts = Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
+    saveDraft();
+    renderScheduler();
+    showToast(`Applied NSW ${year} school holiday blockouts.`);
+  }
+
+  function applySpecialPreset(key, label) {
+    const preset = SPECIAL_PRESETS[key];
+    if (!preset) return;
+    const map = new Map((activeConfig.specials || []).map((s) => [s.date, s]));
+    preset.forEach((s) => map.set(s.date, { ...s }));
+    activeConfig.specials = Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
+    saveDraft();
+    renderScheduler();
+    showToast(`Slotted ${label} stories into the schedule.`);
+  }
+
+  function toggleBlockoutDate(isoDate, defaultLabel) {
+    const idx = (activeConfig.blockouts || []).findIndex((b) => b.date === isoDate);
+    if (idx >= 0) {
+      activeConfig.blockouts.splice(idx, 1);
+    } else {
+      activeConfig.blockouts.push({
+        date: isoDate,
+        label: defaultLabel || "No Sunday School",
+        type: "custom",
+      });
+      activeConfig.blockouts.sort((a, b) => a.date.localeCompare(b.date));
+    }
+    saveDraft();
+    renderScheduler();
+  }
+
+  function updateBlockoutLabel(isoDate, newLabel) {
+    const found = (activeConfig.blockouts || []).find((b) => b.date === isoDate);
+    if (found) {
+      found.label = newLabel.trim() || "No Sunday School";
+      saveDraft();
+    }
+  }
+
+  function setSpecialForDate(isoDate, storyName) {
+    activeConfig.specials = (activeConfig.specials || []).filter((s) => s.date !== isoDate);
+    if (storyName) {
+      activeConfig.specials.push({
+        date: isoDate,
+        story: storyName,
+        pausesRegular: true,
+      });
+      activeConfig.specials.sort((a, b) => a.date.localeCompare(b.date));
+    }
+    saveDraft();
+    renderScheduler();
+  }
+
+  function setTeacherForDate(isoDate, group, value) {
+    if (!activeConfig.roster) activeConfig.roster = {};
+    if (!activeConfig.roster[isoDate]) {
+      activeConfig.roster[isoDate] = { k2: "TBA", "36": "TBA" };
+    }
+    const clean = value.trim() || "TBA";
+    activeConfig.roster[isoDate][group] = clean;
+    if (
+      activeConfig.roster[isoDate].k2 === "TBA" &&
+      activeConfig.roster[isoDate]["36"] === "TBA"
+    ) {
+      delete activeConfig.roster[isoDate];
+    }
+    saveDraft();
+  }
+
+  function openScheduler(tab) {
+    if (tab) activeSchedTab = tab;
+    document.querySelectorAll(".sched-tab-btn").forEach((b) => {
+      const active = b.dataset.schedTab === activeSchedTab;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    syncDraftIndicators();
+    renderScheduler();
+    schedulerBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeScheduler() {
+    schedulerBackdrop.hidden = true;
+    if (modalBackdrop.hidden) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function renderScheduler() {
+    if (activeSchedTab === "teachers") {
+      renderSchedulerTeachersTab();
+      return;
+    }
+
+    const years = Array.from(new Set(computedTimeline.map((item) => item.date.slice(0, 4)))).sort();
+    if (schedYearFilter !== "all" && !years.includes(schedYearFilter)) {
+      schedYearFilter = "all";
+    }
+
+    const visibleRows =
+      schedYearFilter === "all"
+        ? computedTimeline
+        : computedTimeline.filter((i) => i.date.startsWith(schedYearFilter));
+
+    const storyOptions = regularLessons
+      .map(
+        (l) =>
+          `<option value="${l.story}"${Number(activeConfig.startStory) === l.story ? " selected" : ""}>Story ${l.story}: ${escapeHtml(l.title)}</option>`
+      )
+      .join("");
+
+    const teacherDatalist = `
+      <datalist id="teachers-datalist">
+        ${(activeConfig.teachersList || [])
+          .map((name) => `<option value="${escapeHtml(name)}"></option>`)
+          .join("")}
+      </datalist>
+    `;
+
+    const specialOptionsHtml = (selected) =>
+      `<option value="">Regular Story</option>` +
+      specialLessons
+        .map(
+          (s) =>
+            `<option value="${escapeHtml(s.story)}"${selected === s.story ? " selected" : ""}>${escapeHtml(s.story)}</option>`
+        )
+        .join("");
+
+    const rowsHtml = visibleRows
+      .map((item) => {
+        if (item.type === "blockout") {
+          return `
+            <div class="sched-row is-blockout">
+              <span class="sched-row-date">${formatDate(item.date, true)}</span>
+              <div class="sched-row-story">
+                <input type="text" class="blockout-label-input" data-date="${item.date}" value="${escapeHtml(item.label)}" aria-label="Blockout reason for ${item.date}" />
+              </div>
+              <span style="font-size:0.76rem;color:var(--amber);font-weight:600;">Curriculum paused</span>
+              <span></span>
+              <span></span>
+              <button type="button" class="btn btn-sm" data-toggle-block="${item.date}">Unblock</button>
+            </div>
+          `;
+        }
+
+        const isSpecial = item.type === "special";
+        const k2Val = item.teachers.k2 === "TBA" ? "" : item.teachers.k2;
+        const g36Val = item.teachers["36"] === "TBA" ? "" : item.teachers["36"];
+
+        return `
+          <div class="sched-row${isSpecial ? " is-special" : ""}">
+            <span class="sched-row-date">${formatDate(item.date, true)}</span>
+            <div class="sched-row-story">
+              <strong>${escapeHtml(formatStoryBadge(item.lesson.story))}:</strong> ${escapeHtml(item.lesson.title)}
+            </div>
+            <select class="special-slot-select" data-date="${item.date}" aria-label="Lesson type for ${item.date}">
+              ${specialOptionsHtml(isSpecial ? item.lesson.story : "")}
+            </select>
+            <input type="text" list="teachers-datalist" class="teacher-input" data-date="${item.date}" data-group="k2" value="${escapeHtml(k2Val)}" placeholder="K–2 TBA" aria-label="K–2 teacher for ${item.date}" />
+            <input type="text" list="teachers-datalist" class="teacher-input" data-date="${item.date}" data-group="36" value="${escapeHtml(g36Val)}" placeholder="3–6 TBA" aria-label="3–6 teacher for ${item.date}" />
+            <button type="button" class="btn btn-sm btn-amber" data-toggle-block="${item.date}">Block</button>
+          </div>
+        `;
+      })
+      .join("");
+
+    schedulerBody.innerHTML = `
+      ${teacherDatalist}
+      <div class="sched-panel">
+        <h3>1. Curriculum Start &amp; Quick Presets</h3>
+        <div class="sched-grid">
+          <label class="sched-field">
+            First Sunday
+            <input type="date" id="sched-start-date" value="${activeConfig.startDate}" />
+          </label>
+          <label class="sched-field" style="flex:1;min-width:220px;">
+            Starting Story
+            <select id="sched-start-story">${storyOptions}</select>
+          </label>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="btn btn-sm btn-amber" id="preset-nsw-2027">+ NSW 2027 Holidays</button>
+          <button type="button" class="btn btn-sm btn-amber" id="preset-nsw-2028">+ NSW 2028 Holidays</button>
+          <button type="button" class="btn btn-sm btn-accent" id="preset-easter-2027">+ Easter 2027</button>
+          <button type="button" class="btn btn-sm btn-accent" id="preset-xmas-2027">+ Christmas 2027</button>
+          <button type="button" class="btn btn-sm" id="preset-clear-holidays">Clear Holiday Blockouts</button>
+        </div>
+      </div>
+
+      <div class="sched-panel">
+        <h3>2. Quick-Add Blockout Range (School Holidays, Church Camp, etc.)</h3>
+        <div class="sched-grid">
+          <label class="sched-field">
+            From Date
+            <input type="date" id="range-from" value="${activeConfig.startDate}" />
+          </label>
+          <label class="sched-field">
+            To Date
+            <input type="date" id="range-to" value="${addDays(activeConfig.startDate, 14)}" />
+          </label>
+          <label class="sched-field" style="flex:1;min-width:180px;">
+            Reason / Label
+            <input type="text" id="range-label" placeholder="e.g. School Holidays or Church Camp" value="School Holidays" />
+          </label>
+          <button type="button" class="btn btn-primary" id="range-add-btn">+ Block Sundays</button>
+        </div>
+      </div>
+
+      <div class="sched-panel" style="background:var(--surface);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <h3 style="margin:0;">3. Sunday-by-Sunday Timeline (${visibleRows.length} Sundays)</h3>
+          <div class="view-toggle" role="group" aria-label="Filter scheduler by year">
+            <button type="button" class="view-btn${schedYearFilter === "all" ? " active" : ""}" data-sched-year="all">All</button>
+            ${years
+              .map(
+                (y) =>
+                  `<button type="button" class="view-btn${schedYearFilter === y ? " active" : ""}" data-sched-year="${y}">${y}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+        <div class="sched-timeline">${rowsHtml}</div>
+      </div>
+    `;
+
+    // Bind scheduler timeline controls
+    document.getElementById("sched-start-date").addEventListener("change", (e) => {
+      const snapped = snapToSunday(e.target.value);
+      activeConfig.startDate = snapped;
+      saveDraft();
+      renderScheduler();
+      if (snapped !== e.target.value) {
+        showToast(`Snapped start date to Sunday (${formatDate(snapped, true)}).`);
+      }
+    });
+
+    document.getElementById("sched-start-story").addEventListener("change", (e) => {
+      activeConfig.startStory = Number(e.target.value) || 1;
+      saveDraft();
+      renderScheduler();
+    });
+
+    document.getElementById("preset-nsw-2027").addEventListener("click", () => applyHolidayPreset("2027"));
+    document.getElementById("preset-nsw-2028").addEventListener("click", () => applyHolidayPreset("2028"));
+    document.getElementById("preset-easter-2027").addEventListener("click", () =>
+      applySpecialPreset("easter2027", "Easter 2027")
+    );
+    document.getElementById("preset-xmas-2027").addEventListener("click", () =>
+      applySpecialPreset("christmas2027", "Christmas 2027")
+    );
+
+    document.getElementById("preset-clear-holidays").addEventListener("click", () => {
+      activeConfig.blockouts = (activeConfig.blockouts || []).filter((b) => b.type !== "holiday");
+      saveDraft();
+      renderScheduler();
+      showToast("Cleared NSW holiday blockouts.");
+    });
+
+    document.getElementById("range-add-btn").addEventListener("click", () => {
+      const from = document.getElementById("range-from").value;
+      const to = document.getElementById("range-to").value;
+      const label = document.getElementById("range-label").value.trim() || "No Sunday School";
+      const sundays = getSundaysInRange(from, to);
+      if (!sundays.length) {
+        showToast("No Sundays found in that date range.");
+        return;
+      }
+      const map = new Map((activeConfig.blockouts || []).map((b) => [b.date, b]));
+      sundays.forEach((d) => map.set(d, { date: d, label, type: "custom" }));
+      activeConfig.blockouts = Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
+      saveDraft();
+      renderScheduler();
+      showToast(`Blocked ${sundays.length} Sunday${sundays.length === 1 ? "" : "s"} (${label}).`);
+    });
+
+    schedulerBody.querySelectorAll("[data-sched-year]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        schedYearFilter = btn.dataset.schedYear;
+        renderScheduler();
+      });
+    });
+
+    schedulerBody.querySelectorAll("[data-toggle-block]").forEach((btn) => {
+      btn.addEventListener("click", () => toggleBlockoutDate(btn.dataset.toggleBlock));
+    });
+
+    schedulerBody.querySelectorAll(".blockout-label-input").forEach((inp) => {
+      inp.addEventListener("change", (e) => updateBlockoutLabel(inp.dataset.date, e.target.value));
+    });
+
+    schedulerBody.querySelectorAll(".special-slot-select").forEach((sel) => {
+      sel.addEventListener("change", (e) => setSpecialForDate(sel.dataset.date, e.target.value));
+    });
+
+    schedulerBody.querySelectorAll(".teacher-input").forEach((inp) => {
+      inp.addEventListener("change", (e) =>
+        setTeacherForDate(inp.dataset.date, inp.dataset.group, e.target.value)
+      );
+    });
+  }
+
+  function renderSchedulerTeachersTab() {
+    const teachers = activeConfig.teachersList || [];
+    const previewCode = generateConfigFileText(activeConfig);
+
+    schedulerBody.innerHTML = `
+      <div class="sched-panel">
+        <h3>Saved Teacher Roster (for quick autocomplete)</h3>
+        <div class="sched-grid">
+          <label class="sched-field" style="flex:1;min-width:220px;">
+            Add Teacher Name
+            <input type="text" id="new-teacher-name" placeholder="e.g. Sarah, David, Grace..." />
+          </label>
+          <button type="button" class="btn btn-primary" id="add-teacher-btn">+ Add Teacher</button>
+        </div>
+        <div class="teacher-chips-list">
+          ${
+            teachers.length
+              ? teachers
+                  .map(
+                    (name) =>
+                      `<span class="roster-pill">${escapeHtml(name)} <button type="button" data-remove-teacher="${escapeHtml(name)}" aria-label="Remove ${escapeHtml(name)}">&times;</button></span>`
+                  )
+                  .join("")
+              : `<span style="font-size:0.83rem;color:var(--muted);">No saved teachers yet. Add names here so they appear as autocomplete suggestions on every Sunday.</span>`
+          }
+        </div>
+      </div>
+
+      <div class="sched-panel">
+        <h3>Publish Schedule to GitHub / Live Site</h3>
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
+          Your edits preview immediately in this browser. To share them with all teachers, click
+          <strong>Download schedule-config.js</strong> and replace <code>schedule-config.js</code> in your project folder.
+        </p>
+        <div class="actions" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-primary" id="export-download-btn">Download schedule-config.js</button>
+          <button type="button" class="btn" id="export-copy-btn">Copy Code</button>
+          <button type="button" class="btn btn-amber" id="export-reset-btn">Reset to Repo Config</button>
+        </div>
+        <textarea class="export-preview" readonly aria-label="Generated schedule-config.js code">${escapeHtml(previewCode)}</textarea>
+      </div>
+    `;
+
+    const addTeacher = () => {
+      const inp = document.getElementById("new-teacher-name");
+      const name = inp.value.trim();
+      if (!name) return;
+      if (!activeConfig.teachersList.includes(name)) {
+        activeConfig.teachersList.push(name);
+        activeConfig.teachersList.sort();
+        saveDraft();
+        renderScheduler();
+      }
+      inp.value = "";
+    };
+
+    document.getElementById("add-teacher-btn").addEventListener("click", addTeacher);
+    document.getElementById("new-teacher-name").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addTeacher();
+      }
+    });
+
+    schedulerBody.querySelectorAll("[data-remove-teacher]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.removeTeacher;
+        activeConfig.teachersList = activeConfig.teachersList.filter((t) => t !== target);
+        saveDraft();
+        renderScheduler();
+      });
+    });
+
+    document.getElementById("export-download-btn").addEventListener("click", downloadConfigFile);
+    document.getElementById("export-copy-btn").addEventListener("click", () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(generateConfigFileText(activeConfig))
+          .then(() => showToast("Copied schedule-config.js to clipboard!"));
+      }
+    });
+    document.getElementById("export-reset-btn").addEventListener("click", discardDraft);
+  }
+
+  // ---------- Render & Event Wiring ----------
+
+  function recomputeAndRender() {
+    if (activeConfig.churchName) {
+      churchEl.textContent = activeConfig.churchName;
+    }
+    computeSchedule(activeConfig);
     renderUpNext();
     renderList();
   }
 
+  function syncToolbarUI() {
+    document.querySelectorAll(".toggle-btn").forEach((btn) => {
+      const active = btn.dataset.age === activeAge;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll(".view-btn[data-view]").forEach((btn) => {
+      const active = btn.dataset.view === activeView;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      const active = btn.dataset.vol === activeVol;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
       activeVol = btn.dataset.vol;
+      syncToolbarUI();
       renderList();
     });
   });
 
   document.querySelectorAll(".toggle-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
       activeAge = btn.dataset.age;
-      render();
-    });
-  });
-
-  document.querySelectorAll(".view-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".view-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeView = btn.dataset.view;
+      savePref(PREF_AGE_KEY, activeAge);
+      syncToolbarUI();
+      renderUpNext();
       renderList();
     });
   });
 
+  document.querySelectorAll(".view-btn[data-view]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeView = btn.dataset.view;
+      savePref(PREF_VIEW_KEY, activeView);
+      syncToolbarUI();
+      renderList();
+    });
+  });
+
+  // Lesson modal events
   modalCloseBtn.addEventListener("click", closeLessonModal);
   modalBackdrop.addEventListener("click", (e) => {
     if (e.target === modalBackdrop) closeLessonModal();
   });
+
+  // Scheduler modal events
+  openSchedulerBtn.addEventListener("click", () => openScheduler("timeline"));
+  footerSchedulerBtn.addEventListener("click", () => openScheduler("timeline"));
+  schedulerCloseBtn.addEventListener("click", closeScheduler);
+  schedulerBackdrop.addEventListener("click", (e) => {
+    if (e.target === schedulerBackdrop) closeScheduler();
+  });
+  bannerDownloadBtn.addEventListener("click", downloadConfigFile);
+  bannerResetBtn.addEventListener("click", discardDraft);
+
+  document.querySelectorAll(".sched-tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeSchedTab = btn.dataset.schedTab;
+      document.querySelectorAll(".sched-tab-btn").forEach((b) => {
+        const active = b.dataset.schedTab === activeSchedTab;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      renderScheduler();
+    });
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modalBackdrop.hidden) closeLessonModal();
+    if (e.key === "Escape") {
+      if (!modalBackdrop.hidden) closeLessonModal();
+      else if (!schedulerBackdrop.hidden) closeScheduler();
+    }
   });
 
   searchInput.addEventListener("input", (e) => {
@@ -292,5 +1440,21 @@
     renderList();
   });
 
-  render();
+  window.addEventListener("hashchange", () => {
+    const target = hashToLesson(window.location.hash);
+    if (target) openLessonModal(target.story, false);
+  });
+
+  // Init
+  syncDraftIndicators();
+  syncToolbarUI();
+  recomputeAndRender();
+
+  // Open deep-linked lesson or scheduler from URL hash on load
+  if (window.location.hash === "#schedule") {
+    openScheduler("timeline");
+  } else {
+    const initialLesson = hashToLesson(window.location.hash);
+    if (initialLesson) openLessonModal(initialLesson.story, false);
+  }
 })();
