@@ -45,6 +45,7 @@
 
   function renderActionButtons(lesson) {
     const officialUrl = `https://www.thebiggeststory.com/lesson/${lesson.story}/`;
+    const videoUrl = `https://www.thebiggeststory.com/lesson/${lesson.story}/read/`;
     const localFiles = filterFiles(lesson.files);
     const fileButtons = localFiles
       .map(
@@ -55,6 +56,7 @@
 
     return `
       <a class="btn btn-primary" href="${officialUrl}" target="_blank" rel="noopener">Open Lesson</a>
+      <a class="btn" href="${videoUrl}" target="_blank" rel="noopener">&#9654; Watch Video</a>
       ${fileButtons}
     `;
   }
