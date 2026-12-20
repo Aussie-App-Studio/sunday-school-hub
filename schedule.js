@@ -25,6 +25,11 @@ const LESSONS = [
       { label: "K–2 Craft: Creation Wheel", path: "printables/term-1/story-01/Template_C2_Creation_Wheel_Story001.pdf", age: "k2" },
       { label: "3–6 Craft: It Is Good", path: "printables/term-1/story-01/Template_C4_Tissue_Paper_It_Is_Good_Story001.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-1/story-01/Big_Truth_Square_Story001.pdf" },
+      { label: "Classroom Sign", path: "printables/term-1/story-01/Classroom_Sign_Story001.pdf" },
+      { label: "Verse Square", path: "printables/term-1/story-01/Verse_Square_Story001.pdf" },
+    ],
   },
   {
     story: 2,
@@ -40,6 +45,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/term-1/story-02/Coloring_Page_Story002.pdf", age: "k2" },
       { label: "Activity Page", path: "printables/term-1/story-02/Activity_Page_Story002.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-1/story-02/Big_Truth_Square_Story002.pdf" },
+      { label: "Classroom Sign", path: "printables/term-1/story-02/Classroom_Sign_Story002.pdf" },
+      { label: "Verse Square", path: "printables/term-1/story-02/Verse_Square_Story002.pdf" },
+    ],
   },
   {
     story: 3,
@@ -54,6 +64,11 @@ const LESSONS = [
     files: [
       { label: "Coloring Page", path: "printables/term-1/story-03/Coloring_Page_Story003.pdf", age: "k2" },
       { label: "Activity Page", path: "printables/term-1/story-03/Activity_Page_Story003.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-1/story-03/Big_Truth_Square_Story003.pdf" },
+      { label: "Classroom Sign", path: "printables/term-1/story-03/Classroom_Sign_Story003.pdf" },
+      { label: "Verse Square", path: "printables/term-1/story-03/Verse_Square_Story003.pdf" },
     ],
   },
   {
@@ -72,6 +87,11 @@ const LESSONS = [
       { label: "K–2 Craft: God Keeps Promises", path: "printables/term-1/story-04/Template_C1_God_Keeps_His_Promises_Story004.pdf", age: "k2" },
       { label: "3–6 Craft: Origami Animals", path: "printables/term-1/story-04/Template_C4_Simple_Origami_Animals_Story004.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-1/story-04/Big_Truth_Square_Story004.pdf" },
+      { label: "Classroom Sign", path: "printables/term-1/story-04/Classroom_Sign_Story004.pdf" },
+      { label: "Verse Square", path: "printables/term-1/story-04/Verse_Square_Story004.pdf" },
+    ],
   },
   {
     story: 5,
@@ -87,6 +107,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/term-1/story-05/Coloring_Page_Story005.pdf", age: "k2" },
       { label: "Activity Page", path: "printables/term-1/story-05/Activity_Page_Story005.pdf", age: "36" },
       { label: "K–2 Craft: God Is No. 1 Hand", path: "printables/term-1/story-05/Template_C1_God_Is_No1_Hand_Story005.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-1/story-05/Big_Truth_Square_Story005.pdf" },
+      { label: "Classroom Sign", path: "printables/term-1/story-05/Classroom_Sign_Story005.pdf" },
+      { label: "Verse Square", path: "printables/term-1/story-05/Verse_Square_Story005.pdf" },
     ],
   },
   {
@@ -105,6 +130,11 @@ const LESSONS = [
       { label: "K–2 Craft: Gen 12:2 Bookmark", path: "printables/term-1/story-06/Template_C1_Genesis_12_2_Bookmark_Story006.pdf", age: "k2" },
       { label: "K–2 Craft: Paper Compass", path: "printables/term-1/story-06/Template_C2_Paper_Compass_Story006.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-1/story-06/Big_Truth_Square_Story006.pdf" },
+      { label: "Classroom Sign", path: "printables/term-1/story-06/Classroom_Sign_Story006.pdf" },
+      { label: "Verse Square", path: "printables/term-1/story-06/Verse_Square_Story006.pdf" },
+    ],
   },
   {
     story: 7,
@@ -122,6 +152,13 @@ const LESSONS = [
       { label: "K–2 Craft: Faith Fans", path: "printables/term-1/story-07/Template_C1_Faith_Fans_Story007.pdf", age: "k2" },
       { label: "3–6 Craft: Star Garland", path: "printables/term-1/story-07/Template_C4_Star_Garland_Story007.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-1/story-07/Big_Truth_Square_Story007.pdf" },
+      { label: "Classroom Sign", path: "printables/term-1/story-07/Classroom_Sign_Story007.pdf" },
+      { label: "Game: Bible Verse Relay", path: "printables/term-1/story-07/Template_A2_Bible_Verse_Relay_Story007.pdf" },
+      { label: "Game: Star Search", path: "printables/term-1/story-07/Template_A4_Star_Search_Story007.pdf" },
+      { label: "Verse Square", path: "printables/term-1/story-07/Verse_Square_Story007.pdf" },
+    ],
   },
   {
     story: 8,
@@ -138,6 +175,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/term-1/story-08/Activity_Page_Story008.pdf", age: "36" },
       { label: "K–2 Craft: Justice Gavel", path: "printables/term-1/story-08/Template_C1_God_Judges_Justly_Gavel_Story008.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-1/story-08/Big_Truth_Square_Story008.pdf" },
+      { label: "Classroom Sign", path: "printables/term-1/story-08/Classroom_Sign_Story008.pdf" },
+      { label: "Verse Square", path: "printables/term-1/story-08/Verse_Square_Story008.pdf" },
+    ],
   },
   {
     story: 9,
@@ -153,6 +195,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/term-1/story-09/Coloring_Page_Story009.pdf", age: "k2" },
       { label: "Activity Page", path: "printables/term-1/story-09/Activity_Page_Story009.pdf", age: "36" },
       { label: "K–2 Craft: Ram Ornament", path: "printables/term-1/story-09/Template_C2_Ram_Ornament_Story009.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-1/story-09/Big_Truth_Square_Story009.pdf" },
+      { label: "Classroom Sign", path: "printables/term-1/story-09/Classroom_Sign_Story009.pdf" },
+      { label: "Verse Square", path: "printables/term-1/story-09/Verse_Square_Story009.pdf" },
     ],
   },
   {
@@ -171,6 +218,11 @@ const LESSONS = [
       { label: "K–2 Craft: Family Paper Chain", path: "printables/term-1/story-10/Template_C1_Jesus_Is_Our_Savior_Family_Paper_Chain_Story010.pdf", age: "k2" },
       { label: "K–2 Craft: Macaroni Stew", path: "printables/term-1/story-10/Template_C2_Macaroni_Stew_Story010.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-1/story-10/Big_Truth_Square_Story010.pdf" },
+      { label: "Classroom Sign", path: "printables/term-1/story-10/Classroom_Sign_Story010.pdf" },
+      { label: "Verse Square", path: "printables/term-1/story-10/Verse_Square_Story010.pdf" },
+    ],
   },
 
   // ---- TERM 2 (Volume 1: Pentateuch, Stories 11–20) ----
@@ -187,6 +239,11 @@ const LESSONS = [
     files: [
       { label: "Coloring Page", path: "printables/term-2/story-11/Coloring_Page_Story011.pdf", age: "k2" },
       { label: "Activity Page", path: "printables/term-2/story-11/Activity_Page_Story011.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-2/story-11/Big_Truth_Square_Story011.pdf" },
+      { label: "Classroom Sign", path: "printables/term-2/story-11/Classroom_Sign_Story011.pdf" },
+      { label: "Verse Square", path: "printables/term-2/story-11/Verse_Square_Story011.pdf" },
     ],
   },
   {
@@ -205,6 +262,11 @@ const LESSONS = [
       { label: "K–2 Craft: Rice Message", path: "printables/term-2/story-12/Template_C1_Rice_Message_Story012.pdf", age: "k2" },
       { label: "K–2 Craft: Coat of Many Colors", path: "printables/term-2/story-12/Template_C2_Coat_of_Many_Colors_Story012.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-2/story-12/Big_Truth_Square_Story012.pdf" },
+      { label: "Classroom Sign", path: "printables/term-2/story-12/Classroom_Sign_Story012.pdf" },
+      { label: "Verse Square", path: "printables/term-2/story-12/Verse_Square_Story012.pdf" },
+    ],
   },
   {
     story: 13,
@@ -221,6 +283,12 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/term-2/story-13/Activity_Page_Story013.pdf", age: "36" },
       { label: "K–2 Craft: Burning Bush", path: "printables/term-2/story-13/Template_C1_Burning_Bush_Story013.pdf", age: "k2" },
       { label: "K–2 Craft: Baby in Reeds", path: "printables/term-2/story-13/Template_C2_Baby_in_Reeds_Story013.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-2/story-13/Big_Truth_Square_Story013.pdf" },
+      { label: "Classroom Sign", path: "printables/term-2/story-13/Classroom_Sign_Story013.pdf" },
+      { label: "Game: Pin the Baby in a Basket", path: "printables/term-2/story-13/Template_A2_Pin_the_Baby_in_a_Basket_Story013.pdf" },
+      { label: "Verse Square", path: "printables/term-2/story-13/Verse_Square_Story013.pdf" },
     ],
   },
   {
@@ -239,6 +307,11 @@ const LESSONS = [
       { label: "K–2 Craft: Red Sea Craft", path: "printables/term-2/story-14/Template_C2_Red_Sea_Craft_Story014.pdf", age: "k2" },
       { label: "3–6 Craft: Hard/Soft Heart", path: "printables/term-2/story-14/Template_C3_Hard_Soft_Heart_Story014.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-2/story-14/Big_Truth_Square_Story014.pdf" },
+      { label: "Classroom Sign", path: "printables/term-2/story-14/Classroom_Sign_Story014.pdf" },
+      { label: "Verse Square", path: "printables/term-2/story-14/Verse_Square_Story014.pdf" },
+    ],
   },
   {
     story: 15,
@@ -256,6 +329,13 @@ const LESSONS = [
       { label: "K–2 Craft: Ten Commandments Banner", path: "printables/term-2/story-15/Template_C2_Ten_Commandments_Banner_Story015.pdf", age: "k2" },
       { label: "3–6 Craft: Ten Commandments Fan", path: "printables/term-2/story-15/Template_C4_Ten_Commandments_Fan_Story015.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-2/story-15/Big_Truth_Square_Story015.pdf" },
+      { label: "Classroom Sign", path: "printables/term-2/story-15/Classroom_Sign_Story015.pdf" },
+      { label: "Game: Ten Commandments Relay Race", path: "printables/term-2/story-15/Template_A2_Ten_Commandments_Relay_Race_Story015.pdf" },
+      { label: "Game: Ten Commandments Memory Game", path: "printables/term-2/story-15/Template_A4_Ten_Commandments_Memory_Game_Story015.pdf" },
+      { label: "Verse Square", path: "printables/term-2/story-15/Verse_Square_Story015.pdf" },
+    ],
   },
   {
     story: 16,
@@ -271,6 +351,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/term-2/story-16/Coloring_Page_Story016.pdf", age: "k2" },
       { label: "Activity Page", path: "printables/term-2/story-16/Activity_Page_Story016.pdf", age: "36" },
       { label: "3–6 Craft: Put God First", path: "printables/term-2/story-16/Template_C3_Put_God_First_Story016.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-2/story-16/Big_Truth_Square_Story016.pdf" },
+      { label: "Classroom Sign", path: "printables/term-2/story-16/Classroom_Sign_Story016.pdf" },
+      { label: "Verse Square", path: "printables/term-2/story-16/Verse_Square_Story016.pdf" },
     ],
   },
   {
@@ -288,6 +373,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/term-2/story-17/Activity_Page_Story017.pdf", age: "36" },
       { label: "K–2 Craft: Goat Puppet", path: "printables/term-2/story-17/Template_C1_Forgive_Forget_Goat_Puppet_Story017.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-2/story-17/Big_Truth_Square_Story017.pdf" },
+      { label: "Classroom Sign", path: "printables/term-2/story-17/Classroom_Sign_Story017.pdf" },
+      { label: "Verse Square", path: "printables/term-2/story-17/Verse_Square_Story017.pdf" },
+    ],
   },
   {
     story: 18,
@@ -302,6 +392,11 @@ const LESSONS = [
     files: [
       { label: "Coloring Page", path: "printables/term-2/story-18/Coloring_Page_Story018.pdf", age: "k2" },
       { label: "Activity Page", path: "printables/term-2/story-18/Activity_Page_Story018.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-2/story-18/Big_Truth_Square_Story018.pdf" },
+      { label: "Classroom Sign", path: "printables/term-2/story-18/Classroom_Sign_Story018.pdf" },
+      { label: "Verse Square", path: "printables/term-2/story-18/Verse_Square_Story018.pdf" },
     ],
   },
   {
@@ -319,6 +414,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/term-2/story-19/Activity_Page_Story019.pdf", age: "36" },
       { label: "K–2 Craft: The Earth Opened Up", path: "printables/term-2/story-19/Template_C1_The_Earth_Opened_Up_Story019.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-2/story-19/Big_Truth_Square_Story019.pdf" },
+      { label: "Classroom Sign", path: "printables/term-2/story-19/Classroom_Sign_Story019.pdf" },
+      { label: "Verse Square", path: "printables/term-2/story-19/Verse_Square_Story019.pdf" },
+    ],
   },
   {
     story: 20,
@@ -335,6 +435,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/term-2/story-20/Activity_Page_Story020.pdf", age: "36" },
       { label: "K–2 Craft: Our Riches Through Jesus", path: "printables/term-2/story-20/Template_C1_Our_Riches_Through_Jesus_Story020.pdf", age: "k2" },
       { label: "3–6 Craft: Coat of Arms", path: "printables/term-2/story-20/Template_C3_Coat_of_Arms_Story020.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-2/story-20/Big_Truth_Square_Story020.pdf" },
+      { label: "Classroom Sign", path: "printables/term-2/story-20/Classroom_Sign_Story020.pdf" },
+      { label: "Verse Square", path: "printables/term-2/story-20/Verse_Square_Story020.pdf" },
     ],
   },
 
@@ -355,6 +460,11 @@ const LESSONS = [
       { label: "K–2 Craft: Paper Horns", path: "printables/term-3/story-21/Template_C1_Paper_Horns_Story021.pdf", age: "k2" },
       { label: "3–6 Craft: Walls of Jericho", path: "printables/term-3/story-21/Template_C3_Build_the_Walls_of_Jericho_Craft_Story021.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-3/story-21/Big_Truth_Square_Story021.pdf" },
+      { label: "Classroom Sign", path: "printables/term-3/story-21/Classroom_Sign_Story021.pdf" },
+      { label: "Verse Square", path: "printables/term-3/story-21/Verse_Square_Story021.pdf" },
+    ],
   },
   {
     story: 22,
@@ -372,6 +482,11 @@ const LESSONS = [
       { label: "K–2 Craft: Paper Plate Visor", path: "printables/term-3/story-22/Template_C2_Paper_Plate_Visor_Story022.pdf", age: "k2" },
       { label: "3–6 Craft: Word Web", path: "printables/term-3/story-22/Template_C4_Word_Web_Story022.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-3/story-22/Big_Truth_Square_Story022.pdf" },
+      { label: "Classroom Sign", path: "printables/term-3/story-22/Classroom_Sign_Story022.pdf" },
+      { label: "Verse Square", path: "printables/term-3/story-22/Verse_Square_Story022.pdf" },
+    ],
   },
   {
     story: 23,
@@ -387,6 +502,12 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/term-3/story-23/Coloring_Page_Story023.pdf", age: "k2" },
       { label: "Activity Page", path: "printables/term-3/story-23/Activity_Page_Story023.pdf", age: "36" },
       { label: "K–2 Craft: Lion Face Puppet", path: "printables/term-3/story-23/Template_C2_Lion_Face_Puppet_Story023.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-3/story-23/Big_Truth_Square_Story023.pdf" },
+      { label: "Classroom Sign", path: "printables/term-3/story-23/Classroom_Sign_Story023.pdf" },
+      { label: "Game: Samson Picture Guessing Game", path: "printables/term-3/story-23/Template_A4_Samson_Picture_Guessing_Game_Story023.pdf" },
+      { label: "Verse Square", path: "printables/term-3/story-23/Verse_Square_Story023.pdf" },
     ],
   },
   {
@@ -405,6 +526,11 @@ const LESSONS = [
       { label: "K–2 Craft: God Spreads His Wings", path: "printables/term-3/story-24/Template_C1_God_Spreads_His_Wings_Story024.pdf", age: "k2" },
       { label: "3–6 Craft: Strand of Hearts", path: "printables/term-3/story-24/Template_C3_Strand_of_Hearts_Story024.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-3/story-24/Big_Truth_Square_Story024.pdf" },
+      { label: "Classroom Sign", path: "printables/term-3/story-24/Classroom_Sign_Story024.pdf" },
+      { label: "Verse Square", path: "printables/term-3/story-24/Verse_Square_Story024.pdf" },
+    ],
   },
   {
     story: 25,
@@ -420,6 +546,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/term-3/story-25/Coloring_Page_Story025.pdf", age: "k2" },
       { label: "Activity Page", path: "printables/term-3/story-25/Activity_Page_Story025.pdf", age: "36" },
       { label: "K–2 Craft: Praying Hands", path: "printables/term-3/story-25/Template_C1_Praying_Hands_Story025.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-3/story-25/Big_Truth_Square_Story025.pdf" },
+      { label: "Classroom Sign", path: "printables/term-3/story-25/Classroom_Sign_Story025.pdf" },
+      { label: "Verse Square", path: "printables/term-3/story-25/Verse_Square_Story025.pdf" },
     ],
   },
   {
@@ -438,6 +569,12 @@ const LESSONS = [
       { label: "K–2 Craft: Paper Crown", path: "printables/term-3/story-26/Template_C1_Paper_Crown_Story026.pdf", age: "k2" },
       { label: "3–6 Craft: Sword Craft", path: "printables/term-3/story-26/Template_C3_Sword_Craft_Story026.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-3/story-26/Big_Truth_Square_Story026.pdf" },
+      { label: "Classroom Sign", path: "printables/term-3/story-26/Classroom_Sign_Story026.pdf" },
+      { label: "Game: Going on a King Hunt", path: "printables/term-3/story-26/Template_A1_Going_on_a_King_Hunt_Story026.pdf" },
+      { label: "Verse Square", path: "printables/term-3/story-26/Verse_Square_Story026.pdf" },
+    ],
   },
   {
     story: 27,
@@ -454,6 +591,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/term-3/story-27/Activity_Page_Story027.pdf", age: "36" },
       { label: "K–2 Craft: Heart Necklace", path: "printables/term-3/story-27/Template_C1_Heart_Necklace_Story027.pdf", age: "k2" },
       { label: "K–2 Craft: Lace Together Hearts", path: "printables/term-3/story-27/Template_C2_Lace_Together_Hearts_Story027.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-3/story-27/Big_Truth_Square_Story027.pdf" },
+      { label: "Classroom Sign", path: "printables/term-3/story-27/Classroom_Sign_Story027.pdf" },
+      { label: "Verse Square", path: "printables/term-3/story-27/Verse_Square_Story027.pdf" },
     ],
   },
   {
@@ -472,6 +614,11 @@ const LESSONS = [
       { label: "K–2 Craft: Clean Heart", path: "printables/term-3/story-28/Template_C1_Create_in_Me_a_Clean_Heart_Story028.pdf", age: "k2" },
       { label: "3–6 Craft: Forgiveness Mobile", path: "printables/term-3/story-28/Template_C3_Forgiveness_Mobile_Story028.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-3/story-28/Big_Truth_Square_Story028.pdf" },
+      { label: "Classroom Sign", path: "printables/term-3/story-28/Classroom_Sign_Story028.pdf" },
+      { label: "Verse Square", path: "printables/term-3/story-28/Verse_Square_Story028.pdf" },
+    ],
   },
   {
     story: 29,
@@ -488,6 +635,13 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/term-3/story-29/Activity_Page_Story029.pdf", age: "36" },
       { label: "K–2 Craft: Wise Owl Puppet", path: "printables/term-3/story-29/Template_C2_Wise_Owl_Puppet_Craft_Story029.pdf", age: "k2" },
       { label: "3–6 Craft: Wisdom Crowns", path: "printables/term-3/story-29/Template_C3_Wisdom_Crowns_Story029.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-3/story-29/Big_Truth_Square_Story029.pdf" },
+      { label: "Classroom Sign", path: "printables/term-3/story-29/Classroom_Sign_Story029.pdf" },
+      { label: "Game: Divided Hearts Puzzle Hunt", path: "printables/term-3/story-29/Template_A2_Divided_Hearts_Puzzle_Hunt_Story029.pdf" },
+      { label: "Game: Divided Heart Puzzle Hunt", path: "printables/term-3/story-29/Template_A4_Divided_Heart_Puzzle_Hunt_Story029.pdf" },
+      { label: "Verse Square", path: "printables/term-3/story-29/Verse_Square_Story029.pdf" },
     ],
   },
   {
@@ -506,6 +660,11 @@ const LESSONS = [
       { label: "K–2 Craft: Torn Paper Castle", path: "printables/term-3/story-30/Template_C2_Torn_Paper_Castle_Story030.pdf", age: "k2" },
       { label: "3–6 Craft: Kingdom Pennant", path: "printables/term-3/story-30/Template_C4_Kingdom_Pennant_Story030.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/term-3/story-30/Big_Truth_Square_Story030.pdf" },
+      { label: "Classroom Sign", path: "printables/term-3/story-30/Classroom_Sign_Story030.pdf" },
+      { label: "Verse Square", path: "printables/term-3/story-30/Verse_Square_Story030.pdf" },
+    ],
   },
   {
     story: 31,
@@ -520,6 +679,12 @@ const LESSONS = [
     files: [
       { label: "Coloring Page", path: "printables/history/story-31/Coloring_Page_Story031.pdf", age: "k2" },
       { label: "Activity Page", path: "printables/history/story-31/Activity_Page_Story031.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/history/story-31/Big_Truth_Square_Story031.pdf" },
+      { label: "Classroom Sign", path: "printables/history/story-31/Classroom_Sign_Story031.pdf" },
+      { label: "Game: One True God Game", path: "printables/history/story-31/Template_A1_One_True_God_Game_Story031.pdf" },
+      { label: "Verse Square", path: "printables/history/story-31/Verse_Square_Story031.pdf" },
     ],
   },
   {
@@ -538,6 +703,11 @@ const LESSONS = [
       { label: "K–2 Craft: Sponge Painting", path: "printables/history/story-32/Template_C1_Sponge_Painting_Story032.pdf", age: "k2" },
       { label: "3–6 Craft: Soap Wrapper", path: "printables/history/story-32/Template_C3_Bar_of_Soap_Wrapper_Story032.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/history/story-32/Big_Truth_Square_Story032.pdf" },
+      { label: "Classroom Sign", path: "printables/history/story-32/Classroom_Sign_Story032.pdf" },
+      { label: "Verse Square", path: "printables/history/story-32/Verse_Square_Story032.pdf" },
+    ],
   },
   {
     story: 33,
@@ -554,6 +724,12 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/history/story-33/Activity_Page_Story033.pdf", age: "36" },
       { label: "K–2 Craft: Scroll", path: "printables/history/story-33/Template_C1_Scroll_Story033.pdf", age: "k2" },
       { label: "K–2 Craft: Treasure Chest Envelope", path: "printables/history/story-33/Template_C2_Treasure_Chest_Envelope_Story033.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/history/story-33/Big_Truth_Square_Story033.pdf" },
+      { label: "Classroom Sign", path: "printables/history/story-33/Classroom_Sign_Story033.pdf" },
+      { label: "Game: Scroll Tic Tac Toe", path: "printables/history/story-33/Template_A3_Scroll_Tic_Tac_Toe_Story033.pdf" },
+      { label: "Verse Square", path: "printables/history/story-33/Verse_Square_Story033.pdf" },
     ],
   },
   {
@@ -572,6 +748,11 @@ const LESSONS = [
       { label: "K–2 Craft: Cross Bookmark", path: "printables/history/story-34/Template_C1_Cross_Bookmark_Story034.pdf", age: "k2" },
       { label: "3–6 Craft: Trust God Art", path: "printables/history/story-34/Template_C3_Trust_God_Decorated_Art_Story034.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/history/story-34/Big_Truth_Square_Story034.pdf" },
+      { label: "Classroom Sign", path: "printables/history/story-34/Classroom_Sign_Story034.pdf" },
+      { label: "Verse Square", path: "printables/history/story-34/Verse_Square_Story034.pdf" },
+    ],
   },
   {
     story: 35,
@@ -588,6 +769,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/history/story-35/Activity_Page_Story035.pdf", age: "36" },
       { label: "K–2 Craft: Build a Wall Picture", path: "printables/history/story-35/Template_C1_Build_a_Wall_Picture_Story035.pdf", age: "k2" },
       { label: "3–6 Craft: Picture Frame", path: "printables/history/story-35/Template_C4_Picture_Frame_Story035.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/history/story-35/Big_Truth_Square_Story035.pdf" },
+      { label: "Classroom Sign", path: "printables/history/story-35/Classroom_Sign_Story035.pdf" },
+      { label: "Verse Square", path: "printables/history/story-35/Verse_Square_Story035.pdf" },
     ],
   },
   {
@@ -606,6 +792,11 @@ const LESSONS = [
       { label: "K–2 Craft: For Such a Time Clock", path: "printables/history/story-36/Template_C2_For_Such_a_Time_as_This_Clock_Story036.pdf", age: "k2" },
       { label: "3–6 Craft: Character Mask", path: "printables/history/story-36/Template_C3_King_Queen_Character_Mask_Story036.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/history/story-36/Big_Truth_Square_Story036.pdf" },
+      { label: "Classroom Sign", path: "printables/history/story-36/Classroom_Sign_Story036.pdf" },
+      { label: "Verse Square", path: "printables/history/story-36/Verse_Square_Story036.pdf" },
+    ],
   },
 
   {
@@ -623,6 +814,11 @@ const LESSONS = [
       { label: "K–2 Craft: God Is at Work When We Can't See It Glasses", path: "printables/poetry-prophets/story-37/Template_C2_God_Is_at_Work_When_We_Can't_See_It_Glasses_Story037.pdf", age: "k2" },
       { label: "3–6 Craft: Blessings Flower", path: "printables/poetry-prophets/story-37/Template_C3_Blessings_Flower_Story037.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-37/Big_Truth_Square_Story037.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-37/Classroom_Sign_Story037.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-37/Verse_Square_Story037.pdf" },
+    ],
   },
   {
     story: 38,
@@ -638,6 +834,11 @@ const LESSONS = [
       { label: "K–2 Craft: Textured Paper", path: "printables/poetry-prophets/story-38/Template_C1_Textured_Paper_Story038.pdf", age: "k2" },
       { label: "3–6 Craft: Trust God Wreath", path: "printables/poetry-prophets/story-38/Template_C3_Trust_God_Wreath_Story038.pdf", age: "36" },
       { label: "3–6 Craft: Paper Lantern", path: "printables/poetry-prophets/story-38/Template_C4_Paper_Lantern_Story038.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-38/Big_Truth_Square_Story038.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-38/Classroom_Sign_Story038.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-38/Verse_Square_Story038.pdf" },
     ],
   },
   {
@@ -655,6 +856,12 @@ const LESSONS = [
       { label: "K–2 Craft: Beside Still Waters Yarn Picture", path: "printables/poetry-prophets/story-39/Template_C2_Beside_Still_Waters_Yarn_Picture_Story039.pdf", age: "k2" },
       { label: "3–6 Craft: Stand Up Sheep", path: "printables/poetry-prophets/story-39/Template_C3_Stand_Up_Sheep_Story039.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-39/Big_Truth_Square_Story039.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-39/Classroom_Sign_Story039.pdf" },
+      { label: "Game: Wooly Relay Race", path: "printables/poetry-prophets/story-39/Template_A4_Wooly_Relay_Race_Story039.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-39/Verse_Square_Story039.pdf" },
+    ],
   },
   {
     story: 40,
@@ -668,6 +875,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/poetry-prophets/story-40/Activity_Page_Story040.pdf", age: "36" },
       { label: "Coloring Page", path: "printables/poetry-prophets/story-40/Coloring_Page_Story040.pdf", age: "k2" },
       { label: "K–2 Craft: Thinking Cap Crown", path: "printables/poetry-prophets/story-40/Template_C2_Thinking_Cap_Crown_Story040.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-40/Big_Truth_Square_Story040.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-40/Classroom_Sign_Story040.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-40/Verse_Square_Story040.pdf" },
     ],
   },
   {
@@ -683,6 +895,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/poetry-prophets/story-41/Coloring_Page_Story041.pdf", age: "k2" },
       { label: "K–2 Craft: Charcoal Picture", path: "printables/poetry-prophets/story-41/Template_C1_Charcoal_Picture_Story041.pdf", age: "k2" },
       { label: "K–2 Craft: Paper Plate Angel Craft", path: "printables/poetry-prophets/story-41/Template_C2_Paper_Plate_Angel_Craft_Story041.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-41/Big_Truth_Square_Story041.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-41/Classroom_Sign_Story041.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-41/Verse_Square_Story041.pdf" },
     ],
   },
   {
@@ -700,6 +917,11 @@ const LESSONS = [
       { label: "K–2 Craft: Cup Telephone", path: "printables/poetry-prophets/story-42/Template_C2_Cup_Telephone_Story042.pdf", age: "k2" },
       { label: "3–6 Craft: Megaphone", path: "printables/poetry-prophets/story-42/Template_C3_Megaphone_Story042.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-42/Big_Truth_Square_Story042.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-42/Classroom_Sign_Story042.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-42/Verse_Square_Story042.pdf" },
+    ],
   },
   {
     story: 43,
@@ -714,6 +936,12 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/poetry-prophets/story-43/Coloring_Page_Story043.pdf", age: "k2" },
       { label: "K–2 Craft: Cotton Swab Skeletons", path: "printables/poetry-prophets/story-43/Template_C1_Cotton_Swab_Skeletons_Story043.pdf", age: "k2" },
       { label: "3–6 Craft: Handprint Bones Craft", path: "printables/poetry-prophets/story-43/Template_C3_Handprint_Bones_Craft_Story043.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-43/Big_Truth_Square_Story043.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-43/Classroom_Sign_Story043.pdf" },
+      { label: "Game: Dry Bones Relay Race", path: "printables/poetry-prophets/story-43/Template_A4_Dry_Bones_Relay_Race_Story043.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-43/Verse_Square_Story043.pdf" },
     ],
   },
   {
@@ -731,6 +959,11 @@ const LESSONS = [
       { label: "K–2 Craft: Paper Bag Fiery Furnace Craft", path: "printables/poetry-prophets/story-44/Template_C2_Paper_Bag_Fiery_Furnace_Craft_Story044.pdf", age: "k2" },
       { label: "3–6 Craft: Paper Plate Fiery Furnace Scene", path: "printables/poetry-prophets/story-44/Template_C3_Paper_Plate_Fiery_Furnace_Scene_Story044.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-44/Big_Truth_Square_Story044.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-44/Classroom_Sign_Story044.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-44/Verse_Square_Story044.pdf" },
+    ],
   },
   {
     story: 45,
@@ -745,6 +978,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/poetry-prophets/story-45/Coloring_Page_Story045.pdf", age: "k2" },
       { label: "K–2 Craft: Humble Garland", path: "printables/poetry-prophets/story-45/Template_C2_Humble_Garland_Story045.pdf", age: "k2" },
       { label: "3–6 Craft: Message from God", path: "printables/poetry-prophets/story-45/Template_C3_Message_from_God_Story045.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-45/Big_Truth_Square_Story045.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-45/Classroom_Sign_Story045.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-45/Verse_Square_Story045.pdf" },
     ],
   },
   {
@@ -761,6 +999,12 @@ const LESSONS = [
       { label: "K–2 Craft: Lion Mask", path: "printables/poetry-prophets/story-46/Template_C1_Lion_Mask_Story046.pdf", age: "k2" },
       { label: "K–2 Craft: Lions Face Picture", path: "printables/poetry-prophets/story-46/Template_C2_Lions_Face_Picture_Story046.pdf", age: "k2" },
       { label: "3–6 Craft: Paper Plate Lion", path: "printables/poetry-prophets/story-46/Template_C3_Paper_Plate_Lion_Story046.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-46/Big_Truth_Square_Story046.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-46/Classroom_Sign_Story046.pdf" },
+      { label: "Game: Lions Paw Relay", path: "printables/poetry-prophets/story-46/Template_A3_Lions_Paw_Relay_Story046.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-46/Verse_Square_Story046.pdf" },
     ],
   },
   {
@@ -779,6 +1023,11 @@ const LESSONS = [
       { label: "3–6 Craft: Heart Puzzle", path: "printables/poetry-prophets/story-47/Template_C3_Heart_Puzzle_Story047.pdf", age: "36" },
       { label: "3–6 Craft: Salt Art Cross", path: "printables/poetry-prophets/story-47/Template_C4_Salt_Art_Cross_Story047.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-47/Big_Truth_Square_Story047.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-47/Classroom_Sign_Story047.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-47/Verse_Square_Story047.pdf" },
+    ],
   },
   {
     story: 48,
@@ -794,6 +1043,11 @@ const LESSONS = [
       { label: "K–2 Craft: Doorknob Hanger", path: "printables/poetry-prophets/story-48/Template_C2_Doorknob_Hanger_Story048.pdf", age: "k2" },
       { label: "3–6 Craft: Paper Wreath", path: "printables/poetry-prophets/story-48/Template_C3_Paper_Wreath_Story048.pdf", age: "36" },
       { label: "3–6 Craft: Give Generously Bank", path: "printables/poetry-prophets/story-48/Template_C4_Give_Generously_Bank_Story048.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-48/Big_Truth_Square_Story048.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-48/Classroom_Sign_Story048.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-48/Verse_Square_Story048.pdf" },
     ],
   },
   {
@@ -811,6 +1065,11 @@ const LESSONS = [
       { label: "K–2 Craft: Give Us Ears to Hear Headband", path: "printables/poetry-prophets/story-49/Template_C2_Give_Us_Ears_to_Hear_Headband_Story049.pdf", age: "k2" },
       { label: "3–6 Craft: Bible Bookmark", path: "printables/poetry-prophets/story-49/Template_C3_Bible_Bookmark_Story049.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-49/Big_Truth_Square_Story049.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-49/Classroom_Sign_Story049.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-49/Verse_Square_Story049.pdf" },
+    ],
   },
   {
     story: 50,
@@ -827,6 +1086,11 @@ const LESSONS = [
       { label: "K–2 Craft: Jonah Swallowed Up", path: "printables/poetry-prophets/story-50/Template_C2_Jonah_Swallowed_Up_Story050.pdf", age: "k2" },
       { label: "3–6 Craft: Jonah and Fish Cup Game", path: "printables/poetry-prophets/story-50/Template_C3_Jonah_and_Fish_Cup_Game_Story050.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-50/Big_Truth_Square_Story050.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-50/Classroom_Sign_Story050.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-50/Verse_Square_Story050.pdf" },
+    ],
   },
   {
     story: 51,
@@ -841,6 +1105,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/poetry-prophets/story-51/Coloring_Page_Story051.pdf", age: "k2" },
       { label: "K–2 Craft: A Life Change Picture", path: "printables/poetry-prophets/story-51/Template_C1_A_Life_Change_Picture_Story051.pdf", age: "k2" },
       { label: "K–2 Craft: Bubble Painting", path: "printables/poetry-prophets/story-51/Template_C2_Bubble_Painting_Story051.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-51/Big_Truth_Square_Story051.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-51/Classroom_Sign_Story051.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-51/Verse_Square_Story051.pdf" },
     ],
   },
   {
@@ -858,6 +1127,11 @@ const LESSONS = [
       { label: "K–2 Craft: Weaving Placemat", path: "printables/poetry-prophets/story-52/Template_C2_Weaving_Placemat_Story052.pdf", age: "k2" },
       { label: "3–6 Craft: Names of Jesus Mobile", path: "printables/poetry-prophets/story-52/Template_C3_Names_of_Jesus_Mobile_Story052.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/poetry-prophets/story-52/Big_Truth_Square_Story052.pdf" },
+      { label: "Classroom Sign", path: "printables/poetry-prophets/story-52/Classroom_Sign_Story052.pdf" },
+      { label: "Verse Square", path: "printables/poetry-prophets/story-52/Verse_Square_Story052.pdf" },
+    ],
   },
   {
     story: 53,
@@ -872,6 +1146,12 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/gospels/story-53/Coloring_Page_Story053.pdf", age: "k2" },
       { label: "K–2 Craft: Christmas Wreath", path: "printables/gospels/story-53/Template_C1_Christmas_Wreath_Story053.pdf", age: "k2" },
       { label: "3–6 Craft: God with Us Door Hanger", path: "printables/gospels/story-53/Template_C3_God_with_Us_Door_Hanger_Story053.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-53/Big_Truth_Square_Story053.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-53/Classroom_Sign_Story053.pdf" },
+      { label: "Game: Christmas Picture Guessing Game", path: "printables/gospels/story-53/Template_A4_Christmas_Picture_Guessing_Game_Story053.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-53/Verse_Square_Story053.pdf" },
     ],
   },
   {
@@ -888,6 +1168,11 @@ const LESSONS = [
       { label: "K–2 Craft: King of Kings Crown", path: "printables/gospels/story-54/Template_C1_King_of_Kings_Crown_Story054.pdf", age: "k2" },
       { label: "3–6 Craft: 3D Hanging Five Point Star", path: "printables/gospels/story-54/Template_C4_3D_Hanging_Five_Point_Star_Story054.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-54/Big_Truth_Square_Story054.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-54/Classroom_Sign_Story054.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-54/Verse_Square_Story054.pdf" },
+    ],
   },
   {
     story: 55,
@@ -901,6 +1186,12 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/gospels/story-55/Activity_Page_Story055.pdf", age: "36" },
       { label: "Coloring Page", path: "printables/gospels/story-55/Coloring_Page_Story055.pdf", age: "k2" },
       { label: "K–2 Craft: Transformations Pencil Topper", path: "printables/gospels/story-55/Template_C2_Transformations_Pencil_Topper_Story055.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-55/Big_Truth_Square_Story055.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-55/Classroom_Sign_Story055.pdf" },
+      { label: "Game: Turn from Sin and Run to Jesus", path: "printables/gospels/story-55/Template_A2_Turn_from_Sin_and_Run_to_Jesus_Story055.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-55/Verse_Square_Story055.pdf" },
     ],
   },
   {
@@ -916,6 +1207,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/gospels/story-56/Coloring_Page_Story056.pdf", age: "k2" },
       { label: "K–2 Craft: Victory Ribbon", path: "printables/gospels/story-56/Template_C2_Victory_Ribbon_Story056.pdf", age: "k2" },
       { label: "3–6 Craft: 3D Heart", path: "printables/gospels/story-56/Template_C3_3D_Heart_Story056.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-56/Big_Truth_Square_Story056.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-56/Classroom_Sign_Story056.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-56/Verse_Square_Story056.pdf" },
     ],
   },
   {
@@ -933,6 +1229,11 @@ const LESSONS = [
       { label: "K–2 Craft: Tissue Paper Flower", path: "printables/gospels/story-57/Template_C2_Tissue_Paper_Flower_Story057.pdf", age: "k2" },
       { label: "3–6 Craft: Blessed Are Craft", path: "printables/gospels/story-57/Template_C3_Blessed_Are_Craft_Story057.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-57/Big_Truth_Square_Story057.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-57/Classroom_Sign_Story057.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-57/Verse_Square_Story057.pdf" },
+    ],
   },
   {
     story: 58,
@@ -949,6 +1250,11 @@ const LESSONS = [
       { label: "3–6 Craft: Handprint Picture", path: "printables/gospels/story-58/Template_C3_Handprint_Picture_Story058.pdf", age: "36" },
       { label: "3–6 Craft: Create in Me a Clean Heart Puffy Paint", path: "printables/gospels/story-58/Template_C4_Create_in_Me_a_Clean_Heart_Puffy_Paint_Story058.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-58/Big_Truth_Square_Story058.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-58/Classroom_Sign_Story058.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-58/Verse_Square_Story058.pdf" },
+    ],
   },
   {
     story: 59,
@@ -963,6 +1269,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/gospels/story-59/Coloring_Page_Story059.pdf", age: "k2" },
       { label: "K–2 Craft: Dress the Paralytic", path: "printables/gospels/story-59/Template_C1_Dress_the_Paralytic_Story059.pdf", age: "k2" },
       { label: "3–6 Craft: Paper Patchwork Quilt", path: "printables/gospels/story-59/Template_C3_Paper_Patchwork_Quilt_Story059.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-59/Big_Truth_Square_Story059.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-59/Classroom_Sign_Story059.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-59/Verse_Square_Story059.pdf" },
     ],
   },
   {
@@ -979,6 +1290,12 @@ const LESSONS = [
       { label: "K–2 Craft: Chain of Disciples", path: "printables/gospels/story-60/Template_C1_Chain_of_Disciples_Story060.pdf", age: "k2" },
       { label: "K–2 Craft: Stuffed Paper Fish", path: "printables/gospels/story-60/Template_C2_Stuffed_Paper_Fish_Story060.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-60/Big_Truth_Square_Story060.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-60/Classroom_Sign_Story060.pdf" },
+      { label: "Game: Footprint Relay", path: "printables/gospels/story-60/Template_A1_Footprint_Relay_Story060.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-60/Verse_Square_Story060.pdf" },
+    ],
   },
   {
     story: 61,
@@ -993,6 +1310,12 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/gospels/story-61/Coloring_Page_Story061.pdf", age: "k2" },
       { label: "K–2 Craft: Story of the Soil Wheel", path: "printables/gospels/story-61/Template_C2_Story_of_the_Soil_Wheel_Story061.pdf", age: "k2" },
       { label: "3–6 Craft: Careful Where You Plant", path: "printables/gospels/story-61/Template_C4_Careful_Where_You_Plant_Story061.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-61/Big_Truth_Square_Story061.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-61/Classroom_Sign_Story061.pdf" },
+      { label: "Game: Pathway Relay", path: "printables/gospels/story-61/Template_A1_Pathway_Relay_Story061.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-61/Verse_Square_Story061.pdf" },
     ],
   },
   {
@@ -1009,6 +1332,11 @@ const LESSONS = [
       { label: "K–2 Craft: Winds and Waves Wind Sock", path: "printables/gospels/story-62/Template_C1_Winds_and_Waves_Wind_Sock_Story062.pdf", age: "k2" },
       { label: "K–2 Craft: Boat Baggie", path: "printables/gospels/story-62/Template_C2_Boat_Baggie_Story062.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-62/Big_Truth_Square_Story062.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-62/Classroom_Sign_Story062.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-62/Verse_Square_Story062.pdf" },
+    ],
   },
   {
     story: 63,
@@ -1023,6 +1351,12 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/gospels/story-63/Coloring_Page_Story063.pdf", age: "k2" },
       { label: "K–2 Craft: Megaphone Craft", path: "printables/gospels/story-63/Template_C1_Megaphone_Craft_Story063.pdf", age: "k2" },
       { label: "K–2 Craft: Butterfly Stained Glass", path: "printables/gospels/story-63/Template_C2_Butterfly_Stained_Glass_Story063.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-63/Big_Truth_Square_Story063.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-63/Classroom_Sign_Story063.pdf" },
+      { label: "Game: Charades", path: "printables/gospels/story-63/Template_A3_Charades_Story063.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-63/Verse_Square_Story063.pdf" },
     ],
   },
   {
@@ -1039,6 +1373,11 @@ const LESSONS = [
       { label: "K–2 Craft: Great Physician Kit", path: "printables/gospels/story-64/Template_C1_Great_Physician_Kit_Story064.pdf", age: "k2" },
       { label: "3–6 Craft: Get Up Girl", path: "printables/gospels/story-64/Template_C4_Get_Up_Girl_Story064.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-64/Big_Truth_Square_Story064.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-64/Classroom_Sign_Story064.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-64/Verse_Square_Story064.pdf" },
+    ],
   },
   {
     story: 65,
@@ -1053,6 +1392,12 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/gospels/story-65/Coloring_Page_Story065.pdf", age: "k2" },
       { label: "K–2 Craft: Point to Jesus Picture", path: "printables/gospels/story-65/Template_C1_Point_to_Jesus_Picture_Story065.pdf", age: "k2" },
       { label: "K–2 Craft: Sailor Hat", path: "printables/gospels/story-65/Template_C2_Sailor_Hat_Story065.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-65/Big_Truth_Square_Story065.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-65/Classroom_Sign_Story065.pdf" },
+      { label: "Game: Unscramble It", path: "printables/gospels/story-65/Template_A4_Unscramble_It_Story065.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-65/Verse_Square_Story065.pdf" },
     ],
   },
   {
@@ -1070,6 +1415,12 @@ const LESSONS = [
       { label: "3–6 Craft: God Provides Mobile", path: "printables/gospels/story-66/Template_C3_God_Provides_Mobile_Story066.pdf", age: "36" },
       { label: "3–6 Craft: Jesus Provides Basket", path: "printables/gospels/story-66/Template_C4_Jesus_Provides_Basket_Story066.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-66/Big_Truth_Square_Story066.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-66/Classroom_Sign_Story066.pdf" },
+      { label: "Game: Fishing for Food", path: "printables/gospels/story-66/Template_A1_Fishing_for_Food_Story066.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-66/Verse_Square_Story066.pdf" },
+    ],
   },
   {
     story: 67,
@@ -1083,6 +1434,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/gospels/story-67/Activity_Page_Story067.pdf", age: "36" },
       { label: "Coloring Page", path: "printables/gospels/story-67/Coloring_Page_Story067.pdf", age: "k2" },
       { label: "K–2 Craft: Waves of Life", path: "printables/gospels/story-67/Template_C2_Waves_of_Life_Story067.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-67/Big_Truth_Square_Story067.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-67/Classroom_Sign_Story067.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-67/Verse_Square_Story067.pdf" },
     ],
   },
   {
@@ -1099,6 +1455,11 @@ const LESSONS = [
       { label: "K–2 Craft: For Everyone", path: "printables/gospels/story-68/Template_C1_For_Everyone_Story068.pdf", age: "k2" },
       { label: "3–6 Craft: For God So Loved the World Magnet", path: "printables/gospels/story-68/Template_C3_For_God_So_Loved_the_World_Magnet_Story068.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-68/Big_Truth_Square_Story068.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-68/Classroom_Sign_Story068.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-68/Verse_Square_Story068.pdf" },
+    ],
   },
   {
     story: 69,
@@ -1111,6 +1472,11 @@ const LESSONS = [
     files: [
       { label: "Activity Page", path: "printables/gospels/story-69/Activity_Page_Story069.pdf", age: "36" },
       { label: "Coloring Page", path: "printables/gospels/story-69/Coloring_Page_Story069.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-69/Big_Truth_Square_Story069.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-69/Classroom_Sign_Story069.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-69/Verse_Square_Story069.pdf" },
     ],
   },
   {
@@ -1126,6 +1492,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/gospels/story-70/Coloring_Page_Story070.pdf", age: "k2" },
       { label: "3–6 Craft: Glory Mountain", path: "printables/gospels/story-70/Template_C3_Glory_Mountain_Story070.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-70/Big_Truth_Square_Story070.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-70/Classroom_Sign_Story070.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-70/Verse_Square_Story070.pdf" },
+    ],
   },
   {
     story: 71,
@@ -1140,6 +1511,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/gospels/story-71/Coloring_Page_Story071.pdf", age: "k2" },
       { label: "K–2 Craft: Jesus Loves Children Headband", path: "printables/gospels/story-71/Template_C1_Jesus_Loves_Children_Headband_Story071.pdf", age: "k2" },
       { label: "3–6 Craft: Jesus Has Time for Me Clock", path: "printables/gospels/story-71/Template_C3_Jesus_Has_Time_for_Me_Clock_Story071.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-71/Big_Truth_Square_Story071.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-71/Classroom_Sign_Story071.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-71/Verse_Square_Story071.pdf" },
     ],
   },
   {
@@ -1158,6 +1534,11 @@ const LESSONS = [
       { label: "3–6 Craft: Heart Chain", path: "printables/gospels/story-72/Template_C3_Heart_Chain_Story072.pdf", age: "36" },
       { label: "3–6 Craft: Love Dangler", path: "printables/gospels/story-72/Template_C4_Love_Dangler_Story072.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-72/Big_Truth_Square_Story072.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-72/Classroom_Sign_Story072.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-72/Verse_Square_Story072.pdf" },
+    ],
   },
   {
     story: 73,
@@ -1174,6 +1555,11 @@ const LESSONS = [
       { label: "K–2 Craft: Paper Bag Pig", path: "printables/gospels/story-73/Template_C2_Paper_Bag_Pig_Story073.pdf", age: "k2" },
       { label: "3–6 Craft: Coin Collage", path: "printables/gospels/story-73/Template_C3_Coin_Collage_Story073.pdf", age: "36" },
       { label: "3–6 Craft: Lost Things Story Wheel", path: "printables/gospels/story-73/Template_C4_Lost_Things_Story_Wheel_Story073.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-73/Big_Truth_Square_Story073.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-73/Classroom_Sign_Story073.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-73/Verse_Square_Story073.pdf" },
     ],
   },
   {
@@ -1192,6 +1578,11 @@ const LESSONS = [
       { label: "3–6 Craft: Keep on Forgiving Spiral", path: "printables/gospels/story-74/Template_C3_Keep_on_Forgiving_Spiral_Story074.pdf", age: "36" },
       { label: "3–6 Craft: Stained Glass", path: "printables/gospels/story-74/Template_C4_Stained_Glass_Story074.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-74/Big_Truth_Square_Story074.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-74/Classroom_Sign_Story074.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-74/Verse_Square_Story074.pdf" },
+    ],
   },
   {
     story: 75,
@@ -1207,6 +1598,11 @@ const LESSONS = [
       { label: "K–2 Craft: Cluster of Grace", path: "printables/gospels/story-75/Template_C1_Cluster_of_Grace_Story075.pdf", age: "k2" },
       { label: "K–2 Craft: Be Grapeful", path: "printables/gospels/story-75/Template_C2_Be_Grapeful_Story075.pdf", age: "k2" },
       { label: "3–6 Craft: First Shall Be Last Trophy", path: "printables/gospels/story-75/Template_C4_First_Shall_Be_Last_Trophy_Story075.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-75/Big_Truth_Square_Story075.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-75/Classroom_Sign_Story075.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-75/Verse_Square_Story075.pdf" },
     ],
   },
   {
@@ -1224,6 +1620,11 @@ const LESSONS = [
       { label: "K–2 Craft: My Name", path: "printables/gospels/story-76/Template_C2_My_Name_Story076.pdf", age: "k2" },
       { label: "3–6 Craft: String Tree Art", path: "printables/gospels/story-76/Template_C3_String_Tree_Art_Story076.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-76/Big_Truth_Square_Story076.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-76/Classroom_Sign_Story076.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-76/Verse_Square_Story076.pdf" },
+    ],
   },
   {
     story: 77,
@@ -1237,6 +1638,12 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/gospels/story-77/Activity_Page_Story077.pdf", age: "36" },
       { label: "Coloring Page", path: "printables/gospels/story-77/Coloring_Page_Story077.pdf", age: "k2" },
       { label: "3–6 Craft: King of Kings Palm", path: "printables/gospels/story-77/Template_C3_King_of_Kings_Palm_Story077.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-77/Big_Truth_Square_Story077.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-77/Classroom_Sign_Story077.pdf" },
+      { label: "Game: Pin a Coat on the Donkey", path: "printables/gospels/story-77/Template_A1_Pin_a_Coat_on_the_Donkey_Story077.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-77/Verse_Square_Story077.pdf" },
     ],
   },
   {
@@ -1252,6 +1659,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/gospels/story-78/Coloring_Page_Story078.pdf", age: "k2" },
       { label: "K–2 Craft: Faithful and Fruitful", path: "printables/gospels/story-78/Template_C2_Faithful_and_Fruitful_Story078.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-78/Big_Truth_Square_Story078.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-78/Classroom_Sign_Story078.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-78/Verse_Square_Story078.pdf" },
+    ],
   },
   {
     story: 79,
@@ -1265,6 +1677,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/gospels/story-79/Activity_Page_Story079.pdf", age: "36" },
       { label: "Coloring Page", path: "printables/gospels/story-79/Coloring_Page_Story079.pdf", age: "k2" },
       { label: "K–2 Craft: Great Love Picture", path: "printables/gospels/story-79/Template_C2_Great_Love_Picture_Story079.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-79/Big_Truth_Square_Story079.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-79/Classroom_Sign_Story079.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-79/Verse_Square_Story079.pdf" },
     ],
   },
   {
@@ -1282,6 +1699,11 @@ const LESSONS = [
       { label: "K–2 Craft: Passover Lamb", path: "printables/gospels/story-80/Template_C2_Passover_Lamb_Story080.pdf", age: "k2" },
       { label: "3–6 Craft: The Last Best Supper", path: "printables/gospels/story-80/Template_C4_The_Last_Best_Supper_Story080.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-80/Big_Truth_Square_Story080.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-80/Classroom_Sign_Story080.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-80/Verse_Square_Story080.pdf" },
+    ],
   },
   {
     story: 81,
@@ -1298,6 +1720,11 @@ const LESSONS = [
       { label: "K–2 Craft: Passion of Christ Story Wheel", path: "printables/gospels/story-81/Template_C2_Passion_of_Christ_Story_Wheel_Story081.pdf", age: "k2" },
       { label: "3–6 Craft: Paper Plate Rooster", path: "printables/gospels/story-81/Template_C4_Paper_Plate_Rooster_Story081.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-81/Big_Truth_Square_Story081.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-81/Classroom_Sign_Story081.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-81/Verse_Square_Story081.pdf" },
+    ],
   },
   {
     story: 82,
@@ -1313,6 +1740,11 @@ const LESSONS = [
       { label: "K–2 Craft: Stained Glass Cross", path: "printables/gospels/story-82/Template_C1_Stained_Glass_Cross_Story082.pdf", age: "k2" },
       { label: "K–2 Craft: Fingerprint Cross", path: "printables/gospels/story-82/Template_C2_Fingerprint_Cross_Story082.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-82/Big_Truth_Square_Story082.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-82/Classroom_Sign_Story082.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-82/Verse_Square_Story082.pdf" },
+    ],
   },
   {
     story: 83,
@@ -1327,6 +1759,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/gospels/story-83/Coloring_Page_Story083.pdf", age: "k2" },
       { label: "K–2 Craft: Jesus Wins Trophy", path: "printables/gospels/story-83/Template_C1_Jesus_Wins_Trophy_Story083.pdf", age: "k2" },
       { label: "K–2 Craft: He Is Risen Handprint", path: "printables/gospels/story-83/Template_C2_He_Is_Risen_Handprint_Story083.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-83/Big_Truth_Square_Story083.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-83/Classroom_Sign_Story083.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-83/Verse_Square_Story083.pdf" },
     ],
   },
   {
@@ -1344,6 +1781,12 @@ const LESSONS = [
       { label: "K–2 Craft: Im Ready to Go Suitcase", path: "printables/gospels/story-84/Template_C2_Im_Ready_to_Go_Suitcase_Story084.pdf", age: "k2" },
       { label: "3–6 Craft: Shoes Are Made for Going", path: "printables/gospels/story-84/Template_C3_Shoes_Are_Made_for_Going_Story084.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/gospels/story-84/Big_Truth_Square_Story084.pdf" },
+      { label: "Classroom Sign", path: "printables/gospels/story-84/Classroom_Sign_Story084.pdf" },
+      { label: "Game: A Piece of the World Relay", path: "printables/gospels/story-84/Template_A3_A_Piece_of_the_World_Relay_Story084.pdf" },
+      { label: "Verse Square", path: "printables/gospels/story-84/Verse_Square_Story084.pdf" },
+    ],
   },
   {
     story: 85,
@@ -1360,6 +1803,11 @@ const LESSONS = [
       { label: "K–2 Craft: Pinwheel", path: "printables/acts-revelation/story-85/Template_C2_Pinwheel_Story085.pdf", age: "k2" },
       { label: "3–6 Craft: Jesus Loves Me in All Languages", path: "printables/acts-revelation/story-85/Template_C4_Jesus_Loves_Me_in_All_Languages_Story085.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-85/Big_Truth_Square_Story085.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-85/Classroom_Sign_Story085.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-85/Verse_Square_Story085.pdf" },
+    ],
   },
   {
     story: 86,
@@ -1375,6 +1823,11 @@ const LESSONS = [
       { label: "K–2 Craft: Coin Rubbing", path: "printables/acts-revelation/story-86/Template_C1_Coin_Rubbing_Story086.pdf", age: "k2" },
       { label: "K–2 Craft: Puppet", path: "printables/acts-revelation/story-86/Template_C2_Puppet_Story086.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-86/Big_Truth_Square_Story086.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-86/Classroom_Sign_Story086.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-86/Verse_Square_Story086.pdf" },
+    ],
   },
   {
     story: 87,
@@ -1388,6 +1841,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/acts-revelation/story-87/Activity_Page_Story087.pdf", age: "36" },
       { label: "Coloring Page", path: "printables/acts-revelation/story-87/Coloring_Page_Story087.pdf", age: "k2" },
       { label: "3–6 Craft: Shine Jesus Shine", path: "printables/acts-revelation/story-87/Template_C3_Shine_Jesus_Shine_Story087.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-87/Big_Truth_Square_Story087.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-87/Classroom_Sign_Story087.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-87/Verse_Square_Story087.pdf" },
     ],
   },
   {
@@ -1404,6 +1862,11 @@ const LESSONS = [
       { label: "K–2 Craft: God Sees Glasses", path: "printables/acts-revelation/story-88/Template_C1_God_Sees_Glasses_Story088.pdf", age: "k2" },
       { label: "K–2 Craft: Two Faced Mask", path: "printables/acts-revelation/story-88/Template_C2_Two_Faced_Mask_Story088.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-88/Big_Truth_Square_Story088.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-88/Classroom_Sign_Story088.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-88/Verse_Square_Story088.pdf" },
+    ],
   },
   {
     story: 89,
@@ -1418,6 +1881,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/acts-revelation/story-89/Coloring_Page_Story089.pdf", age: "k2" },
       { label: "K–2 Craft: Megaphone", path: "printables/acts-revelation/story-89/Template_C2_Megaphone_Story089.pdf", age: "k2" },
       { label: "3–6 Craft: Forgive Flowers", path: "printables/acts-revelation/story-89/Template_C3_Forgive_Flowers_Story089.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-89/Big_Truth_Square_Story089.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-89/Classroom_Sign_Story089.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-89/Verse_Square_Story089.pdf" },
     ],
   },
   {
@@ -1435,6 +1903,11 @@ const LESSONS = [
       { label: "K–2 Craft: Wordless Reminders", path: "printables/acts-revelation/story-90/Template_C2_Wordless_Reminders_Story090.pdf", age: "k2" },
       { label: "3–6 Craft: Scroll", path: "printables/acts-revelation/story-90/Template_C4_Scroll_Story090.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-90/Big_Truth_Square_Story090.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-90/Classroom_Sign_Story090.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-90/Verse_Square_Story090.pdf" },
+    ],
   },
   {
     story: 91,
@@ -1449,6 +1922,12 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/acts-revelation/story-91/Coloring_Page_Story091.pdf", age: "k2" },
       { label: "K–2 Craft: Shine", path: "printables/acts-revelation/story-91/Template_C1_Shine_Story091.pdf", age: "k2" },
       { label: "K–2 Craft: From Persecutor to Preacher", path: "printables/acts-revelation/story-91/Template_C2_From_Persecutor_to_Preacher_Story091.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-91/Big_Truth_Square_Story091.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-91/Classroom_Sign_Story091.pdf" },
+      { label: "Game: Carry My Name", path: "printables/acts-revelation/story-91/Template_A4_Carry_My_Name_Story091.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-91/Verse_Square_Story091.pdf" },
     ],
   },
   {
@@ -1465,6 +1944,11 @@ const LESSONS = [
       { label: "K–2 Craft: Loved by God Mirror", path: "printables/acts-revelation/story-92/Template_C1_Loved_by_God_Mirror_Story092.pdf", age: "k2" },
       { label: "K–2 Craft: One in Jesus", path: "printables/acts-revelation/story-92/Template_C2_One_in_Jesus_Story092.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-92/Big_Truth_Square_Story092.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-92/Classroom_Sign_Story092.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-92/Verse_Square_Story092.pdf" },
+    ],
   },
   {
     story: 93,
@@ -1479,6 +1963,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/acts-revelation/story-93/Coloring_Page_Story093.pdf", age: "k2" },
       { label: "K–2 Craft: Pray Every Day", path: "printables/acts-revelation/story-93/Template_C1_Pray_Every_Day_Story093.pdf", age: "k2" },
       { label: "K–2 Craft: Nothing Is Impossible with God Prison", path: "printables/acts-revelation/story-93/Template_C2_Nothing_Is_Impossible_with_God_Prison_Story093.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-93/Big_Truth_Square_Story093.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-93/Classroom_Sign_Story093.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-93/Verse_Square_Story093.pdf" },
     ],
   },
   {
@@ -1495,6 +1984,11 @@ const LESSONS = [
       { label: "K–2 Craft: Prison Bar Sewing Card", path: "printables/acts-revelation/story-94/Template_C1_Prison_Bar_Sewing_Card_Story094.pdf", age: "k2" },
       { label: "3–6 Craft: Microphone", path: "printables/acts-revelation/story-94/Template_C3_Microphone_Story094.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-94/Big_Truth_Square_Story094.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-94/Classroom_Sign_Story094.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-94/Verse_Square_Story094.pdf" },
+    ],
   },
   {
     story: 95,
@@ -1509,6 +2003,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/acts-revelation/story-95/Coloring_Page_Story095.pdf", age: "k2" },
       { label: "K–2 Craft: Cup Telephone", path: "printables/acts-revelation/story-95/Template_C2_Cup_Telephone_Story095.pdf", age: "k2" },
       { label: "3–6 Craft: Good News Newspaper", path: "printables/acts-revelation/story-95/Template_C3_Good_News_Newspaper_Story095.pdf", age: "36" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-95/Big_Truth_Square_Story095.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-95/Classroom_Sign_Story095.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-95/Verse_Square_Story095.pdf" },
     ],
   },
   {
@@ -1525,6 +2024,11 @@ const LESSONS = [
       { label: "K–2 Craft: Paper Plate Boat Craft", path: "printables/acts-revelation/story-96/Template_C2_Paper_Plate_Boat_Craft_Story096.pdf", age: "k2" },
       { label: "3–6 Craft: Have Faith", path: "printables/acts-revelation/story-96/Template_C4_Have_Faith_Story096.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-96/Big_Truth_Square_Story096.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-96/Classroom_Sign_Story096.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-96/Verse_Square_Story096.pdf" },
+    ],
   },
   {
     story: 97,
@@ -1539,6 +2043,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/acts-revelation/story-97/Coloring_Page_Story097.pdf", age: "k2" },
       { label: "K–2 Craft: Recycled", path: "printables/acts-revelation/story-97/Template_C1_Recycled_Story097.pdf", age: "k2" },
       { label: "K–2 Craft: Stick with Jesus", path: "printables/acts-revelation/story-97/Template_C2_Stick_with_Jesus_Story097.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-97/Big_Truth_Square_Story097.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-97/Classroom_Sign_Story097.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-97/Verse_Square_Story097.pdf" },
     ],
   },
   {
@@ -1556,6 +2065,12 @@ const LESSONS = [
       { label: "K–2 Craft: Love Is Mobile", path: "printables/acts-revelation/story-98/Template_C2_Love_Is_Mobile_Story098.pdf", age: "k2" },
       { label: "3–6 Craft: Love Is Wheel", path: "printables/acts-revelation/story-98/Template_C3_Love_Is_Wheel_Story098.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-98/Big_Truth_Square_Story098.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-98/Classroom_Sign_Story098.pdf" },
+      { label: "Game: 1 Corinthians 13 12 Relay", path: "printables/acts-revelation/story-98/Template_A2_1_Corinthians_13_12_Relay_Story098.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-98/Verse_Square_Story098.pdf" },
+    ],
   },
   {
     story: 99,
@@ -1571,6 +2086,12 @@ const LESSONS = [
       { label: "K–2 Craft: Reconciliation Craft", path: "printables/acts-revelation/story-99/Template_C1_Reconciliation_Craft_Story099.pdf", age: "k2" },
       { label: "K–2 Craft: Free in Christ Firework Painting", path: "printables/acts-revelation/story-99/Template_C2_Free_in_Christ_Firework_Painting_Story099.pdf", age: "k2" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-99/Big_Truth_Square_Story099.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-99/Classroom_Sign_Story099.pdf" },
+      { label: "Game: Broken Hearts", path: "printables/acts-revelation/story-99/Template_A2_Broken_Hearts_Story099.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-99/Verse_Square_Story099.pdf" },
+    ],
   },
   {
     story: 100,
@@ -1584,6 +2105,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/acts-revelation/story-100/Activity_Page_Story100.pdf", age: "36" },
       { label: "Coloring Page", path: "printables/acts-revelation/story-100/Coloring_Page_Story100.pdf", age: "k2" },
       { label: "K–2 Craft: Building Blocks", path: "printables/acts-revelation/story-100/Template_C2_Building_Blocks_Story100.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-100/Big_Truth_Square_Story100.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-100/Classroom_Sign_Story100.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-100/Verse_Square_Story100.pdf" },
     ],
   },
   {
@@ -1601,6 +2127,11 @@ const LESSONS = [
       { label: "K–2 Craft: Jesus Holds the Keys", path: "printables/acts-revelation/story-101/Template_C2_Jesus_Holds_the_Keys_Story101.pdf", age: "k2" },
       { label: "3–6 Craft: Revelation 3 20 Door", path: "printables/acts-revelation/story-101/Template_C3_Revelation_3_20_Door_Story101.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-101/Big_Truth_Square_Story101.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-101/Classroom_Sign_Story101.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-101/Verse_Square_Story101.pdf" },
+    ],
   },
   {
     story: 102,
@@ -1615,6 +2146,11 @@ const LESSONS = [
       { label: "Coloring Page", path: "printables/acts-revelation/story-102/Coloring_Page_Story102.pdf", age: "k2" },
       { label: "K–2 Craft: Revelation Crowns", path: "printables/acts-revelation/story-102/Template_C1_Revelation_Crowns_Story102.pdf", age: "k2" },
       { label: "K–2 Craft: Lion and the Lamb", path: "printables/acts-revelation/story-102/Template_C2_Lion_and_the_Lamb_Story102.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-102/Big_Truth_Square_Story102.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-102/Classroom_Sign_Story102.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-102/Verse_Square_Story102.pdf" },
     ],
   },
   {
@@ -1631,6 +2167,11 @@ const LESSONS = [
       { label: "K–2 Craft: Sponge Painting", path: "printables/acts-revelation/story-103/Template_C1_Sponge_Painting_Story103.pdf", age: "k2" },
       { label: "3–6 Craft: Victory Pennant", path: "printables/acts-revelation/story-103/Template_C3_Victory_Pennant_Story103.pdf", age: "36" },
     ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-103/Big_Truth_Square_Story103.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-103/Classroom_Sign_Story103.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-103/Verse_Square_Story103.pdf" },
+    ],
   },
   {
     story: 104,
@@ -1644,6 +2185,11 @@ const LESSONS = [
       { label: "Activity Page", path: "printables/acts-revelation/story-104/Activity_Page_Story104.pdf", age: "36" },
       { label: "Coloring Page", path: "printables/acts-revelation/story-104/Coloring_Page_Story104.pdf", age: "k2" },
       { label: "K–2 Craft: No More Craft", path: "printables/acts-revelation/story-104/Template_C2_No_More_Craft_Story104.pdf", age: "k2" },
+    ],
+    extras: [
+      { label: "Big Truth Square", path: "printables/acts-revelation/story-104/Big_Truth_Square_Story104.pdf" },
+      { label: "Classroom Sign", path: "printables/acts-revelation/story-104/Classroom_Sign_Story104.pdf" },
+      { label: "Verse Square", path: "printables/acts-revelation/story-104/Verse_Square_Story104.pdf" },
     ],
   },
 

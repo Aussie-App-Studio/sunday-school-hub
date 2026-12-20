@@ -71,6 +71,22 @@
     `;
   }
 
+  function renderExtras(lesson) {
+    if (!lesson.extras || !lesson.extras.length) return "";
+    const btns = lesson.extras
+      .map(
+        (e) =>
+          `<a class="btn" href="${e.path}" target="_blank" rel="noopener">${e.label}</a>`
+      )
+      .join("");
+    return `
+      <details class="extra-resources">
+        <summary>Extra resources (${lesson.extras.length})</summary>
+        <div class="actions" style="margin-top: 8px;">${btns}</div>
+      </details>
+    `;
+  }
+
   function renderUpNext() {
     const next = getNextLesson();
     if (!next) return;
@@ -122,6 +138,7 @@
         <div class="actions">
           ${renderActionButtons(l)}
         </div>
+        ${renderExtras(l)}
       </div>
     `;
     modalBackdrop.hidden = false;
@@ -222,6 +239,7 @@
             <div class="actions">
               ${renderActionButtons(l)}
             </div>
+            ${renderExtras(l)}
           </div>
         </article>
       `

@@ -373,6 +373,24 @@ body {
   color: var(--green);
 }
 
+.extra-resources {
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.extra-resources summary {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.extra-resources summary:hover {
+  color: var(--green);
+}
+
 .lesson-card {
   background: var(--surface);
   border: 1px solid var(--border);
