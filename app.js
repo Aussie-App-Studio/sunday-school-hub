@@ -107,6 +107,9 @@
   const teacherPickerBackdrop = document.getElementById("teacher-picker-modal");
   const teacherPickerContent = document.getElementById("teacher-picker-content");
   const teacherPickerCloseBtn = document.getElementById("teacher-picker-close");
+  const termPackBackdrop = document.getElementById("term-pack-modal");
+  const termPackContent = document.getElementById("term-pack-content");
+  const termPackCloseBtn = document.getElementById("term-pack-close");
   const toastEl = document.getElementById("toast");
 
   // ---------- Helpers ----------
@@ -796,6 +799,211 @@
     `;
   }
 
+  // ---------- In-Browser PDF Merging (Lazy-loaded pdf-lib) ----------
+
+  let pdfLibPromise = null;
+
+  function loadPdfLib() {
+    if (window.PDFLib) return Promise.resolve(window.PDFLib);
+    if (pdfLibPromise) return pdfLibPromise;
+    pdfLibPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "vendor/pdf-lib.min.js";
+      s.onload = () => (window.PDFLib ? resolve(window.PDFLib) : reject(new Error("PDFLib failed to initialize")));
+      s.onerror = () => {
+        pdfLibPromise = null;
+        reject(new Error("Could not load PDF combiner"));
+      };
+      document.head.appendChild(s);
+    });
+    return pdfLibPromise;
+  }
+
+  function findLessonPdf(lesson, kind) {
+    if (!lesson || !lesson.files) return null;
+    const kw = kind === "coloring" ? "coloring" : "activity";
+    return lesson.files.find((f) => (f.label || "").toLowerCase().includes(kw)) || null;
+  }
+
+  async function mergeAndDownloadPdfs(paths, filename, onProgress) {
+    const PDFLib = await loadPdfLib();
+    const merged = await PDFLib.PDFDocument.create();
+    let added = 0;
+
+    for (let i = 0; i < paths.length; i++) {
+      if (onProgress) onProgress(i + 1, paths.length);
+      const res = await fetch(paths[i]);
+      if (!res.ok) {
+        throw new Error(`Could not load PDF (${res.status})`);
+      }
+      const bytes = await res.arrayBuffer();
+      const src = await PDFLib.PDFDocument.load(bytes);
+      const pageIndices = src.getPageIndices();
+      const copied = await merged.copyPages(src, pageIndices);
+      copied.forEach((p) => merged.addPage(p));
+      added++;
+    }
+
+    if (!added) throw new Error("No PDFs found to combine.");
+    const outBytes = await merged.save();
+    const blob = new Blob([outBytes], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  function bindLessonPackButtons(rootEl) {
+    rootEl.querySelectorAll(".printable-pack-btn").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const storyId = btn.dataset.packStory;
+        const lesson = LESSONS.find((l) => String(l.story) === String(storyId));
+        if (!lesson) return;
+        const col = findLessonPdf(lesson, "coloring");
+        const act = findLessonPdf(lesson, "activity");
+        if (!col || !act) return;
+
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<span style="display:inline-flex;align-items:center;gap:7px;">${ICONS.pdf}<span>Building 2-page PDF...</span></span>`;
+        try {
+          const slug = String(lesson.story).replace(/\s+/g, "_");
+          await mergeAndDownloadPdfs(
+            [col.path, act.path],
+            `Story_${slug}_Coloring_and_Activity.pdf`
+          );
+          showToast(`Downloaded 2-page PDF for ${formatStoryBadge(lesson.story)}!`);
+        } catch {
+          showToast("PDFs are only downloadable on your private Cloudflare site.");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      });
+    });
+  }
+
+  function openTermPackModal(visibleItems) {
+    const teachingItems = (visibleItems || []).filter(
+      (i) => i.type === "lesson" || i.type === "special"
+    );
+    if (!teachingItems.length) {
+      showToast("No lessons in the current view to combine.");
+      return;
+    }
+
+    const labelParts = [];
+    if (scheduleTermFilter !== "all") labelParts.push(`Term ${scheduleTermFilter}`);
+    if (scheduleYearFilter !== "all") labelParts.push(scheduleYearFilter);
+    if (!labelParts.length) labelParts.push("Current View");
+    const packTitle = labelParts.join(" ");
+    const filePrefix = `HopeCCC_${packTitle.replace(/\s+/g, "_")}`;
+
+    // Cap to 15 lessons if someone clicks it on "All Terms" so they don't accidentally merge 104 PDFs
+    const capped = teachingItems.length > 16 ? teachingItems.slice(0, 12) : teachingItems;
+    const capNote =
+      teachingItems.length > 16
+        ? `Tip: Select a specific Term (Term 1–4) first — currently using the next ${capped.length} lessons.`
+        : `${capped.length} lesson${capped.length === 1 ? "" : "s"} (${formatDate(capped[0].date)} – ${formatDate(capped[capped.length - 1].date)})`;
+
+    termPackContent.innerHTML = `
+      <div class="teacher-picker-body">
+        <h2 id="term-pack-title">Download PDF Pack</h2>
+        <p class="teacher-picker-sub">${escapeHtml(packTitle)} &bull; ${escapeHtml(capNote)}</p>
+
+        <div class="pack-options-list">
+          <button type="button" class="pack-option-btn" data-pack-kind="combined">
+            <div>
+              <span class="pack-option-title">Coloring + Activity Combined</span>
+              <span class="pack-option-desc">Alternates Coloring &amp; Activity pages for each lesson (great for double-sided printing)</span>
+            </div>
+            ${ICONS.pdf}
+          </button>
+          <button type="button" class="pack-option-btn" data-pack-kind="coloring">
+            <div>
+              <span class="pack-option-title">All Coloring Pages (G1–2)</span>
+              <span class="pack-option-desc">Every Coloring Page for this term in one PDF</span>
+            </div>
+            ${ICONS.pdf}
+          </button>
+          <button type="button" class="pack-option-btn" data-pack-kind="activity">
+            <div>
+              <span class="pack-option-title">All Activity Pages (G3–6)</span>
+              <span class="pack-option-desc">Every Activity Page for this term in one PDF</span>
+            </div>
+            ${ICONS.pdf}
+          </button>
+        </div>
+
+        <div class="pack-status" id="term-pack-status" role="status"></div>
+      </div>
+    `;
+
+    const statusEl = document.getElementById("term-pack-status");
+    const allBtns = termPackContent.querySelectorAll(".pack-option-btn");
+
+    allBtns.forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const kind = btn.dataset.packKind;
+        const paths = [];
+        capped.forEach((item) => {
+          const col = findLessonPdf(item.lesson, "coloring");
+          const act = findLessonPdf(item.lesson, "activity");
+          if (kind === "coloring" && col) paths.push(col.path);
+          else if (kind === "activity" && act) paths.push(act.path);
+          else if (kind === "combined") {
+            if (col) paths.push(col.path);
+            if (act) paths.push(act.path);
+          }
+        });
+
+        if (!paths.length) {
+          statusEl.textContent = "No matching PDFs found in this term.";
+          return;
+        }
+
+        allBtns.forEach((b) => (b.disabled = true));
+        statusEl.textContent = "Preparing PDF combiner...";
+        try {
+          const suffix =
+            kind === "coloring"
+              ? "Coloring_Pages"
+              : kind === "activity"
+              ? "Activity_Pages"
+              : "Coloring_and_Activity";
+          await mergeAndDownloadPdfs(
+            paths,
+            `${filePrefix}_${suffix}.pdf`,
+            (done, total) => {
+              statusEl.textContent = `Combining pages (${done} of ${total})...`;
+            }
+          );
+          statusEl.textContent = "Done! Your combined PDF has downloaded.";
+          showToast(`Downloaded ${packTitle} PDF Pack!`);
+        } catch {
+          statusEl.textContent = "Could not combine PDFs — make sure you're on your Cloudflare site.";
+        } finally {
+          allBtns.forEach((b) => (b.disabled = false));
+        }
+      });
+    });
+
+    termPackBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeTermPackModal() {
+    termPackBackdrop.hidden = true;
+    if (modalBackdrop.hidden && schedulerBackdrop.hidden && teacherPickerBackdrop.hidden) {
+      document.body.style.overflow = "";
+    }
+  }
+
   function renderPrintablesBlock(lesson) {
     const localFiles = normalizeFiles(lesson.files);
     if (!localFiles.length) return "";
@@ -805,10 +1013,23 @@
           `<a class="printable-link" href="${f.path}" target="_blank" rel="noopener">${ICONS.pdf}<span>${escapeHtml(formatAgeLabel(f.label))}</span></a>`
       )
       .join("");
+
+    const hasBoth =
+      activeAge === "all" &&
+      Boolean(findLessonPdf(lesson, "coloring")) &&
+      Boolean(findLessonPdf(lesson, "activity"));
+
+    const packBtn = hasBoth
+      ? `<button type="button" class="printable-link printable-pack-btn" data-pack-story="${escapeHtml(lesson.story)}">
+           <span style="display:inline-flex;align-items:center;gap:7px;">${ICONS.pdf}<span>Coloring + Activity Pack</span></span>
+           <span class="printable-pack-sub">2-page PDF (double-sided)</span>
+         </button>`
+      : "";
+
     return `
       <div class="printables-block">
         <div class="printables-label">Printables (PDF)</div>
-        <div class="printables-grid">${links}</div>
+        <div class="printables-grid">${links}${packBtn}</div>
       </div>
     `;
   }
@@ -871,6 +1092,7 @@
       heroPlayBtn.addEventListener("click", () => openLessonModal(next.story, false));
     }
     bindTeacherChipButtons(upNextEl);
+    bindLessonPackButtons(upNextEl);
   }
 
   // ---------- Lesson Detail Modal ----------
@@ -1011,6 +1233,7 @@
     }
 
     bindTeacherChipButtons(modalContent);
+    bindLessonPackButtons(modalContent);
 
     const hash = storyToHash(l.story);
     if (window.location.hash !== hash) {
@@ -1176,6 +1399,7 @@
           </select>
         </div>
         <div class="schedule-filter-group">
+          <button type="button" class="btn btn-sm" id="term-pdf-pack-btn">${ICONS.pdf} Term PDF Pack</button>
           <button type="button" class="btn btn-sm" id="copy-whatsapp-btn">${ICONS.copy} Copy for WhatsApp</button>
           <button type="button" class="btn btn-sm" id="print-roster-btn">${ICONS.print} Print Roster</button>
         </div>
@@ -1282,6 +1506,11 @@
       });
     }
 
+    const termPackBtn = document.getElementById("term-pdf-pack-btn");
+    if (termPackBtn) {
+      termPackBtn.addEventListener("click", () => openTermPackModal(visibleItems || []));
+    }
+
     const whatsappBtn = document.getElementById("copy-whatsapp-btn");
     if (whatsappBtn) {
       whatsappBtn.addEventListener("click", () => {
@@ -1314,6 +1543,7 @@
       });
     });
     bindTeacherChipButtons(listEl);
+    bindLessonPackButtons(listEl);
   }
 
   function renderList() {
@@ -1436,6 +1666,7 @@
       btn.addEventListener("click", () => openLessonModal(btn.dataset.story, true));
     });
     bindTeacherChipButtons(listEl);
+    bindLessonPackButtons(listEl);
   }
 
   // ---------- Visual Scheduler & Blockout Manager ----------
@@ -2043,6 +2274,12 @@
     if (e.target === teacherPickerBackdrop) closeTeacherPicker();
   });
 
+  // Term pack modal events
+  termPackCloseBtn.addEventListener("click", closeTermPackModal);
+  termPackBackdrop.addEventListener("click", (e) => {
+    if (e.target === termPackBackdrop) closeTermPackModal();
+  });
+
   if (signoutBtn) {
     signoutBtn.addEventListener("click", () => {
       fetch("/api/logout", { method: "POST" }).finally(() => {
@@ -2053,7 +2290,8 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (!teacherPickerBackdrop.hidden) closeTeacherPicker();
+      if (!termPackBackdrop.hidden) closeTermPackModal();
+      else if (!teacherPickerBackdrop.hidden) closeTeacherPicker();
       else if (!modalBackdrop.hidden) closeLessonModal();
       else if (!schedulerBackdrop.hidden) closeScheduler();
     }

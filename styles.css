@@ -302,6 +302,91 @@ input[type="radio"] {
   color: var(--green);
 }
 
+.printable-pack-btn {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.printable-pack-btn .icon {
+  color: var(--green);
+}
+
+.printable-pack-btn:hover:not(:disabled) {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.printable-pack-btn:hover:not(:disabled) .icon {
+  color: #fff;
+}
+
+.printable-pack-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.pack-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pack-option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.pack-option-btn:hover:not(:disabled) {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.pack-option-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.pack-option-title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.pack-option-desc {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.pack-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--green);
+  min-height: 1.2em;
+}
+
 /* Navigation Bar: Underline Tabs + Inline Search */
 .controls {
   margin-bottom: 18px;
