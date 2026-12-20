@@ -1,0 +1,151 @@
+(function () {
+  let activeTerm = "1";
+  let activeAge = "all";
+  let searchQuery = "";
+
+  const churchEl = document.getElementById("church-name");
+  const upNextEl = document.getElementById("up-next-section");
+  const listEl = document.getElementById("lesson-list");
+  const searchInput = document.getElementById("search-input");
+
+  if (CONFIG && CONFIG.churchName) {
+    churchEl.textContent = CONFIG.churchName;
+  }
+
+  function formatDate(isoDate) {
+    const d = new Date(isoDate + "T00:00:00");
+    return d.toLocaleDateString("en-AU", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+    });
+  }
+
+  function getNextLesson() {
+    const today = new Date().toISOString().slice(0, 10);
+    return LESSONS.find((l) => l.date >= today) || LESSONS[0];
+  }
+
+  function filterFiles(files) {
+    if (!files || !files.length) return [];
+    if (activeAge === "all") return files;
+    return files.filter((f) => f.age === "all" || f.age === activeAge);
+  }
+
+  function renderTeacherChips(teachers) {
+    const chips = [];
+    if (activeAge === "all" || activeAge === "k2") {
+      chips.push(`<span class="teacher-chip"><strong>K–2:</strong> ${teachers.k2}</span>`);
+    }
+    if (activeAge === "all" || activeAge === "36") {
+      chips.push(`<span class="teacher-chip"><strong>3–6:</strong> ${teachers["36"]}</span>`);
+    }
+    return chips.join("");
+  }
+
+  function renderActionButtons(lesson) {
+    const officialUrl = `https://www.thebiggeststory.com/lesson/${lesson.story}/`;
+    const localFiles = filterFiles(lesson.files);
+    const fileButtons = localFiles
+      .map(
+        (f) =>
+          `<a class="btn btn-accent" href="${f.path}" target="_blank" rel="noopener">${f.label}</a>`
+      )
+      .join("");
+
+    return `
+      <a class="btn btn-primary" href="${officialUrl}" target="_blank" rel="noopener">Open Lesson</a>
+      ${fileButtons}
+    `;
+  }
+
+  function renderUpNext() {
+    const next = getNextLesson();
+    if (!next) return;
+    upNextEl.innerHTML = `
+      <span class="hero-badge">Up Next &bull; ${formatDate(next.date)}</span>
+      <h2 class="hero-title">Story ${next.story}: ${next.title}</h2>
+      <p class="hero-meta">${next.passage} &bull; Term ${next.term}, Week ${next.week} &bull; ${next.volume}</p>
+      <div class="teachers" style="margin-bottom: 14px;">
+        ${renderTeacherChips(next.teachers)}
+      </div>
+      <div class="actions">
+        ${renderActionButtons(next)}
+      </div>
+    `;
+  }
+
+  function renderList() {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = LESSONS.filter((l) => {
+      if (activeTerm !== "all" && String(l.term) !== activeTerm) return false;
+      if (!q) return true;
+      const haystack = [
+        `story ${l.story}`,
+        l.title,
+        l.passage,
+        l.teachers.k2,
+        l.teachers["36"],
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="empty-state">No lessons match "${searchQuery}".</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map(
+        (l) => `
+        <article class="lesson-card">
+          <div class="lesson-top">
+            <span class="story-pill">Story ${l.story}</span>
+            <span>Term ${l.term} Wk ${l.week} &bull; ${formatDate(l.date)}</span>
+          </div>
+          <h3>${l.title}</h3>
+          <p class="passage">${l.passage}</p>
+          <div class="teachers">
+            ${renderTeacherChips(l.teachers)}
+          </div>
+          <div class="actions">
+            ${renderActionButtons(l)}
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  function render() {
+    renderUpNext();
+    renderList();
+  }
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTerm = btn.dataset.term;
+      renderList();
+    });
+  });
+
+  document.querySelectorAll(".toggle-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeAge = btn.dataset.age;
+      render();
+    });
+  });
+
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderList();
+  });
+
+  render();
+})();

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunday School Hub — The Biggest Story</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow" id="church-name">Sunday School Hub</p>
+        <h1>The Biggest Story</h1>
+      </div>
+      <div class="age-toggle" role="group" aria-label="Age group filter">
+        <button class="toggle-btn active" data-age="all">All K–6</button>
+        <button class="toggle-btn" data-age="k2">K–2</button>
+        <button class="toggle-btn" data-age="36">3–6</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Next Sunday Hero -->
+    <section id="up-next-section" class="hero-card" aria-live="polite"></section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <div class="term-tabs" role="tablist" aria-label="Filter by term">
+        <button class="tab-btn active" data-term="1">Term 1</button>
+        <button class="tab-btn" data-term="2">Term 2</button>
+        <button class="tab-btn" data-term="all">All Lessons</button>
+      </div>
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search story, passage, or teacher..."
+          aria-label="Search lessons"
+        />
+      </div>
+    </section>
+
+    <!-- Lesson Grid -->
+    <section id="lesson-list" class="lesson-grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Curriculum: <strong>The Biggest Story</strong> (Crossway) &bull;
+        Edit dates &amp; teachers in <code>schedule.js</code> &bull;
+        <a href="https://www.thebiggeststory.com/printables/" target="_blank" rel="noopener">Official Printables</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="schedule.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
