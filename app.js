@@ -257,6 +257,7 @@
         rawApiEndpoint: SCHEDULE_CONFIG.apiEndpoint || "",
         startDate: snapToSunday(SCHEDULE_CONFIG.startDate || "2027-02-07"),
         startStory: Number(SCHEDULE_CONFIG.startStory) || 1,
+        teacherMode: SCHEDULE_CONFIG.teacherMode === "split" ? "split" : "combined",
         teachersList: Array.isArray(SCHEDULE_CONFIG.teachersList) ? [...SCHEDULE_CONFIG.teachersList] : [],
         blockouts: Array.isArray(SCHEDULE_CONFIG.blockouts) ? cloneConfig(SCHEDULE_CONFIG.blockouts) : [],
         specials: Array.isArray(SCHEDULE_CONFIG.specials) ? cloneConfig(SCHEDULE_CONFIG.specials) : [],
@@ -270,6 +271,7 @@
       rawApiEndpoint: "",
       startDate: "2027-02-07",
       startStory: 1,
+      teacherMode: "combined",
       teachersList: [],
       blockouts: [],
       specials: [],
@@ -296,6 +298,7 @@
           rawApiEndpoint: base.rawApiEndpoint,
           startDate: snapToSunday(parsed.startDate || base.startDate),
           startStory: Number(parsed.startStory) || 1,
+          teacherMode: parsed.teacherMode === "split" ? "split" : (parsed.teacherMode === "combined" ? "combined" : base.teacherMode),
           teachersList: Array.isArray(parsed.teachersList) ? parsed.teachersList : [],
           blockouts: Array.isArray(parsed.blockouts) ? parsed.blockouts : [],
           specials: Array.isArray(parsed.specials) ? parsed.specials : [],
@@ -331,6 +334,7 @@
             rawApiEndpoint: activeConfig.rawApiEndpoint,
             startDate: snapToSunday(data.startDate),
             startStory: Number(data.startStory) || 1,
+            teacherMode: data.teacherMode === "split" ? "split" : "combined",
             teachersList: Array.isArray(data.teachersList) ? data.teachersList : [],
             blockouts: Array.isArray(data.blockouts) ? data.blockouts : [],
             specials: Array.isArray(data.specials) ? data.specials : [],
@@ -435,10 +439,23 @@
   function getAllKnownTeachers() {
     const set = new Set(activeConfig.teachersList || []);
     Object.values(activeConfig.roster || {}).forEach((r) => {
+      if (r && r.all && r.all.toUpperCase() !== "TBA") set.add(r.all);
       if (r && r.k2 && r.k2.toUpperCase() !== "TBA") set.add(r.k2);
       if (r && r["36"] && r["36"].toUpperCase() !== "TBA") set.add(r["36"]);
     });
     return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }
+
+  function isSplitMode() {
+    return activeConfig.teacherMode === "split";
+  }
+
+  function formatAgeLabel(label) {
+    return String(label || "")
+      .replace(/K–2/g, "G1–2")
+      .replace(/K-2/g, "G1–2")
+      .replace(/3–6/g, "G3–6")
+      .replace(/3-6/g, "G3–6");
   }
 
   // ---------- Auto-Cascading Schedule Engine ----------
@@ -481,6 +498,7 @@
       const blockout = blockoutMap.get(curDate);
       const special = specialMap.get(curDate);
       const dayTeachers = {
+        all: (roster[curDate] && (roster[curDate].all || roster[curDate].k2)) || "TBA",
         k2: (roster[curDate] && roster[curDate].k2) || "TBA",
         "36": (roster[curDate] && roster[curDate]["36"]) || "TBA",
       };
@@ -543,7 +561,7 @@
   function getLessonTeachers(lesson) {
     const entry = lessonScheduleMap.get(String(lesson.story));
     if (entry && entry.teachers) return entry.teachers;
-    return lesson.teachers || { k2: "TBA", "36": "TBA" };
+    return lesson.teachers || { all: "TBA", k2: "TBA", "36": "TBA" };
   }
 
   function getNextSundayContext() {
@@ -592,13 +610,17 @@
         ? `+ Teacher`
         : `${escapeHtml(name)} <span class="teacher-chip-edit" aria-hidden="true">&#9998;</span>`;
       const actionLabel = isTba
-        ? `Assign ${groupLabel} teacher for ${formatDate(dateIso)}`
-        : `Change ${groupLabel} teacher (${name}) for ${formatDate(dateIso)}`;
+        ? `Assign ${groupLabel} for ${formatDate(dateIso)}`
+        : `Change ${groupLabel} (${name}) for ${formatDate(dateIso)}`;
       return `<button type="button" class="teacher-chip teacher-chip-btn${isTba ? " is-tba" : ""}" data-assign-date="${escapeHtml(dateIso)}" data-assign-group="${groupKey}" data-assign-title="${escapeHtml(storyTitle || "")}" aria-label="${escapeHtml(actionLabel)}"><strong>${groupLabel}:</strong> ${display}</button>`;
     };
 
-    if (activeAge === "all" || activeAge === "k2") chips.push(makeChip("k2", "K–2"));
-    if (activeAge === "all" || activeAge === "36") chips.push(makeChip("36", "3–6"));
+    if (!isSplitMode()) {
+      chips.push(makeChip("all", "Teacher"));
+    } else {
+      if (activeAge === "all" || activeAge === "k2") chips.push(makeChip("k2", "G1–2"));
+      if (activeAge === "all" || activeAge === "36") chips.push(makeChip("36", "G3–6"));
+    }
     return chips.join("");
   }
 
@@ -617,9 +639,12 @@
 
   function openTeacherPicker(isoDate, groupKey, storyTitle) {
     if (!isoDate) return;
-    const groupLabel = groupKey === "k2" ? "K–2" : "3–6";
+    const groupLabel = groupKey === "all" ? "G1–6" : groupKey === "k2" ? "G1–2" : "G3–6";
     const currentRoster = (activeConfig.roster && activeConfig.roster[isoDate]) || {};
-    const currentName = currentRoster[groupKey] || "TBA";
+    const currentName =
+      groupKey === "all"
+        ? currentRoster.all || currentRoster.k2 || "TBA"
+        : currentRoster[groupKey] || "TBA";
     const isAssigned = currentName.toUpperCase() !== "TBA";
     const teachers = activeConfig.teachersList || [];
 
@@ -714,15 +739,21 @@
 
   function renderCompactTeachers(teachers) {
     const parts = [];
-    if (activeAge === "all" || activeAge === "k2") {
-      const name = teachers.k2 || "TBA";
+    if (!isSplitMode()) {
+      const name = (teachers && teachers.all) || "TBA";
       const cls = name.toUpperCase() === "TBA" ? ' class="tba-tag"' : "";
-      parts.push(`<span${cls}>K–2: ${escapeHtml(name)}</span>`);
-    }
-    if (activeAge === "all" || activeAge === "36") {
-      const name = teachers["36"] || "TBA";
-      const cls = name.toUpperCase() === "TBA" ? ' class="tba-tag"' : "";
-      parts.push(`<span${cls}>3–6: ${escapeHtml(name)}</span>`);
+      parts.push(`<span${cls}>Teacher: ${escapeHtml(name)}</span>`);
+    } else {
+      if (activeAge === "all" || activeAge === "k2") {
+        const name = (teachers && teachers.k2) || "TBA";
+        const cls = name.toUpperCase() === "TBA" ? ' class="tba-tag"' : "";
+        parts.push(`<span${cls}>G1–2: ${escapeHtml(name)}</span>`);
+      }
+      if (activeAge === "all" || activeAge === "36") {
+        const name = (teachers && teachers["36"]) || "TBA";
+        const cls = name.toUpperCase() === "TBA" ? ' class="tba-tag"' : "";
+        parts.push(`<span${cls}>G3–6: ${escapeHtml(name)}</span>`);
+      }
     }
     return `<span class="compact-teachers">${parts.join("")}</span>`;
   }
@@ -736,7 +767,7 @@
     const fileButtons = localFiles
       .map(
         (f) =>
-          `<a class="btn btn-accent" href="${f.path}" target="_blank" rel="noopener">${escapeHtml(f.label)}</a>`
+          `<a class="btn btn-accent" href="${f.path}" target="_blank" rel="noopener">${escapeHtml(formatAgeLabel(f.label))}</a>`
       )
       .join("");
 
@@ -982,12 +1013,13 @@
       const l = item.lesson;
       const t = item.teachers;
       const note = getNoteForDate(item.date);
-      const tText =
-        activeAge === "k2"
-          ? `K–2: ${t.k2}`
-          : activeAge === "36"
-          ? `3–6: ${t["36"]}`
-          : `K–2: ${t.k2} | 3–6: ${t["36"]}`;
+      const tText = !isSplitMode()
+        ? `Teacher: ${t.all || "TBA"}`
+        : activeAge === "k2"
+        ? `G1–2: ${t.k2}`
+        : activeAge === "36"
+        ? `G3–6: ${t["36"]}`
+        : `G1–2: ${t.k2} | G3–6: ${t["36"]}`;
       let line = `• ${formatDate(item.date)} — ${formatStoryBadge(l.story)}: ${l.title} (${tText})`;
       if (note) line += ` — Note: ${note}`;
       lines.push(line);
@@ -1029,6 +1061,7 @@
         if (item.type === "blockout") return false;
         const t = item.teachers || {};
         return (
+          (t.all && t.all.toLowerCase() === target) ||
           (t.k2 && t.k2.toLowerCase() === target) ||
           (t["36"] && t["36"].toLowerCase() === target)
         );
@@ -1053,6 +1086,7 @@
           l.passage,
           l.volume,
           formatDate(item.date, true),
+          t.all,
           t.k2,
           t["36"],
           note,
@@ -1271,6 +1305,7 @@
         l.passage,
         l.volume,
         scheduledDate ? formatDate(scheduledDate, true) : "",
+        teachers.all,
         teachers.k2,
         teachers["36"],
       ]
@@ -1375,12 +1410,19 @@
       apiEndpoint: cfg.rawApiEndpoint || cfg.apiEndpoint || "auto",
       startDate: snapToSunday(cfg.startDate),
       startStory: Number(cfg.startStory) || 1,
+      teacherMode: cfg.teacherMode === "split" ? "split" : "combined",
       teachersList: [...(cfg.teachersList || [])].sort(),
       blockouts: [...(cfg.blockouts || [])].sort((a, b) => a.date.localeCompare(b.date)),
       specials: [...(cfg.specials || [])].sort((a, b) => a.date.localeCompare(b.date)),
       roster: Object.fromEntries(
         Object.entries(cfg.roster || {})
-          .filter(([, v]) => v && ((v.k2 && v.k2 !== "TBA") || (v["36"] && v["36"] !== "TBA")))
+          .filter(
+            ([, v]) =>
+              v &&
+              ((v.all && v.all !== "TBA") ||
+                (v.k2 && v.k2 !== "TBA") ||
+                (v["36"] && v["36"] !== "TBA"))
+          )
           .sort(([a], [b]) => a.localeCompare(b))
       ),
       notes: Object.fromEntries(
@@ -1475,13 +1517,14 @@
   function setTeacherForDate(isoDate, group, value) {
     if (!activeConfig.roster) activeConfig.roster = {};
     if (!activeConfig.roster[isoDate]) {
-      activeConfig.roster[isoDate] = { k2: "TBA", "36": "TBA" };
+      activeConfig.roster[isoDate] = { all: "TBA", k2: "TBA", "36": "TBA" };
     }
     const clean = value.trim() || "TBA";
     activeConfig.roster[isoDate][group] = clean;
     if (
-      activeConfig.roster[isoDate].k2 === "TBA" &&
-      activeConfig.roster[isoDate]["36"] === "TBA"
+      (!activeConfig.roster[isoDate].all || activeConfig.roster[isoDate].all === "TBA") &&
+      (!activeConfig.roster[isoDate].k2 || activeConfig.roster[isoDate].k2 === "TBA") &&
+      (!activeConfig.roster[isoDate]["36"] || activeConfig.roster[isoDate]["36"] === "TBA")
     ) {
       delete activeConfig.roster[isoDate];
     }
@@ -1566,6 +1609,7 @@
         }
 
         const isSpecial = item.type === "special";
+        const allVal = item.teachers.all === "TBA" ? "" : item.teachers.all;
         const k2Val = item.teachers.k2 === "TBA" ? "" : item.teachers.k2;
         const g36Val = item.teachers["36"] === "TBA" ? "" : item.teachers["36"];
 
@@ -1578,8 +1622,12 @@
             <select class="special-slot-select" data-date="${item.date}" aria-label="Lesson type for ${item.date}">
               ${specialOptionsHtml(isSpecial ? item.lesson.story : "")}
             </select>
-            <input type="text" list="teachers-datalist" class="teacher-input" data-date="${item.date}" data-group="k2" value="${escapeHtml(k2Val)}" placeholder="K–2 TBA" aria-label="K–2 teacher for ${item.date}" />
-            <input type="text" list="teachers-datalist" class="teacher-input" data-date="${item.date}" data-group="36" value="${escapeHtml(g36Val)}" placeholder="3–6 TBA" aria-label="3–6 teacher for ${item.date}" />
+            ${
+              isSplitMode()
+                ? `<input type="text" list="teachers-datalist" class="teacher-input" data-date="${item.date}" data-group="k2" value="${escapeHtml(k2Val)}" placeholder="G1–2 TBA" aria-label="G1–2 teacher for ${item.date}" />
+                   <input type="text" list="teachers-datalist" class="teacher-input" data-date="${item.date}" data-group="36" value="${escapeHtml(g36Val)}" placeholder="G3–6 TBA" aria-label="G3–6 teacher for ${item.date}" />`
+                : `<input type="text" list="teachers-datalist" class="teacher-input" style="grid-column: span 2;" data-date="${item.date}" data-group="all" value="${escapeHtml(allVal)}" placeholder="Teacher (G1–6) TBA" aria-label="Teacher for ${item.date}" />`
+            }
             <button type="button" class="btn btn-sm btn-amber" data-toggle-block="${item.date}">Block</button>
           </div>
         `;
@@ -1728,6 +1776,17 @@
 
     schedulerBody.innerHTML = `
       <div class="sched-panel">
+        <h3>Class Setup</h3>
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
+          Choose whether Sunday School runs as one combined G1–6 class (1 teacher) or splits into two rooms (G1–2 &amp; G3–6).
+        </p>
+        <div class="view-toggle" role="group" aria-label="Teacher class setup">
+          <button type="button" class="view-btn${!isSplitMode() ? " active" : ""}" data-teacher-mode="combined">1 Combined Class (G1–6)</button>
+          <button type="button" class="view-btn${isSplitMode() ? " active" : ""}" data-teacher-mode="split">2 Split Classes (G1–2 &amp; G3–6)</button>
+        </div>
+      </div>
+
+      <div class="sched-panel">
         <h3>Saved Teacher Roster</h3>
         <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
           Add your regular teachers here so anyone can assign or swap them with one tap on any Sunday.
@@ -1787,6 +1846,18 @@
       }
       inp.value = "";
     };
+
+    schedulerBody.querySelectorAll("[data-teacher-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeConfig.teacherMode = btn.dataset.teacherMode;
+        saveDraft(
+          activeConfig.teacherMode === "split"
+            ? "Switched to 2 split classes (G1–2 & G3–6)."
+            : "Switched to 1 combined class (G1–6)."
+        );
+        renderScheduler();
+      });
+    });
 
     document.getElementById("add-teacher-btn").addEventListener("click", addTeacher);
     document.getElementById("new-teacher-name").addEventListener("keydown", (e) => {

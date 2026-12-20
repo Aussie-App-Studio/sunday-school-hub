@@ -319,6 +319,7 @@ export default {
               ? body.startDate.slice(0, 10)
               : "2027-02-07",
           startStory: Math.max(1, Math.min(104, Number(body.startStory) || 1)),
+          teacherMode: body.teacherMode === "split" ? "split" : "combined",
           teachersList: Array.isArray(body.teachersList)
             ? body.teachersList
                 .filter((t) => typeof t === "string" && t.trim())

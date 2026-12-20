@@ -11,6 +11,7 @@ const SCHEDULE_CONFIG = {
   apiEndpoint: "auto",
   startDate: "2027-02-07",
   startStory: 1,
+  teacherMode: "combined", // "combined" (1 teacher for G1–6) | "split" (G1–2 & G3–6)
   teachersList: [],
   blockouts: [
     // NSW 2027 School Holidays (Eastern Division)
