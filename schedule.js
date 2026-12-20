@@ -19,9 +19,10 @@ const LESSONS = [
     passage: "Genesis 1–2",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
-      { label: "Coloring & Activities (ZIP)", path: "printables/lesson-01/activities-001.zip", age: "all" },
-      { label: "K–2 Craft: Creation Wheel (PDF)", path: "printables/lesson-01/Story001_Template_C2_Creation_Wheel_iPq6G4O.pdf", age: "k2" },
-      { label: "3–6 Craft: It Is Good (PDF)", path: "printables/lesson-01/Story001_Template_C4_Tissue_Paper_It_Is_Good_kkrOYNg.pdf", age: "36" },
+      { label: "Coloring Page", path: "printables/term-1/story-01/Coloring_Page_Story001.pdf", age: "k2" },
+      { label: "Activity Page", path: "printables/term-1/story-01/Activity_Page_Story001.pdf", age: "36" },
+      { label: "K–2 Craft: Creation Wheel", path: "printables/term-1/story-01/Template_C2_Creation_Wheel_Story001.pdf", age: "k2" },
+      { label: "3–6 Craft: It Is Good", path: "printables/term-1/story-01/Template_C4_Tissue_Paper_It_Is_Good_Story001.pdf", age: "36" },
     ],
   },
   {
@@ -34,7 +35,8 @@ const LESSONS = [
     passage: "Genesis 3",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
-      { label: "Story 2 Printables (ZIP)", path: "printables/term-1/printables-002.zip", age: "all" },
+      { label: "Coloring Page", path: "printables/term-1/story-02/Coloring_Page_Story002.pdf", age: "k2" },
+      { label: "Activity Page", path: "printables/term-1/story-02/Activity_Page_Story002.pdf", age: "36" },
     ],
   },
   {
@@ -47,7 +49,8 @@ const LESSONS = [
     passage: "Genesis 3–4",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
-      { label: "Story 3 Printables (ZIP)", path: "printables/term-1/printables-003.zip", age: "all" },
+      { label: "Coloring Page", path: "printables/term-1/story-03/Coloring_Page_Story003.pdf", age: "k2" },
+      { label: "Activity Page", path: "printables/term-1/story-03/Activity_Page_Story003.pdf", age: "36" },
     ],
   },
   {
@@ -60,7 +63,10 @@ const LESSONS = [
     passage: "Genesis 6–9",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
-      { label: "Story 4 Printables (ZIP)", path: "printables/term-1/printables-004.zip", age: "all" },
+      { label: "Coloring Page", path: "printables/term-1/story-04/Coloring_Page_Story004.pdf", age: "k2" },
+      { label: "Activity Page", path: "printables/term-1/story-04/Activity_Page_Story004.pdf", age: "36" },
+      { label: "K–2 Craft: God Keeps Promises", path: "printables/term-1/story-04/Template_C1_God_Keeps_His_Promises_Story004.pdf", age: "k2" },
+      { label: "3–6 Craft: Origami Animals", path: "printables/term-1/story-04/Template_C4_Simple_Origami_Animals_Story004.pdf", age: "36" },
     ],
   },
   {
@@ -73,7 +79,9 @@ const LESSONS = [
     passage: "Genesis 10–11",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
-      { label: "Story 5 Printables (ZIP)", path: "printables/term-1/printables-005.zip", age: "all" },
+      { label: "Coloring Page", path: "printables/term-1/story-05/Coloring_Page_Story005.pdf", age: "k2" },
+      { label: "Activity Page", path: "printables/term-1/story-05/Activity_Page_Story005.pdf", age: "36" },
+      { label: "K–2 Craft: God Is No. 1 Hand", path: "printables/term-1/story-05/Template_C1_God_Is_No1_Hand_Story005.pdf", age: "k2" },
     ],
   },
   {
@@ -86,7 +94,10 @@ const LESSONS = [
     passage: "Genesis 11–13",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
-      { label: "Story 6 Printables (ZIP)", path: "printables/term-1/printables-006.zip", age: "all" },
+      { label: "Coloring Page", path: "printables/term-1/story-06/Coloring_Page_Story006.pdf", age: "k2" },
+      { label: "Activity Page", path: "printables/term-1/story-06/Activity_Page_Story006.pdf", age: "36" },
+      { label: "K–2 Craft: Gen 12:2 Bookmark", path: "printables/term-1/story-06/Template_C1_Genesis_12_2_Bookmark_Story006.pdf", age: "k2" },
+      { label: "K–2 Craft: Paper Compass", path: "printables/term-1/story-06/Template_C2_Paper_Compass_Story006.pdf", age: "k2" },
     ],
   },
   {
@@ -99,7 +110,10 @@ const LESSONS = [
     passage: "Genesis 15; 17",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
-      { label: "Story 7 Printables (ZIP)", path: "printables/term-1/printables-007.zip", age: "all" },
+      { label: "Coloring Page", path: "printables/term-1/story-07/Coloring_Page_Story007.pdf", age: "k2" },
+      { label: "Activity Page", path: "printables/term-1/story-07/Activity_Page_Story007.pdf", age: "36" },
+      { label: "K–2 Craft: Faith Fans", path: "printables/term-1/story-07/Template_C1_Faith_Fans_Story007.pdf", age: "k2" },
+      { label: "3–6 Craft: Star Garland", path: "printables/term-1/story-07/Template_C4_Star_Garland_Story007.pdf", age: "36" },
     ],
   },
   {
@@ -112,7 +126,9 @@ const LESSONS = [
     passage: "Genesis 18–19",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
-      { label: "Story 8 Printables (ZIP)", path: "printables/term-1/printables-008.zip", age: "all" },
+      { label: "Coloring Page", path: "printables/term-1/story-08/Coloring_Page_Story008.pdf", age: "k2" },
+      { label: "Activity Page", path: "printables/term-1/story-08/Activity_Page_Story008.pdf", age: "36" },
+      { label: "K–2 Craft: Justice Gavel", path: "printables/term-1/story-08/Template_C1_God_Judges_Justly_Gavel_Story008.pdf", age: "k2" },
     ],
   },
   {
@@ -125,7 +141,9 @@ const LESSONS = [
     passage: "Genesis 21–22",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
-      { label: "Story 9 Printables (ZIP)", path: "printables/term-1/printables-009.zip", age: "all" },
+      { label: "Coloring Page", path: "printables/term-1/story-09/Coloring_Page_Story009.pdf", age: "k2" },
+      { label: "Activity Page", path: "printables/term-1/story-09/Activity_Page_Story009.pdf", age: "36" },
+      { label: "K–2 Craft: Ram Ornament", path: "printables/term-1/story-09/Template_C2_Ram_Ornament_Story009.pdf", age: "k2" },
     ],
   },
   {
@@ -138,7 +156,10 @@ const LESSONS = [
     passage: "Genesis 25; 27",
     teachers: { k2: "TBA", "36": "TBA" },
     files: [
-      { label: "Story 10 Printables (ZIP)", path: "printables/term-1/printables-010.zip", age: "all" },
+      { label: "Coloring Page", path: "printables/term-1/story-10/Coloring_Page_Story010.pdf", age: "k2" },
+      { label: "Activity Page", path: "printables/term-1/story-10/Activity_Page_Story010.pdf", age: "36" },
+      { label: "K–2 Craft: Family Paper Chain", path: "printables/term-1/story-10/Template_C1_Jesus_Is_Our_Savior_Family_Paper_Chain_Story010.pdf", age: "k2" },
+      { label: "K–2 Craft: Macaroni Stew", path: "printables/term-1/story-10/Template_C2_Macaroni_Stew_Story010.pdf", age: "k2" },
     ],
   },
 
