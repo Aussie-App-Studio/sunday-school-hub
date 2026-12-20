@@ -832,6 +832,12 @@ body {
   padding: 4px 10px;
   border-radius: 8px;
   color: var(--ink);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .teacher-chip strong {
@@ -841,6 +847,146 @@ body {
 .teacher-chip.is-tba {
   background: var(--amber-soft);
   color: var(--amber);
+  border: 1px dashed var(--amber-border);
+}
+
+.teacher-chip-btn {
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.teacher-chip-btn:hover {
+  border-color: var(--green);
+  background: var(--green-soft);
+  transform: translateY(-1px);
+}
+
+.teacher-chip-btn.is-tba:hover {
+  border-style: solid;
+  border-color: var(--amber);
+  background: #fdecc8;
+}
+
+.teacher-chip-edit {
+  opacity: 0.6;
+  font-size: 0.74rem;
+}
+
+.teacher-chip-btn:hover .teacher-chip-edit {
+  opacity: 1;
+}
+
+/* Quick Assign Teacher Modal */
+.teacher-picker-card {
+  max-width: 440px;
+}
+
+.teacher-picker-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.teacher-picker-body h2 {
+  margin: 0;
+  font-size: 1.18rem;
+  color: var(--green);
+  padding-right: 28px;
+}
+
+.teacher-picker-sub {
+  margin: -8px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.picker-section-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.picker-roster-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.picker-name-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.picker-name-btn:hover {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.picker-name-btn.is-selected {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+.picker-guest-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.picker-guest-row {
+  display: flex;
+  gap: 8px;
+}
+
+.picker-guest-row input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+.picker-guest-row input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.12);
+}
+
+.picker-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.picker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 .actions {

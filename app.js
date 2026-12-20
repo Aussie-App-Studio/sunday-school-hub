@@ -63,6 +63,7 @@
   let searchQuery = "";
   let activeSchedTab = "timeline"; // "timeline" | "teachers"
   let schedYearFilter = "all";
+  let currentModalStory = null;
   let toastTimer = null;
 
   // DOM refs
@@ -83,6 +84,9 @@
   const draftBanner = document.getElementById("scheduler-draft-banner");
   const bannerDownloadBtn = document.getElementById("banner-download-btn");
   const bannerResetBtn = document.getElementById("banner-reset-btn");
+  const teacherPickerBackdrop = document.getElementById("teacher-picker-modal");
+  const teacherPickerContent = document.getElementById("teacher-picker-content");
+  const teacherPickerCloseBtn = document.getElementById("teacher-picker-close");
   const toastEl = document.getElementById("toast");
 
   // ---------- Helpers ----------
@@ -221,6 +225,7 @@
     if (typeof SCHEDULE_CONFIG !== "undefined" && SCHEDULE_CONFIG) {
       return {
         churchName: SCHEDULE_CONFIG.churchName || (typeof CONFIG !== "undefined" && CONFIG.churchName) || "Sunday School Hub",
+        apiEndpoint: SCHEDULE_CONFIG.apiEndpoint || "",
         startDate: snapToSunday(SCHEDULE_CONFIG.startDate || "2027-02-07"),
         startStory: Number(SCHEDULE_CONFIG.startStory) || 1,
         teachersList: Array.isArray(SCHEDULE_CONFIG.teachersList) ? [...SCHEDULE_CONFIG.teachersList] : [],
@@ -231,6 +236,7 @@
     }
     return {
       churchName: (typeof CONFIG !== "undefined" && CONFIG.churchName) || "Sunday School Hub",
+      apiEndpoint: "",
       startDate: "2027-02-07",
       startStory: 1,
       teachersList: [],
@@ -241,6 +247,7 @@
   }
 
   let hasDraft = false;
+  let remoteSyncActive = false;
   let activeConfig = loadActiveConfig();
 
   function loadActiveConfig() {
@@ -249,10 +256,11 @@
       const raw = localStorage.getItem(DRAFT_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        hasDraft = true;
+        hasDraft = !base.apiEndpoint;
         return {
           ...base,
           ...parsed,
+          apiEndpoint: base.apiEndpoint,
           startDate: snapToSunday(parsed.startDate || base.startDate),
           startStory: Number(parsed.startStory) || 1,
           teachersList: Array.isArray(parsed.teachersList) ? parsed.teachersList : [],
@@ -268,15 +276,82 @@
     return base;
   }
 
-  function saveDraft() {
-    hasDraft = true;
+  // Storage adapter: localStorage on static GitHub Pages; live KV sync when apiEndpoint is set on Cloudflare Pages
+  const ScheduleStore = {
+    isRemote() {
+      return Boolean(activeConfig.apiEndpoint);
+    },
+    async loadRemote() {
+      if (!activeConfig.apiEndpoint) return;
+      try {
+        const res = await fetch(activeConfig.apiEndpoint, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && !data.empty && data.startDate) {
+          remoteSyncActive = true;
+          hasDraft = false;
+          activeConfig = {
+            ...activeConfig,
+            ...data,
+            apiEndpoint: activeConfig.apiEndpoint,
+            startDate: snapToSunday(data.startDate),
+            startStory: Number(data.startStory) || 1,
+            teachersList: Array.isArray(data.teachersList) ? data.teachersList : [],
+            blockouts: Array.isArray(data.blockouts) ? data.blockouts : [],
+            specials: Array.isArray(data.specials) ? data.specials : [],
+            roster: data.roster && typeof data.roster === "object" ? data.roster : {},
+          };
+          syncDraftIndicators();
+          recomputeAndRender();
+        }
+      } catch {
+        // offline or not yet deployed — silently keep local config
+      }
+    },
+    async saveRemote(cfg) {
+      if (!cfg.apiEndpoint) return false;
+      try {
+        const res = await fetch(cfg.apiEndpoint, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(cfg),
+        });
+        if (res.ok) {
+          remoteSyncActive = true;
+          hasDraft = false;
+          syncDraftIndicators();
+          return true;
+        }
+      } catch {
+        // fallback to local draft
+      }
+      return false;
+    },
+  };
+
+  function saveDraft(toastIfRemote) {
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(activeConfig));
     } catch {
       // ignore
     }
-    syncDraftIndicators();
+    if (ScheduleStore.isRemote()) {
+      ScheduleStore.saveRemote(activeConfig).then((ok) => {
+        if (ok && toastIfRemote) {
+          showToast(toastIfRemote);
+        } else if (!ok) {
+          hasDraft = true;
+          syncDraftIndicators();
+        }
+      });
+    } else {
+      hasDraft = true;
+      syncDraftIndicators();
+    }
     recomputeAndRender();
+    if (!modalBackdrop.hidden && currentModalStory != null) {
+      openLessonModal(currentModalStory, false, true);
+    }
   }
 
   function discardDraft() {
@@ -437,23 +512,136 @@
     return sorted.filter((f) => f.age === "all" || f.age === activeAge);
   }
 
-  function renderTeacherChips(teachers) {
+  function renderTeacherChips(teachers, dateIso, storyTitle) {
     const chips = [];
-    if (activeAge === "all" || activeAge === "k2") {
-      const name = teachers.k2 || "TBA";
-      const tbaClass = name.toUpperCase() === "TBA" ? " is-tba" : "";
-      chips.push(
-        `<span class="teacher-chip${tbaClass}"><strong>K–2:</strong> ${escapeHtml(name)}</span>`
-      );
-    }
-    if (activeAge === "all" || activeAge === "36") {
-      const name = teachers["36"] || "TBA";
-      const tbaClass = name.toUpperCase() === "TBA" ? " is-tba" : "";
-      chips.push(
-        `<span class="teacher-chip${tbaClass}"><strong>3–6:</strong> ${escapeHtml(name)}</span>`
-      );
-    }
+    const makeChip = (groupKey, groupLabel) => {
+      const name = (teachers && teachers[groupKey]) || "TBA";
+      const isTba = name.toUpperCase() === "TBA";
+      if (!dateIso) {
+        return `<span class="teacher-chip${isTba ? " is-tba" : ""}"><strong>${groupLabel}:</strong> ${escapeHtml(name)}</span>`;
+      }
+      const display = isTba
+        ? `+ Teacher`
+        : `${escapeHtml(name)} <span class="teacher-chip-edit" aria-hidden="true">&#9998;</span>`;
+      const actionLabel = isTba
+        ? `Assign ${groupLabel} teacher for ${formatDate(dateIso)}`
+        : `Change ${groupLabel} teacher (${name}) for ${formatDate(dateIso)}`;
+      return `<button type="button" class="teacher-chip teacher-chip-btn${isTba ? " is-tba" : ""}" data-assign-date="${escapeHtml(dateIso)}" data-assign-group="${groupKey}" data-assign-title="${escapeHtml(storyTitle || "")}" aria-label="${escapeHtml(actionLabel)}"><strong>${groupLabel}:</strong> ${display}</button>`;
+    };
+
+    if (activeAge === "all" || activeAge === "k2") chips.push(makeChip("k2", "K–2"));
+    if (activeAge === "all" || activeAge === "36") chips.push(makeChip("36", "3–6"));
     return chips.join("");
+  }
+
+  function bindTeacherChipButtons(rootEl) {
+    rootEl.querySelectorAll(".teacher-chip-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openTeacherPicker(
+          btn.dataset.assignDate,
+          btn.dataset.assignGroup,
+          btn.dataset.assignTitle
+        );
+      });
+    });
+  }
+
+  function openTeacherPicker(isoDate, groupKey, storyTitle) {
+    if (!isoDate) return;
+    const groupLabel = groupKey === "k2" ? "K–2" : "3–6";
+    const currentRoster = (activeConfig.roster && activeConfig.roster[isoDate]) || {};
+    const currentName = currentRoster[groupKey] || "TBA";
+    const isAssigned = currentName.toUpperCase() !== "TBA";
+    const teachers = activeConfig.teachersList || [];
+
+    const rosterButtons = teachers.length
+      ? teachers
+          .map((name) => {
+            const selected = name.toLowerCase() === currentName.toLowerCase();
+            return `<button type="button" class="picker-name-btn${selected ? " is-selected" : ""}" data-pick-name="${escapeHtml(name)}">${escapeHtml(name)}</button>`;
+          })
+          .join("")
+      : `<span style="font-size:0.83rem;color:var(--muted);">No regular teachers saved yet — type a name below and check "Save to regular roster" to build your list.</span>`;
+
+    const syncNote = ScheduleStore.isRemote()
+      ? "Syncs live for all teachers"
+      : "Saves locally · ready for live sync on Cloudflare Pages";
+
+    teacherPickerContent.innerHTML = `
+      <div class="teacher-picker-body">
+        <h2 id="teacher-picker-title">Assign ${groupLabel} Teacher</h2>
+        <p class="teacher-picker-sub">${formatDate(isoDate, true)}${storyTitle ? ` &bull; ${escapeHtml(storyTitle)}` : ""}</p>
+
+        <div>
+          <div class="picker-section-label">Regular Teachers</div>
+          <div class="picker-roster-grid">${rosterButtons}</div>
+        </div>
+
+        <form class="picker-guest-form" id="picker-guest-form">
+          <div class="picker-section-label">Guest / New Teacher</div>
+          <div class="picker-guest-row">
+            <input type="text" id="picker-guest-input" placeholder="Enter teacher or guest name..." value="${isAssigned && !teachers.includes(currentName) ? escapeHtml(currentName) : ""}" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Assign</button>
+          </div>
+          <label class="picker-checkbox">
+            <input type="checkbox" id="picker-add-roster" ${!teachers.length ? "checked" : ""} />
+            Also save to regular teacher roster
+          </label>
+        </form>
+
+        <div class="picker-footer">
+          <span>${syncNote}</span>
+          ${isAssigned ? `<button type="button" class="btn btn-sm btn-amber" id="picker-clear-btn">Clear (TBA)</button>` : ""}
+        </div>
+      </div>
+    `;
+
+    teacherPickerContent.querySelectorAll("[data-pick-name]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = btn.dataset.pickName;
+        setTeacherForDate(isoDate, groupKey, picked);
+        closeTeacherPicker();
+        showToast(`${groupLabel} teacher set to ${picked} (${formatDate(isoDate)})`);
+      });
+    });
+
+    document.getElementById("picker-guest-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("picker-guest-input");
+      const addToRoster = document.getElementById("picker-add-roster").checked;
+      const name = input.value.trim();
+      if (!name) return;
+
+      if (addToRoster && !activeConfig.teachersList.includes(name)) {
+        activeConfig.teachersList.push(name);
+        activeConfig.teachersList.sort();
+      }
+      setTeacherForDate(isoDate, groupKey, name);
+      closeTeacherPicker();
+      showToast(`${groupLabel} teacher set to ${name} (${formatDate(isoDate)})`);
+    });
+
+    const clearBtn = document.getElementById("picker-clear-btn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        setTeacherForDate(isoDate, groupKey, "TBA");
+        closeTeacherPicker();
+        showToast(`Cleared ${groupLabel} teacher for ${formatDate(isoDate)}`);
+      });
+    }
+
+    teacherPickerBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    const guestInput = document.getElementById("picker-guest-input");
+    if (guestInput && !teachers.length) guestInput.focus();
+  }
+
+  function closeTeacherPicker() {
+    teacherPickerBackdrop.hidden = true;
+    if (modalBackdrop.hidden && schedulerBackdrop.hidden) {
+      document.body.style.overflow = "";
+    }
   }
 
   function renderCompactTeachers(teachers) {
@@ -532,7 +720,7 @@
         <h2 class="hero-title">${formatStoryPrefix(next.story)} ${escapeHtml(next.title)}</h2>
         <p class="hero-meta">${escapeHtml(next.passage)} &bull; ${escapeHtml(next.volume)}</p>
         <div class="teachers" style="margin-bottom: 14px;">
-          ${renderTeacherChips(teachers)}
+          ${renderTeacherChips(teachers, nextTeaching.date, `${formatStoryBadge(next.story)}: ${next.title}`)}
         </div>
         <div class="actions">
           ${renderActionButtons(next)}
@@ -552,19 +740,24 @@
     if (heroPlayBtn) {
       heroPlayBtn.addEventListener("click", () => openLessonModal(next.story, true));
     }
+    bindTeacherChipButtons(upNextEl);
   }
 
   // ---------- Lesson Detail Modal ----------
 
-  function openLessonModal(storyNum, autoPlayVideo) {
+  function openLessonModal(storyNum, autoPlayVideo, preserveMedia) {
     const l = LESSONS.find((item) => String(item.story) === String(storyNum));
     if (!l) return;
+    currentModalStory = l.story;
 
     const scheduledDate = getLessonDate(l);
     const teachers = getLessonTeachers(l);
     const isSpecial = typeof l.story !== "number";
 
-    const mediaHtml = l.youtubeId
+    const existingIframe = preserveMedia && modalContent.querySelector("iframe");
+    const mediaHtml = existingIframe
+      ? existingIframe.parentElement.outerHTML
+      : l.youtubeId
       ? autoPlayVideo
         ? `<div class="modal-video-wrap">
              <iframe
@@ -590,7 +783,7 @@
         <h2 id="modal-title">${escapeHtml(l.title)}</h2>
         <p class="passage">${escapeHtml(l.passage)}</p>
         <div class="teachers">
-          ${renderTeacherChips(teachers)}
+          ${renderTeacherChips(teachers, scheduledDate, `${formatStoryBadge(l.story)}: ${l.title}`)}
         </div>
         <div class="actions">
           ${renderActionButtons(l, { inlinePlay: true })}
@@ -637,6 +830,8 @@
       });
     }
 
+    bindTeacherChipButtons(modalContent);
+
     const hash = storyToHash(l.story);
     if (window.location.hash !== hash) {
       history.replaceState(null, "", hash);
@@ -644,13 +839,14 @@
 
     modalBackdrop.hidden = false;
     document.body.style.overflow = "hidden";
-    modalCloseBtn.focus();
+    if (!preserveMedia) modalCloseBtn.focus();
   }
 
   function closeLessonModal() {
+    currentModalStory = null;
     modalBackdrop.hidden = true;
     modalContent.innerHTML = ""; // stops any playing iframe
-    if (schedulerBackdrop.hidden) {
+    if (schedulerBackdrop.hidden && teacherPickerBackdrop.hidden) {
       document.body.style.overflow = "";
     }
     if (window.location.hash.startsWith("#story-")) {
@@ -751,7 +947,7 @@
 
         return `
           ${headingHtml}
-          <button type="button" class="schedule-row${isNext ? " is-next" : ""}${isPast ? " is-past" : ""}" data-story="${escapeHtml(l.story)}">
+          <div role="button" tabindex="0" class="schedule-row${isNext ? " is-next" : ""}${isPast ? " is-past" : ""}" data-story="${escapeHtml(l.story)}">
             <div class="schedule-date-col">
               <span class="schedule-date-main">${formatDate(item.date)}</span>
               <span class="schedule-date-sub">${isNext ? "Up Next" : isPast ? "Completed" : formatStoryBadge(l.story)}</span>
@@ -767,9 +963,9 @@
               <div class="schedule-info-meta">${escapeHtml(l.passage)} &bull; ${escapeHtml(l.volume)}</div>
             </div>
             <div class="schedule-teachers-col">
-              ${renderTeacherChips(item.teachers)}
+              ${renderTeacherChips(item.teachers, item.date, `${formatStoryBadge(l.story)}: ${l.title}`)}
             </div>
-          </button>
+          </div>
         `;
       })
       .join("");
@@ -790,7 +986,16 @@
 
     listEl.querySelectorAll(".schedule-row").forEach((row) => {
       row.addEventListener("click", () => openLessonModal(row.dataset.story, false));
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target === row) {
+            e.preventDefault();
+            openLessonModal(row.dataset.story, false);
+          }
+        }
+      });
     });
+    bindTeacherChipButtons(listEl);
   }
 
   function renderList() {
@@ -893,7 +1098,7 @@
               <h3>${escapeHtml(l.title)}</h3>
               <p class="passage">${escapeHtml(l.passage)}</p>
               <div class="teachers">
-                ${renderTeacherChips(teachers)}
+                ${renderTeacherChips(teachers, scheduledDate, `${formatStoryBadge(l.story)}: ${l.title}`)}
               </div>
               <div class="lesson-bottom">
                 <div class="actions">
@@ -910,6 +1115,7 @@
     listEl.querySelectorAll(".legacy-play-thumb").forEach((btn) => {
       btn.addEventListener("click", () => openLessonModal(btn.dataset.story, true));
     });
+    bindTeacherChipButtons(listEl);
   }
 
   // ---------- Visual Scheduler & Blockout Manager ----------
@@ -917,6 +1123,7 @@
   function generateConfigFileText(cfg) {
     const clean = {
       churchName: cfg.churchName,
+      apiEndpoint: cfg.apiEndpoint || "",
       startDate: snapToSunday(cfg.startDate),
       startStory: Number(cfg.startStory) || 1,
       teachersList: [...(cfg.teachersList || [])].sort(),
@@ -1428,9 +1635,16 @@
     });
   });
 
+  // Teacher picker modal events
+  teacherPickerCloseBtn.addEventListener("click", closeTeacherPicker);
+  teacherPickerBackdrop.addEventListener("click", (e) => {
+    if (e.target === teacherPickerBackdrop) closeTeacherPicker();
+  });
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (!modalBackdrop.hidden) closeLessonModal();
+      if (!teacherPickerBackdrop.hidden) closeTeacherPicker();
+      else if (!modalBackdrop.hidden) closeLessonModal();
       else if (!schedulerBackdrop.hidden) closeScheduler();
     }
   });
@@ -1449,6 +1663,7 @@
   syncDraftIndicators();
   syncToolbarUI();
   recomputeAndRender();
+  ScheduleStore.loadRemote();
 
   // Open deep-linked lesson or scheduler from URL hash on load
   if (window.location.hash === "#schedule") {

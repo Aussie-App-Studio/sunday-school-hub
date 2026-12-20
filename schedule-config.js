@@ -6,6 +6,10 @@
 
 const SCHEDULE_CONFIG = {
   churchName: "HopeCCC Sunday School",
+  // Leave blank on GitHub Pages (uses localStorage draft + export).
+  // When deployed to Cloudflare Pages with a SCHEDULE_KV binding, set to "/api/schedule"
+  // so teacher swaps & blockouts sync live for everyone!
+  apiEndpoint: "",
   startDate: "2027-02-07",
   startStory: 1,
   teachersList: [],
