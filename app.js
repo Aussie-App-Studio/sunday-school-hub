@@ -54,7 +54,7 @@
   }
 
   function renderActionButtons(lesson) {
-    const officialUrl = `https://www.thebiggeststory.com/lesson/${lesson.story}/`;
+    const officialUrl = lesson.officialUrl || `https://www.thebiggeststory.com/lesson/${lesson.story}/`;
     const videoUrl = getVideoUrl(lesson);
     const localFiles = filterFiles(lesson.files);
     const fileButtons = localFiles
@@ -98,7 +98,7 @@
   }
 
   function openLessonModal(storyNum) {
-    const l = LESSONS.find((item) => item.story === Number(storyNum));
+    const l = LESSONS.find((item) => String(item.story) === String(storyNum));
     if (!l) return;
     modalContent.innerHTML = `
       ${
