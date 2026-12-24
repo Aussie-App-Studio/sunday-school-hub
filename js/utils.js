@@ -69,11 +69,8 @@ export function getAgeLabels(cfg) {
 export function formatAgeLabel(label, cfg) {
   const { younger, older } = getAgeLabels(cfg);
   return String(label || "")
-    .replace(/\bK[–-]2(?:nd)?\b/gi, younger)
-    .replace(/\bG1[–-]2\b/gi, younger)
-    .replace(/\b3(?:rd)?[–-]5(?:th)?\b/gi, older)
-    .replace(/\b3[–-]6\b/g, older)
-    .replace(/\bG3[–-]6\b/gi, older);
+    .replace(/\b(?:K[–-]2(?:nd)?|G1[–-]2)\b/gi, younger)
+    .replace(/\b(?:3(?:rd)?[–-]5(?:th)?|G?3[–-]6)\b/gi, older);
 }
 
 export function ageGroupLabel(ageGroup, cfg) {

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=31" />
+  <link rel="stylesheet" href="/styles.css?v=32" />
 </head>
 <body>
   <header id="site-header" class="site-header"></header>
@@ -18,6 +18,14 @@
   <main id="app-main" class="container app-main"></main>
 
   <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Inline Video Lightbox -->
+  <div id="video-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-card video-modal-card">
+      <button type="button" class="modal-close" id="video-modal-close" aria-label="Close video">&times;</button>
+      <div id="video-modal-content"></div>
+    </div>
+  </div>
 
   <!-- Fullscreen Slide Overlay (Big Truth, Memory Verse & Video) -->
   <div id="present-overlay" class="present-overlay" hidden role="dialog" aria-modal="true" aria-label="Full screen display">
@@ -38,6 +46,6 @@
     <button type="button" class="toast-undo-btn" id="toast-undo-btn" hidden>Undo</button>
   </div>
 
-  <script type="module" src="/js/main.js?v=31"></script>
+  <script type="module" src="/js/main.js?v=32"></script>
 </body>
 </html>

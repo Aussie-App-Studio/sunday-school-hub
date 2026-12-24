@@ -4,7 +4,7 @@
 
 import { renderTeacherHome } from "./home-view.js";
 import { renderTeacherLessonView } from "./lesson-view.js";
-import { renderGuideView, renderPrintablesView, renderVideosView } from "./libraries-view.js";
+import { renderGuideView, renderPrintablesView } from "./libraries-view.js";
 import { renderParentHome, renderParentLessonView } from "./parent-view.js";
 import { closeTermPackModal } from "./pdf-pack.js";
 import { navigate, onRouteChange, parseRoute } from "./router.js";
@@ -13,6 +13,7 @@ import { store } from "./store.js";
 import { renderSuppliesView } from "./supplies-view.js";
 import { closeTeacherPicker } from "./teacher-picker.js";
 import { escapeHtml, getAgeLabels, ICONS } from "./utils.js";
+import { closeVideoModal } from "./video-modal.js";
 
 let currentRoute = parseRoute();
 
@@ -27,14 +28,12 @@ function renderHeader(route) {
   const navItems = isTeacher
     ? [
         { path: "/", name: "home", label: "Schedule" },
-        { path: "/videos", name: "videos", label: "Videos" },
         { path: "/printables", name: "printables", label: "Printables" },
         { path: "/supplies", name: "supplies", label: "Supplies" },
         { path: "/guide", name: "guide", label: "Guide" },
       ]
     : [
         { path: "/", name: "home", label: "Schedule" },
-        { path: "/videos", name: "videos", label: "Videos" },
         { path: "/guide", name: "guide", label: "For Families" },
       ];
 
@@ -165,7 +164,7 @@ async function renderActiveRoute(route) {
   }
 
   if (route.name === "videos") {
-    renderVideosView(main);
+    navigate("/", { replace: true });
     return;
   }
 
@@ -230,6 +229,10 @@ function injectTeacherModals() {
         </div>
         <div id="scheduler-draft-banner" class="draft-banner" hidden>
           <span><strong>Local preview mode:</strong> Changes are saved in this browser.</span>
+          <div class="draft-banner-actions">
+            <button type="button" class="btn btn-primary btn-xs" id="banner-download-btn">Download Backup</button>
+            <button type="button" class="btn btn-xs" id="banner-reset-btn">Discard Draft</button>
+          </div>
         </div>
         <div class="scheduler-tabs" role="tablist" aria-label="Scheduler sections">
           <button type="button" class="sched-tab-btn active" role="tab" aria-selected="true" data-sched-tab="timeline">Sundays &amp; Blockouts</button>
@@ -274,6 +277,11 @@ async function boot() {
     console.error(err);
     return;
   }
+
+  document.getElementById("video-modal-close")?.addEventListener("click", closeVideoModal);
+  document.getElementById("video-modal")?.addEventListener("click", (e) => {
+    if (e.target.id === "video-modal") closeVideoModal();
+  });
 
   if (store.isTeacher()) {
     injectTeacherModals();

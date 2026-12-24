@@ -28,7 +28,9 @@ import {
   getNswTerm,
   getStoryKeywords,
   ICONS,
+  prefersReducedMotion,
 } from "./utils.js";
+import { openVideoModal } from "./video-modal.js";
 
 function matchesSearch(lesson, scheduleItem, q) {
   if (!q) return true;
@@ -72,6 +74,7 @@ function renderUpNextHero() {
   const item = ctx.nextTeaching;
   if (!item || !item.lesson) return "";
   const l = item.lesson;
+  const useLoop = Boolean(l.videoLoop && !prefersReducedMotion());
   const breakBanner = ctx.isBreakThisWeek
     ? `<div class="hero-break-banner">
         <strong>This Sunday (${escapeHtml(formatShortDate(ctx.nextAny.date))}):</strong>
@@ -83,9 +86,16 @@ function renderUpNextHero() {
     <section class="hero-card" aria-live="polite">
       ${breakBanner}
       <div class="hero-grid">
-        <div class="hero-art-wrap" data-open-lesson="${l.id}" data-ctx="schedule" role="button" tabindex="0" aria-label="Open ${escapeHtml(l.title)}">
-          <img class="hero-art" src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" />
+        <div class="hero-art-wrap" data-play-video="${l.id}" role="button" tabindex="0" aria-label="Watch ${escapeHtml(l.title)} story video">
+          ${
+            useLoop
+              ? `<video class="hero-art" autoplay loop muted playsinline poster="${escapeHtml(l.cardImage)}">
+                  <source src="${escapeHtml(l.videoLoop)}" type="video/mp4" />
+                </video>`
+              : `<img class="hero-art" src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" />`
+          }
           <span class="hero-art-badge">${escapeHtml(formatStoryBadge(l.story))}</span>
+          <span class="thumb-play-pill" aria-hidden="true">${ICONS.play} Watch</span>
         </div>
         <div class="hero-body">
           <div class="hero-meta-row">
@@ -108,6 +118,9 @@ function renderUpNextHero() {
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-open-lesson="${l.id}" data-ctx="schedule">
               ${ICONS.book} Open Full Lesson
+            </button>
+            <button type="button" class="btn" data-play-video="${l.id}">
+              ${ICONS.play} Watch Video
             </button>
             <button type="button" class="btn" data-hero-pack="${l.id}">
               ${ICONS.pdf} Lesson Pack PDF
@@ -194,9 +207,10 @@ function renderScheduleSection() {
             <span class="sched-year">${escapeHtml(yr)}</span>
             ${item.kind === "special" ? `<span class="badge-special-sm">Special</span>` : ""}
           </div>
-          <a href="/lesson/${l.id}" class="sched-thumb" data-open-lesson="${l.id}" data-ctx="schedule">
+          <button type="button" class="sched-thumb" data-play-video="${l.id}" title="Watch ${escapeHtml(l.title)} video">
             <img src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" loading="lazy" />
-          </a>
+            <span class="thumb-play-dot" aria-hidden="true">${ICONS.play}</span>
+          </button>
           <div class="sched-main">
             <div class="sched-title-row">
               <span class="story-num">${escapeHtml(formatStoryPrefix(l.story))}</span>
@@ -209,6 +223,7 @@ function renderScheduleSection() {
               ${renderTeacherChips(item.teachers, item.date, l.title)}
               <div class="sched-row-actions">
                 <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="schedule">Lesson</button>
+                <button type="button" class="btn btn-xs" data-play-video="${l.id}" title="Watch Story Video">${ICONS.play} Video</button>
                 <button type="button" class="btn btn-xs" data-pack-id="${l.id}" title="Download Weekly Lesson Pack PDF">${ICONS.pdf} Pack</button>
                 <button type="button" class="btn btn-xs" data-share-teacher="${l.id}" data-share-date="${escapeHtml(item.date)}" title="Copy Teacher Reminder">${ICONS.share}</button>
               </div>
@@ -296,9 +311,10 @@ function renderVolumeSection() {
             );
             return `
               <article class="detailed-card">
-                <a href="/lesson/${l.id}" class="detailed-thumb" data-open-lesson="${l.id}" data-ctx="volume">
+                <button type="button" class="detailed-thumb" data-play-video="${l.id}" title="Watch ${escapeHtml(l.title)} video">
                   <img src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" loading="lazy" />
-                </a>
+                  <span class="thumb-play-dot" aria-hidden="true">${ICONS.play}</span>
+                </button>
                 <div class="detailed-body">
                   <div class="detailed-meta">
                     <span class="story-num">${escapeHtml(formatStoryBadge(l.story))}</span>
@@ -315,6 +331,7 @@ function renderVolumeSection() {
                           `<a class="file-pill" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">${ICONS.pdf} ${escapeHtml(formatAgeLabel(f.label, store.config))}</a>`
                       )
                       .join("")}
+                    <button type="button" class="btn btn-xs" data-play-video="${l.id}">${ICONS.play} Video</button>
                     <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="volume">Open Lesson</button>
                   </div>
                 </div>
@@ -348,7 +365,8 @@ function renderVolumeSection() {
                 </h3>
                 ${l.bigTruth ? `<p class="story-card-truth">${escapeHtml(l.bigTruth)}</p>` : ""}
                 <div class="story-card-footer">
-                  <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="volume">Open Lesson</button>
+                  <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="volume">Lesson</button>
+                  <button type="button" class="btn btn-xs" data-play-video="${l.id}" title="Watch Story Video">${ICONS.play} Video</button>
                   <button type="button" class="btn btn-xs" data-pack-id="${l.id}" title="Download Lesson Pack PDF">${ICONS.pdf} Pack</button>
                 </div>
               </div>
@@ -522,6 +540,21 @@ function bindLessonLinksAndPacks(root) {
       const lesson = store.lessonsIndex.find((l) => l.id === Number(btn.dataset.packId));
       if (lesson) downloadWeeklyLessonPack(lesson, btn);
     });
+  });
+
+  root.querySelectorAll("[data-play-video]").forEach((el) => {
+    const play = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const lesson = store.lessonsIndex.find((l) => l.id === Number(el.dataset.playVideo));
+      if (lesson) openVideoModal(lesson);
+    };
+    el.addEventListener("click", play);
+    if (el.getAttribute("role") === "button") {
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") play(e);
+      });
+    }
   });
 }
 

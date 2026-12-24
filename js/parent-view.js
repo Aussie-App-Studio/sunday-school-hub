@@ -25,6 +25,7 @@ import {
   ICONS,
   prefersReducedMotion,
 } from "./utils.js";
+import { openVideoModal } from "./video-modal.js";
 
 function matchesParentSearch(lesson, q) {
   if (!q) return true;
@@ -74,6 +75,7 @@ export function renderParentHome(container) {
   const q = store.searchQuery.trim();
   const labels = getAgeLabels(store.config);
 
+  const useHeroLoop = Boolean(heroItem?.lesson?.videoLoop && !prefersReducedMotion());
   const heroHtml = heroItem?.lesson
     ? `<section class="hero-card">
         ${
@@ -85,9 +87,16 @@ export function renderParentHome(container) {
             : ""
         }
         <div class="hero-grid">
-          <div class="hero-art-wrap" data-open-lesson="${heroItem.lesson.id}" data-ctx="schedule" role="button" tabindex="0">
-            <img class="hero-art" src="${escapeHtml(heroItem.lesson.cardImage)}" alt="${escapeHtml(heroItem.lesson.title)}" />
+          <div class="hero-art-wrap" data-play-video="${heroItem.lesson.id}" role="button" tabindex="0" aria-label="Watch ${escapeHtml(heroItem.lesson.title)} story video">
+            ${
+              useHeroLoop
+                ? `<video class="hero-art" autoplay loop muted playsinline poster="${escapeHtml(heroItem.lesson.cardImage)}">
+                    <source src="${escapeHtml(heroItem.lesson.videoLoop)}" type="video/mp4" />
+                  </video>`
+                : `<img class="hero-art" src="${escapeHtml(heroItem.lesson.cardImage)}" alt="${escapeHtml(heroItem.lesson.title)}" />`
+            }
             <span class="hero-art-badge">${escapeHtml(formatStoryBadge(heroItem.lesson.story))}</span>
+            <span class="thumb-play-pill" aria-hidden="true">${ICONS.play} Watch</span>
           </div>
           <div class="hero-body">
             <div class="hero-meta-row">
@@ -104,8 +113,11 @@ export function renderParentHome(container) {
             </p>
             ${heroItem.lesson.bigTruth ? `<p class="hero-truth"><strong>Big Truth:</strong> ${escapeHtml(heroItem.lesson.bigTruth)}</p>` : ""}
             <div class="hero-actions">
-              <button type="button" class="btn btn-primary" data-open-lesson="${heroItem.lesson.id}" data-ctx="schedule">
-                ${ICONS.play} Watch &amp; Talk Together
+              <button type="button" class="btn btn-primary" data-play-video="${heroItem.lesson.id}">
+                ${ICONS.play} Watch Video
+              </button>
+              <button type="button" class="btn" data-open-lesson="${heroItem.lesson.id}" data-ctx="schedule">
+                ${ICONS.book} Discussion &amp; Sheets
               </button>
               ${
                 pastItem?.lesson
@@ -159,9 +171,10 @@ export function renderParentHome(container) {
                 <span class="sched-day">${escapeHtml(formatShortDate(item.date))}</span>
                 <span class="sched-year">${escapeHtml(yr)}</span>
               </div>
-              <a href="/lesson/${l.id}" class="sched-thumb" data-open-lesson="${l.id}" data-ctx="schedule">
+              <button type="button" class="sched-thumb" data-play-video="${l.id}" title="Watch ${escapeHtml(l.title)} video">
                 <img src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" loading="lazy" />
-              </a>
+                <span class="thumb-play-dot" aria-hidden="true">${ICONS.play}</span>
+              </button>
               <div class="sched-main">
                 <div class="sched-title-row">
                   <span class="story-num">${escapeHtml(formatStoryPrefix(l.story))}</span>
@@ -179,7 +192,10 @@ export function renderParentHome(container) {
                       )
                       .join("")}
                   </div>
-                  <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="schedule">Open Story</button>
+                  <div class="sched-row-actions">
+                    <button type="button" class="btn btn-xs" data-play-video="${l.id}">${ICONS.play} Video</button>
+                    <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="schedule">Open Story</button>
+                  </div>
                 </div>
               </div>
             </article>`;
@@ -229,6 +245,7 @@ export function renderParentHome(container) {
                   ${l.bigTruth ? `<p class="story-card-truth">${escapeHtml(l.bigTruth)}</p>` : ""}
                   <div class="story-card-footer">
                     <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="volume">Open Story</button>
+                    <button type="button" class="btn btn-xs" data-play-video="${l.id}">${ICONS.play} Video</button>
                   </div>
                 </div>
               </article>`;
@@ -282,6 +299,20 @@ export function renderParentHome(container) {
         store.scheduleScope = btn.dataset.pscope;
         renderParentHome(container);
       });
+    });
+    root.querySelectorAll("[data-play-video]").forEach((el) => {
+      const play = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const lesson = store.lessonsIndex.find((l) => l.id === Number(el.dataset.playVideo));
+        if (lesson) openVideoModal(lesson);
+      };
+      el.addEventListener("click", play);
+      if (el.getAttribute("role") === "button") {
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") play(e);
+        });
+      }
     });
   };
 

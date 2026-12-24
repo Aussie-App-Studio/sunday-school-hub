@@ -150,13 +150,39 @@ function renderOptionCardsHtml(items, kind, scheduleItem, showAllAges) {
   return `${ageBanner}<div class="option-cards-grid">${cardsHtml || `<p class="muted-note">No options listed for this age group.</p>`}</div>`;
 }
 
+let activeShareOutsideClick = null;
+
+function formatEsvWithCollapsibleFootnotes(html) {
+  if (!html || !html.includes("footnotes")) return html || "";
+  const idx = html.indexOf('<div class="footnotes');
+  if (idx < 0) return html;
+  const main = html.slice(0, idx);
+  const foot = html.slice(idx);
+  const count = (foot.match(/class="footnote-ref"/g) || []).length;
+  const label = count ? `Show ESV Footnotes (${count})` : "Show ESV Footnotes";
+  return `${main}<details class="esv-footnotes-drawer"><summary>${label}</summary>${foot}</details>`;
+}
+
 function renderSectionBody(lesson, sectionId, scheduleItem, state) {
   const pacing = store.pacingMode;
   const labels = getAgeLabels(store.config);
+  const secRec = (id) => {
+    const s = SECTIONS.find((x) => x.id === id);
+    return s ? isRecommendedForPacing(s, pacing) : true;
+  };
+  const btnCls = (id) => `btn btn-sm ${secRec(id) ? (pacing !== "full" ? "is-pacing-rec" : "") : "is-dimmed"}`;
 
   if (sectionId === "overview") {
     return `
       <div class="lesson-overview">
+        ${
+          pacing !== "full"
+            ? `<div class="pacing-overview-banner">
+                <span><strong>${escapeHtml(pacing)}-Minute Class Plan active:</strong> Recommended components are highlighted below and used for your Print Sheet.</span>
+                <button type="button" class="link-btn" data-pacing="full">Show Full Lesson</button>
+              </div>`
+            : ""
+        }
         <div class="overview-truth-grid">
           <div class="callout-card callout-teach">
             <div class="callout-head">
@@ -182,8 +208,8 @@ function renderSectionBody(lesson, sectionId, scheduleItem, state) {
             <h3>Read</h3>
             <p>Read and pray through <strong>${escapeHtml(lesson.passage)}</strong> and Kevin DeYoung’s storybook chapter before Sunday.</p>
             <div class="phase-card-links">
-              <button type="button" class="btn btn-sm" data-sec-go="read">Bible Text (ESV)</button>
-              <button type="button" class="btn btn-sm" data-sec-go="storybook">Storybook${lesson.read.storybookAudio ? " + Audio" : ""}</button>
+              <button type="button" class="${btnCls("read")}" data-sec-go="read">Bible Text (ESV)</button>
+              <button type="button" class="${btnCls("storybook")}" data-sec-go="storybook">Storybook${lesson.read.storybookAudio ? " + Audio" : ""}</button>
             </div>
           </div>
           <div class="phase-card phase-card-teach">
@@ -191,10 +217,10 @@ function renderSectionBody(lesson, sectionId, scheduleItem, state) {
             <h3>Teach</h3>
             <p>Walk kids from the Big Picture through the story and straight to Jesus in the Gospel Connection.</p>
             <div class="phase-card-links">
-              <button type="button" class="btn btn-sm" data-sec-go="big-picture">Big Picture</button>
-              <button type="button" class="btn btn-sm" data-sec-go="tell">Tell the Story</button>
-              <button type="button" class="btn btn-sm" data-sec-go="teach">Teach Script</button>
-              <button type="button" class="btn btn-sm" data-sec-go="gospel">Gospel</button>
+              <button type="button" class="${btnCls("big-picture")}" data-sec-go="big-picture">Big Picture</button>
+              <button type="button" class="${btnCls("tell")}" data-sec-go="tell">Tell the Story</button>
+              <button type="button" class="${btnCls("teach")}" data-sec-go="teach">Teach Script</button>
+              <button type="button" class="${btnCls("gospel")}" data-sec-go="gospel">Gospel</button>
             </div>
           </div>
           <div class="phase-card phase-card-engage">
@@ -202,10 +228,10 @@ function renderSectionBody(lesson, sectionId, scheduleItem, state) {
             <h3>Engage</h3>
             <p>Small-group questions, memory verse, hands-on games, and crafts tailored to ${escapeHtml(labels.all)}.</p>
             <div class="phase-card-links">
-              <button type="button" class="btn btn-sm" data-sec-go="discussion">Discussion (${lesson.engage.discussion.questions.length})</button>
-              <button type="button" class="btn btn-sm" data-sec-go="activities">Activities (${lesson.engage.activities.items.length})</button>
-              <button type="button" class="btn btn-sm" data-sec-go="crafts">Crafts (${lesson.engage.crafts.items.length})</button>
-              <button type="button" class="btn btn-sm" data-sec-go="printables">Printables</button>
+              <button type="button" class="${btnCls("discussion")}" data-sec-go="discussion">Discussion (${lesson.engage.discussion.questions.length})</button>
+              <button type="button" class="${btnCls("activities")}" data-sec-go="activities">Activities (${lesson.engage.activities.items.length})</button>
+              <button type="button" class="${btnCls("crafts")}" data-sec-go="crafts">Crafts (${lesson.engage.crafts.items.length})</button>
+              <button type="button" class="${btnCls("printables")}" data-sec-go="printables">Printables</button>
             </div>
           </div>
         </div>
@@ -234,7 +260,7 @@ function renderSectionBody(lesson, sectionId, scheduleItem, state) {
               </div>`
             : ""
         }
-        <div class="prose esv-prose">${lesson.read.esvHtml}</div>
+        <div class="prose esv-prose">${formatEsvWithCollapsibleFootnotes(lesson.read.esvHtml)}</div>
       </div>
     `;
   }
@@ -298,7 +324,7 @@ function renderSectionBody(lesson, sectionId, scheduleItem, state) {
                   ></iframe>
                 </div>`
               : mode === "esv"
-              ? `<div class="prose esv-prose">${lesson.read.esvHtml}</div>`
+              ? `<div class="prose esv-prose">${formatEsvWithCollapsibleFootnotes(lesson.read.esvHtml)}</div>`
               : `${lesson.artwork?.card ? `<img class="storybook-art" src="${escapeHtml(lesson.artwork.card)}" alt="${escapeHtml(lesson.title)}" />` : ""}
                  <div class="prose storybook-prose">${lesson.read.storybookHtml}</div>`
           }
@@ -499,6 +525,7 @@ function renderSectionBody(lesson, sectionId, scheduleItem, state) {
 
 function renderPrintCheatSheet(lesson, scheduleItem) {
   const ageFilter = store.ageFilter;
+  const pacing = store.pacingMode;
   const pickAct = scheduleItem?.craftPick?.activity;
   const pickCraft = scheduleItem?.craftPick?.craft;
 
@@ -513,12 +540,17 @@ function renderPrintCheatSheet(lesson, scheduleItem) {
 
   const acts = filterOpts(lesson.engage.activities.items || [], pickAct);
   const crafts = filterOpts(lesson.engage.crafts.items || [], pickCraft);
+  const incBigPic = pacing !== "30";
+  const incTeach = pacing !== "30";
+  const incDisc = pacing === "full" || pacing === "60";
+  const incCrafts = pacing === "full" || pacing === "60";
+  const pacingLabel = pacing === "full" ? "Full Lesson Plan" : `${pacing}-Minute Plan`;
 
   return `
     <div class="print-only-sheet">
       <div class="print-header">
         <div>
-          <div class="print-eyebrow">${escapeHtml(store.config.churchName)} &bull; Teacher Lesson Sheet</div>
+          <div class="print-eyebrow">${escapeHtml(store.config.churchName)} &bull; Teacher Lesson Sheet (${escapeHtml(pacingLabel)})</div>
           <h1>${escapeHtml(formatStoryBadge(lesson.story))}: ${escapeHtml(lesson.title)}</h1>
           <div class="print-meta">
             <strong>Passage:</strong> ${escapeHtml(lesson.passage)}
@@ -538,47 +570,63 @@ function renderPrintCheatSheet(lesson, scheduleItem) {
         </div>
       </div>
 
-      <section class="print-sec">
-        <h2>1. The Big Picture (5 min)</h2>
-        ${lesson.teach.bigPicture.html}
-      </section>
+      ${
+        incBigPic
+          ? `<section class="print-sec">
+              <h2>The Big Picture (5 min)</h2>
+              ${lesson.teach.bigPicture.html}
+            </section>`
+          : ""
+      }
+
+      ${
+        incTeach
+          ? `<section class="print-sec">
+              <h2>Teach the Story (10 min)</h2>
+              ${lesson.teach.teachTheStory.html}
+            </section>`
+          : ""
+      }
 
       <section class="print-sec">
-        <h2>2. Teach the Story (10 min)</h2>
-        ${lesson.teach.teachTheStory.html}
-      </section>
-
-      <section class="print-sec">
-        <h2>3. Gospel Connection (5 min)</h2>
+        <h2>Gospel Connection (5 min)</h2>
         ${lesson.teach.gospelConnection.html}
       </section>
 
-      <section class="print-sec">
-        <h2>4. Discussion Questions</h2>
-        <ol>
-          ${(lesson.engage.discussion.questions || [])
-            .map(
-              (q) =>
-                `<li><strong>${escapeHtml(q.question)}</strong>${q.takeaway ? `<br/><em>Takeaway: ${escapeHtml(q.takeaway)}</em>` : ""}</li>`
-            )
-            .join("")}
-        </ol>
-      </section>
+      ${
+        incDisc
+          ? `<section class="print-sec">
+              <h2>Discussion Questions</h2>
+              <ol>
+                ${(lesson.engage.discussion.questions || [])
+                  .map(
+                    (q) =>
+                      `<li><strong>${escapeHtml(q.question)}</strong>${q.takeaway ? `<br/><em>Takeaway: ${escapeHtml(q.takeaway)}</em>` : ""}</li>`
+                  )
+                  .join("")}
+              </ol>
+            </section>`
+          : ""
+      }
 
       <section class="print-sec">
-        <h2>5. Activities &amp; Crafts (${escapeHtml(ageGroupLabel(ageFilter, store.config))})</h2>
+        <h2>${incCrafts ? "Activities &amp; Crafts" : "Activities"} (${escapeHtml(ageGroupLabel(ageFilter, store.config))})</h2>
         ${acts
           .map(
             (a) =>
               `<div class="print-opt"><strong>Activity (${escapeHtml(ageGroupLabel(a.ageGroup, store.config))}): ${escapeHtml(a.title)}</strong> &mdash; <em>Supplies:</em> ${escapeHtml(a.supplies)}. ${escapeHtml(a.instructionsText)}</div>`
           )
           .join("")}
-        ${crafts
-          .map(
-            (c) =>
-              `<div class="print-opt"><strong>Craft (${escapeHtml(ageGroupLabel(c.ageGroup, store.config))}): ${escapeHtml(c.title)}</strong> &mdash; <em>Supplies:</em> ${escapeHtml(c.supplies)}. ${escapeHtml(c.instructionsText)}</div>`
-          )
-          .join("")}
+        ${
+          incCrafts
+            ? crafts
+                .map(
+                  (c) =>
+                    `<div class="print-opt"><strong>Craft (${escapeHtml(ageGroupLabel(c.ageGroup, store.config))}): ${escapeHtml(c.title)}</strong> &mdash; <em>Supplies:</em> ${escapeHtml(c.supplies)}. ${escapeHtml(c.instructionsText)}</div>`
+                )
+                .join("")
+            : ""
+        }
       </section>
     </div>
   `;
@@ -902,21 +950,30 @@ export async function renderTeacherLessonView(container, lessonIdToken, sectionP
       window.print();
     });
 
-    // Share dropdown
+    // Auto-open ESV footnotes drawer if user clicks an inline footnote superscript
+    container.querySelectorAll(".esv-prose a.fn").forEach((a) => {
+      a.addEventListener("click", () => {
+        const drawer = container.querySelector(".esv-footnotes-drawer");
+        if (drawer) drawer.open = true;
+      });
+    });
+
+    // Share dropdown (single clean outside-click listener)
+    if (activeShareOutsideClick) {
+      document.removeEventListener("click", activeShareOutsideClick);
+      activeShareOutsideClick = null;
+    }
     const shareToggle = container.querySelector("#lesson-share-toggle");
     const shareMenu = container.querySelector("#lesson-share-menu");
     if (shareToggle && shareMenu) {
+      activeShareOutsideClick = () => {
+        shareMenu.hidden = true;
+      };
+      document.addEventListener("click", activeShareOutsideClick);
       shareToggle.addEventListener("click", (e) => {
         e.stopPropagation();
         shareMenu.hidden = !shareMenu.hidden;
       });
-      document.addEventListener(
-        "click",
-        () => {
-          shareMenu.hidden = true;
-        },
-        { once: true }
-      );
     }
 
     container.querySelector("#share-teacher-opt")?.addEventListener("click", () => {

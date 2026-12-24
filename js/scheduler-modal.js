@@ -453,4 +453,27 @@ export function initSchedulerModalEvents() {
   document.getElementById("scheduler-modal")?.addEventListener("click", (e) => {
     if (e.target.id === "scheduler-modal") closeSchedulerModal();
   });
+
+  document.getElementById("banner-download-btn")?.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(store.config, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `hopeccc-schedule-backup-${getLocalIsoDate()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    showToast("Backup JSON downloaded.");
+  });
+
+  document.getElementById("banner-reset-btn")?.addEventListener("click", async () => {
+    try {
+      localStorage.removeItem("ssh_schedule_draft_v2");
+    } catch {}
+    await store.init();
+    store.notify("config");
+    renderSchedulerTab();
+    showToast("Local draft discarded.");
+  });
 }
