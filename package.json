@@ -4,10 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "cf dev",
-    "deploy": "cf deploy"
+    "deploy": "cf deploy",
+    "extract": "node scripts/extract-sitesnap.mjs",
+    "r2:upload": "node scripts/upload-r2.mjs",
+    "r2:seed-sample": "node scripts/upload-r2.mjs --sample"
   },
   "devDependencies": {
     "cf": "^1.1.0",
+    "cheerio": "^1.2.0",
     "wrangler": "^4.176.0"
   }
 }

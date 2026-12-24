@@ -1,0 +1,207 @@
+{
+  "id": 3,
+  "slug": "story-003",
+  "story": 3,
+  "volume": "Vol 1: Pentateuch",
+  "term": 1,
+  "week": 3,
+  "defaultDate": "2027-02-21",
+  "title": "From Bad to Worse",
+  "passage": "Genesis 3–4",
+  "bibleGatewayUrl": "https://www.biblegateway.com/passage/?search=Genesis%203-4&version=ESV",
+  "youtubeId": "jjcut2pkV5I",
+  "artwork": {
+    "card": "/assets/artwork/tbs-image-003.webp",
+    "banner": "/assets/artwork/header-background-image-003.webp",
+    "printablesPreview": "/assets/artwork/printables-image-003.webp"
+  },
+  "videoLoop": "/media/videos/story-003.mp4",
+  "read": {
+    "esvHtml": "<h3 id=\"p01003001_01-1\">The Fall</h3><p id=\"p01003001_03-1\" class=\"starts-chapter\"><b class=\"chapter-num\" id=\"v01003001-1\">3&nbsp;</b>Now the serpent was more crafty than any other beast of the field that the LORD God had made.</p><p id=\"p01003001_03-1\">He said to the woman, “Did God actually say, ‘You<sup class=\"footnote\"><a class=\"fn\" href=\"#f1-1\" id=\"fb1-1\">1</a></sup> shall not eat of any tree in the garden’?” <b class=\"verse-num\" id=\"v01003002-1\">2&nbsp;</b>And the woman said to the serpent, “We may eat of the fruit of the trees in the garden, <b class=\"verse-num\" id=\"v01003003-1\">3&nbsp;</b>but God said, ‘You shall not eat of the fruit of the tree that is in the midst of the garden, neither shall you touch it, lest you die.’” <b class=\"verse-num\" id=\"v01003004-1\">4&nbsp;</b>But the serpent said to the woman, “You will not surely die. <b class=\"verse-num\" id=\"v01003005-1\">5&nbsp;</b>For God knows that when you eat of it your eyes will be opened, and you will be like God, knowing good and evil.” <b class=\"verse-num\" id=\"v01003006-1\">6&nbsp;</b>So when the woman saw that the tree was good for food, and that it was a delight to the eyes, and that the tree was to be desired to make one wise,<sup class=\"footnote\"><a class=\"fn\" href=\"#f2-1\" id=\"fb2-1\">2</a></sup> she took of its fruit and ate, and she also gave some to her husband who was with her, and he ate. <b class=\"verse-num\" id=\"v01003007-1\">7&nbsp;</b>Then the eyes of both were opened, and they knew that they were naked. And they sewed fig leaves together and made themselves loincloths.</p><p id=\"p01003007_03-1\"><b class=\"verse-num\" id=\"v01003008-1\">8&nbsp;</b>And they heard the sound of the LORD God walking in the garden in the cool<sup class=\"footnote\"><a class=\"fn\" href=\"#f3-1\" id=\"fb3-1\">3</a></sup> of the day, and the man and his wife hid themselves from the presence of the LORD God among the trees of the garden. <b class=\"verse-num\" id=\"v01003009-1\">9&nbsp;</b>But the LORD God called to the man and said to him, “Where are you?”<sup class=\"footnote\"><a class=\"fn\" href=\"#f4-1\" id=\"fb4-1\">4</a></sup> <b class=\"verse-num\" id=\"v01003010-1\">10&nbsp;</b>And he said, “I heard the sound of you in the garden, and I was afraid, because I was naked, and I hid myself.” <b class=\"verse-num\" id=\"v01003011-1\">11&nbsp;</b>He said, “Who told you that you were naked? Have you eaten of the tree of which I commanded you not to eat?” <b class=\"verse-num\" id=\"v01003012-1\">12&nbsp;</b>The man said, “The woman whom you gave to be with me, she gave me fruit of the tree, and I ate.” <b class=\"verse-num\" id=\"v01003013-1\">13&nbsp;</b>Then the LORD God said to the woman, “What is this that you have done?” The woman said, “The serpent deceived me, and I ate.”</p><p id=\"p01003013_03-1\"><b class=\"verse-num\" id=\"v01003014-1\">14&nbsp;</b>The LORD God said to the serpent,</p><p class=\"block-indent\"><span class=\"begin-line-group\"></span><span id=\"p01003014_03-1\" class=\"line\">&nbsp;&nbsp;“Because you have done this,</span><br><span id=\"p01003014_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;cursed are you above all livestock</span><br><span id=\"p01003014_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and above all beasts of the field;</span><br><span id=\"p01003014_03-1\" class=\"line\">&nbsp;&nbsp;on your belly you shall go,</span><br><span id=\"p01003014_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and dust you shall eat</span><br><span id=\"p01003014_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;all the days of your life.</span><br><span id=\"p01003015_03-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v01003015-1\">15&nbsp;</b>&nbsp;&nbsp;I will put enmity between you and the woman,</span><br><span id=\"p01003015_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and between your offspring<sup class=\"footnote\"><a class=\"fn\" href=\"#f5-1\" id=\"fb5-1\">5</a></sup> and her offspring;</span><br><span id=\"p01003015_03-1\" class=\"line\">&nbsp;&nbsp;he shall bruise your head,</span><br><span id=\"p01003015_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and you shall bruise his heel.”</span><br><span class=\"end-line-group\"></span></p><p id=\"p01003015_03-1\"><b class=\"verse-num\" id=\"v01003016-1\">16&nbsp;</b>To the woman he said,</p><p class=\"block-indent\"><span class=\"begin-line-group\"></span><span id=\"p01003016_03-1\" class=\"line\">&nbsp;&nbsp;“I will surely multiply your pain in childbearing;</span><br><span id=\"p01003016_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;in pain you shall bring forth children.</span><br><span id=\"p01003016_03-1\" class=\"line\">&nbsp;&nbsp;Your desire shall be contrary to<sup class=\"footnote\"><a class=\"fn\" href=\"#f6-1\" id=\"fb6-1\">6</a></sup> your husband,</span><br><span id=\"p01003016_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;but he shall rule over you.”</span><br><span class=\"end-line-group\"></span></p><p id=\"p01003016_03-1\"><b class=\"verse-num\" id=\"v01003017-1\">17&nbsp;</b>And to Adam he said,</p><p class=\"block-indent\"><span class=\"begin-line-group\"></span><span id=\"p01003017_03-1\" class=\"line\">&nbsp;&nbsp;“Because you have listened to the voice of your wife</span><br><span id=\"p01003017_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and have eaten of the tree</span><br><span id=\"p01003017_03-1\" class=\"line\">&nbsp;&nbsp;of which I commanded you,</span><br><span id=\"p01003017_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;‘You shall not eat of it,’</span><br><span id=\"p01003017_03-1\" class=\"line\">&nbsp;&nbsp;cursed is the ground because of you;</span><br><span id=\"p01003017_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;in pain you shall eat of it all the days of your life;</span><br><span id=\"p01003018_03-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v01003018-1\">18&nbsp;</b>&nbsp;&nbsp;thorns and thistles it shall bring forth for you;</span><br><span id=\"p01003018_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and you shall eat the plants of the field.</span><br><span id=\"p01003019_03-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v01003019-1\">19&nbsp;</b>&nbsp;&nbsp;By the sweat of your face</span><br><span id=\"p01003019_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;you shall eat bread,</span><br><span id=\"p01003019_03-1\" class=\"line\">&nbsp;&nbsp;till you return to the ground,</span><br><span id=\"p01003019_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;for out of it you were taken;</span><br><span id=\"p01003019_03-1\" class=\"line\">&nbsp;&nbsp;for you are dust,</span><br><span id=\"p01003019_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and to dust you shall return.”</span><br><span class=\"end-line-group\"></span></p><p id=\"p01003019_03-1\"><b class=\"verse-num\" id=\"v01003020-1\">20&nbsp;</b>The man called his wife’s name Eve, because she was the mother of all living.<sup class=\"footnote\"><a class=\"fn\" href=\"#f7-1\" id=\"fb7-1\">7</a></sup> <b class=\"verse-num\" id=\"v01003021-1\">21&nbsp;</b>And the LORD God made for Adam and for his wife garments of skins and clothed them.</p><p id=\"p01003021_03-1\"><b class=\"verse-num\" id=\"v01003022-1\">22&nbsp;</b>Then the LORD God said, “Behold, the man has become like one of us in knowing good and evil. Now, lest he reach out his hand and take also of the tree of life and eat, and live forever—” <b class=\"verse-num\" id=\"v01003023-1\">23&nbsp;</b>therefore the LORD God sent him out from the garden of Eden to work the ground from which he was taken. <b class=\"verse-num\" id=\"v01003024-1\">24&nbsp;</b>He drove out the man, and at the east of the garden of Eden he placed the cherubim and a flaming sword that turned every way to guard the way to the tree of life.</p><h3 id=\"p01004001_03-1\">Cain and Abel</h3><p id=\"p01004001_06-1\" class=\"starts-chapter\"><b class=\"chapter-num\" id=\"v01004001-1\">4&nbsp;</b>Now Adam knew Eve his wife, and she conceived and bore Cain, saying, “I have gotten<sup class=\"footnote\"><a class=\"fn\" href=\"#f8-1\" id=\"fb8-1\">8</a></sup> a man with the help of the LORD.” <b class=\"verse-num\" id=\"v01004002-1\">2&nbsp;</b>And again, she bore his brother Abel. Now Abel was a keeper of sheep, and Cain a worker of the ground. <b class=\"verse-num\" id=\"v01004003-1\">3&nbsp;</b>In the course of time Cain brought to the LORD an offering of the fruit of the ground, <b class=\"verse-num\" id=\"v01004004-1\">4&nbsp;</b>and Abel also brought of the firstborn of his flock and of their fat portions. And the LORD had regard for Abel and his offering, <b class=\"verse-num\" id=\"v01004005-1\">5&nbsp;</b>but for Cain and his offering he had no regard. So Cain was very angry, and his face fell. <b class=\"verse-num\" id=\"v01004006-1\">6&nbsp;</b>The LORD said to Cain, “Why are you angry, and why has your face fallen? <b class=\"verse-num\" id=\"v01004007-1\">7&nbsp;</b>If you do well, will you not be accepted?<sup class=\"footnote\"><a class=\"fn\" href=\"#f9-1\" id=\"fb9-1\">9</a></sup> And if you do not do well, sin is crouching at the door. Its desire is contrary to<sup class=\"footnote\"><a class=\"fn\" href=\"#f10-1\" id=\"fb10-1\">10</a></sup> you, but you must rule over it.”</p><p id=\"p01004007_06-1\"><b class=\"verse-num\" id=\"v01004008-1\">8&nbsp;</b>Cain spoke to Abel his brother.<sup class=\"footnote\"><a class=\"fn\" href=\"#f11-1\" id=\"fb11-1\">11</a></sup> And when they were in the field, Cain rose up against his brother Abel and killed him. <b class=\"verse-num\" id=\"v01004009-1\">9&nbsp;</b>Then the LORD said to Cain, “Where is Abel your brother?” He said, “I do not know; am I my brother’s keeper?” <b class=\"verse-num\" id=\"v01004010-1\">10&nbsp;</b>And the LORD said, “What have you done? The voice of your brother’s blood is crying to me from the ground. <b class=\"verse-num\" id=\"v01004011-1\">11&nbsp;</b>And now you are cursed from the ground, which has opened its mouth to receive your brother’s blood from your hand. <b class=\"verse-num\" id=\"v01004012-1\">12&nbsp;</b>When you work the ground, it shall no longer yield to you its strength. You shall be a fugitive and a wanderer on the earth.” <b class=\"verse-num\" id=\"v01004013-1\">13&nbsp;</b>Cain said to the LORD, “My punishment is greater than I can bear.<sup class=\"footnote\"><a class=\"fn\" href=\"#f12-1\" id=\"fb12-1\">12</a></sup> <b class=\"verse-num\" id=\"v01004014-1\">14&nbsp;</b>Behold, you have driven me today away from the ground, and from your face I shall be hidden. I shall be a fugitive and a wanderer on the earth, and whoever finds me will kill me.” <b class=\"verse-num\" id=\"v01004015-1\">15&nbsp;</b>Then the LORD said to him, “Not so! If anyone kills Cain, vengeance shall be taken on him sevenfold.” And the LORD put a mark on Cain, lest any who found him should attack him. <b class=\"verse-num\" id=\"v01004016-1\">16&nbsp;</b>Then Cain went away from the presence of the LORD and settled in the land of Nod,<sup class=\"footnote\"><a class=\"fn\" href=\"#f13-1\" id=\"fb13-1\">13</a></sup> east of Eden.</p><p id=\"p01004016_06-1\"><b class=\"verse-num\" id=\"v01004017-1\">17&nbsp;</b>Cain knew his wife, and she conceived and bore Enoch. When he built a city, he called the name of the city after the name of his son, Enoch. <b class=\"verse-num\" id=\"v01004018-1\">18&nbsp;</b>To Enoch was born Irad, and Irad fathered Mehujael, and Mehujael fathered Methushael, and Methushael fathered Lamech. <b class=\"verse-num\" id=\"v01004019-1\">19&nbsp;</b>And Lamech took two wives. The name of the one was Adah, and the name of the other Zillah. <b class=\"verse-num\" id=\"v01004020-1\">20&nbsp;</b>Adah bore Jabal; he was the father of those who dwell in tents and have livestock. <b class=\"verse-num\" id=\"v01004021-1\">21&nbsp;</b>His brother’s name was Jubal; he was the father of all those who play the lyre and pipe. <b class=\"verse-num\" id=\"v01004022-1\">22&nbsp;</b>Zillah also bore Tubal-cain; he was the forger of all instruments of bronze and iron. The sister of Tubal-cain was Naamah.</p><p id=\"p01004022_06-1\"><b class=\"verse-num\" id=\"v01004023-1\">23&nbsp;</b>Lamech said to his wives:</p><p class=\"block-indent\"><span class=\"begin-line-group\"></span><span id=\"p01004023_06-1\" class=\"line\">&nbsp;&nbsp;“Adah and Zillah, hear my voice;</span><br><span id=\"p01004023_06-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;you wives of Lamech, listen to what I say:</span><br><span id=\"p01004023_06-1\" class=\"line\">&nbsp;&nbsp;I have killed a man for wounding me,</span><br><span id=\"p01004023_06-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;a young man for striking me.</span><br><span id=\"p01004024_06-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v01004024-1\">24&nbsp;</b>&nbsp;&nbsp;If Cain’s revenge is sevenfold,</span><br><span id=\"p01004024_06-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;then Lamech’s is seventy-sevenfold.”</span><br><span class=\"end-line-group\"></span></p><p id=\"p01004024_06-1\"><b class=\"verse-num\" id=\"v01004025-1\">25&nbsp;</b>And Adam knew his wife again, and she bore a son and called his name Seth, for she said, “God has appointed<sup class=\"footnote\"><a class=\"fn\" href=\"#f14-1\" id=\"fb14-1\">14</a></sup> for me another offspring instead of Abel, for Cain killed him.” <b class=\"verse-num\" id=\"v01004026-1\">26&nbsp;</b>To Seth also a son was born, and he called his name Enosh. At that time people began to call upon the name of the LORD.</p><div class=\"footnotes extra_text\"><h3>Footnotes</h3><p><span class=\"footnote\"><a href=\"#fb1-1\" id=\"f1-1\">[1]</a></span> <span class=\"footnote-ref\">3:1</span> <note class=\"explanation\" sub-class=\"plurality\">In Hebrew <i class=\"catch-word\">you</i> is plural in verses 1–5</note><br><span class=\"footnote\"><a href=\"#fb2-1\" id=\"f2-1\">[2]</a></span> <span class=\"footnote-ref\">3:6</span> <note class=\"alternative\">Or <i><span class=\"catch-word\">to</span> give insight</i></note><br><span class=\"footnote\"><a href=\"#fb3-1\" id=\"f3-1\">[3]</a></span> <span class=\"footnote-ref\">3:8</span> <note class=\"translation\" sub-class=\"original\">Hebrew <i>wind</i></note><br><span class=\"footnote\"><a href=\"#fb4-1\" id=\"f4-1\">[4]</a></span> <span class=\"footnote-ref\">3:9</span> <note class=\"explanation\" sub-class=\"plurality\">In Hebrew <i class=\"catch-word\">you</i> is singular in verses 9 and 11</note><br><span class=\"footnote\"><a href=\"#fb5-1\" id=\"f5-1\">[5]</a></span> <span class=\"footnote-ref\">3:15</span> <note class=\"translation\" sub-class=\"original\">Hebrew <i>seed</i>; so throughout Genesis</note><br><span class=\"footnote\"><a href=\"#fb6-1\" id=\"f6-1\">[6]</a></span> <span class=\"footnote-ref\">3:16</span> <note class=\"alternative\">Or <i>shall be toward</i> (see 4:7)</note><br><span class=\"footnote\"><a href=\"#fb7-1\" id=\"f7-1\">[7]</a></span> <span class=\"footnote-ref\">3:20</span> <note class=\"explanation\" sub-class=\"name-meaning\"><i class=\"catch-word\">Eve</i> sounds like the Hebrew for <i>life-giver</i> and resembles the word for <i class=\"catch-word\">living</i></note><br><span class=\"footnote\"><a href=\"#fb8-1\" id=\"f8-1\">[8]</a></span> <span class=\"footnote-ref\">4:1</span> <note class=\"explanation\" sub-class=\"name-meaning\"><i class=\"catch-word\">Cain</i> sounds like the Hebrew for <i class=\"catch-word\">gotten</i></note><br><span class=\"footnote\"><a href=\"#fb9-1\" id=\"f9-1\">[9]</a></span> <span class=\"footnote-ref\">4:7</span> <note class=\"translation\" sub-class=\"original\">Hebrew <i><span class=\"catch-word\">will</span> there not be a lifting up</i> [of your face]?</note><br><span class=\"footnote\"><a href=\"#fb10-1\" id=\"f10-1\">[10]</a></span> <span class=\"footnote-ref\">4:7</span> <note class=\"alternative\">Or <i>is toward</i></note><br><span class=\"footnote\"><a href=\"#fb11-1\" id=\"f11-1\">[11]</a></span> <span class=\"footnote-ref\">4:8</span> <note class=\"variant\">Hebrew; Samaritan, Septuagint, Syriac, Vulgate add <i>Let us go out to the field</i></note><br><span class=\"footnote\"><a href=\"#fb12-1\" id=\"f12-1\">[12]</a></span> <span class=\"footnote-ref\">4:13</span> <note class=\"alternative\">Or <i>My guilt is too great to bear</i></note><br><span class=\"footnote\"><a href=\"#fb13-1\" id=\"f13-1\">[13]</a></span> <span class=\"footnote-ref\">4:16</span> <note class=\"explanation\" sub-class=\"name-meaning\"><i class=\"catch-word\">Nod</i> means <i>wandering</i></note><br><span class=\"footnote\"><a href=\"#fb14-1\" id=\"f14-1\">[14]</a></span> <span class=\"footnote-ref\">4:25</span> <note class=\"explanation\" sub-class=\"name-meaning\"><i class=\"catch-word\">Seth</i> sounds like the Hebrew for <i>he appointed</i></note></p></div>",
+    "bibleAudio": null,
+    "storybookHtml": "<p>Although it was true that someday everything wrong was going to be made right, it seemed at first as if everything bad was only going to get worse.</p><p>After sin came into the world, Adam and Eve got kicked out of the garden. God set up an angel and threw down a flaming sword so that no one could get back to the live-forever tree—at least not back the way they came. God’s people would need another way to live with God and to live forever.</p><p>But that’s a part of the story we’ll save for later. Because on the other side of the garden, people seemed more interested in death than in life. Adam and Eve had a son, Cain, who worked the ground. And they had another son who watched sheep. His name was Abel (that is, the son’s name was Abel; we don’t know what they called the sheep).</p><p>One day Cain brought an offering to the Lord from his crops, and Abel brought an offering from his animals. God was pleased with Abel’s sheep because it was offered in faith. But God was not happy with Cain’s offering. This made Cain angry. So God said something like, “Get a grip, Cain. Sin is knocking at your door. And if you invite this evil into your heart, it’s going to take over everything.”</p><p>And that’s what happened. Cain turned from God’s word and then turned on his brother. When they were both in the field, Cain rose up against Abel and killed him. The first murder. And another curse. God told Cain his crops wouldn’t grow like they used to, and while God promised to protect him, Cain was driven from his home just like his parents had been.</p><p>What a mess. Later there would be a bad man named Lamech who liked to kill people (just like his ancestor Cain had done). He also liked having wives, so he took two of them. Which was another thing that was not the way it was supposed to be. Sin was everywhere and in everyone. The world was in trouble.</p>",
+    "storybookAudio": null
+  },
+  "teach": {
+    "bigPicture": {
+      "meta": "At the beginning of your lesson, build anticipation by introducing the setting and the significance of what is about to happen in this week's story. {5 minutes}",
+      "html": "<p>Life outside of Eden was not good. Sin was now in the world—people were disobeying God. Genesis 4 shows that sin was everywhere and in everyone. Because of sin, death came into the world too. Genesis 5 tells us about that. Adam dies. Seth, his son, dies. Six more people die. One generation after the other. Adam and Eve have made quite a mess of the world! Sin and death. A&nbsp;cursed planet.</p><p>And there was no turning back. Even if Adam and Eve wanted to return to the garden of Eden, they couldn’t. They couldn’t get to the beautiful trees and the tasty fruit, including the live-forever tree, because there was a mighty angel with a flaming sword guarding the entrance. So they lived outside of Eden. Life was hard. Adam had to work the ground, hour after hour, day after day. The earth was filled with thorns and thistles. Farming wasn’t easy. He sweat a lot in the hot sun. Having children and raising children wasn’t easy either. Giving birth was painful! (Ask your mom.) What was also painful was that their children had bad hearts like their mom and dad. Hearts full of evil thoughts, mouths full of hateful words, and hands full of evil actions.</p>"
+    },
+    "teachTheStory": {
+      "meta": "Teach your students what this story tells us about God and about us. {5 minutes}",
+      "html": "<p>After Adam and Eve sinned, God sent them out of Eden. But he still loved and cared for them. Remember he promised to send the Snake Crusher to crush, well, the snake! To rescue them from Satan. That Snake Crusher would come from one of Adam and Eve’s descendants (one of their children’s children’s children’s children). Well, Genesis 4 begins with a birth announcement: Eve is pregnant! And one, two, three, four, five, six, seven, eight, nine months later, she gave birth to a boy. Do you see God’s promise beginning to take place? Adam and Eve had seen amazing creatures—hummingbirds, cheetahs, penguins, and kangaroos. But nothing was so amazing as this first baby.</p><p>Then God gave them another baby! The first they named Cain; the second Abel. Cain liked to make things grow, so he became a farmer. Abel loved animals, so he became a shepherd. Perhaps Adam and Eve taught their boys how to grow crops and protect flocks, as well as about God, their sin, the curse, and the promise. And they taught them to bring God a gift—an offering—from their work.</p><p>One day Cain brought an offering from the ground; Abel brought his firstborn sheep. God accepted Abel’s sacrifice but not Cain’s, because Abel trusted God and his promises while Cain did not (see Heb. 11:4). This made Cain angry. Red-in-the-face angry. God said, “Why are you angry? Do what is right, and I will accept your gift. Don’t let sin grab hold of your heart.”</p><p>Cain didn’t listen. He let sin grab hold of his heart even more. One day, when he and his brother were working in the field, Cain killed Abel. He murdered his little brother. How terrible. Wicked! Sad. God saw this terrible, wicked, sad thing and punished him. “Now, when you are farming,” God said, “it will be really, really hard. And,” God said, “you shall be a fugitive and wanderer on the earth” (see Gen. 4:12). Which meant he would be without a home and without his mother and father. How very sad. He wandered away, farther east of Eden.</p>"
+    },
+    "bigTruth": {
+      "meta": "The main takeaway for your kids this week is …",
+      "text": "Sin was everywhere and in everyone."
+    },
+    "gospelConnection": {
+      "meta": "Show how the story points to Jesus and his rescue mission as the snake crusher. {5 minutes}",
+      "html": "<p>Wouldn’t you like to live in the garden of Eden? The refreshing river. The amazing animals. The delicious food. Getting to live with God. How amazing! I’m sure Adam and Eve missed it. They wished they had not disobeyed God’s word so they could still live with him. They wished they didn’t have to live with sin and death. They saw their son Cain kill their son Abel. How awful!</p><p>The days that followed their very bad day (remember last week!) were also very bad. What hope did they have? What hope do we, as their children, have? Could they just fight the mighty angel and return to Eden? No. Could they fly to heaven to be with God? Of course not! All they could do was trust God’s promise. Remember the Snake Crusher? God would not leave his people in this curse forever. He so loved us that he sent Jesus. And Jesus so loved us that he paid for our sins by dying on the cross. Now, if we believe in him, we can walk with God and talk with God. A return to Eden! Better than Eden. What good news!</p>"
+    }
+  },
+  "engage": {
+    "discussion": {
+      "meta": "Discuss the story in small groups using the following questions. {10–15 minutes}",
+      "questions": [
+        {
+          "question": "In today’s lesson, what signs are there that life outside the garden isn’t very good?",
+          "takeaway": "Sin and death are now in the world—everywhere and in everyone."
+        },
+        {
+          "question": "Why is it wrong to make an offering to God without faith, like Cain did? How did Cain’s disobedience ruin his life? How did it impact the lives of those around him?",
+          "takeaway": "If you don’t say no to sin, it can ruin relationships and our lives."
+        },
+        {
+          "question": "How do we know that sin is still around now? How do we see it inside of us? How do we see it outside of us? What are some of the bad things that happen when we sin?",
+          "takeaway": "Choosing to disobey God hurts us, others, and our relationship with our good God."
+        },
+        {
+          "question": "What promise did God make to Adam and Eve that is still true for us today? Who will crush sin and Satan under his foot, and rescue us from the curse?",
+          "takeaway": "God promised that Eve’s offspring would crush Satan and rescue us from the curse."
+        }
+      ]
+    },
+    "memoryVerse": {
+      "meta": "Recite the Memory Verse with your class. Practice memorizing it together. {5–10 minutes}",
+      "text": "Just as sin came into the world through one man [Adam], and death through sin, and so death spread to all men because all sinned.",
+      "reference": "Romans 5:12"
+    },
+    "activities": {
+      "meta": "Use the following coloring and activity sheets, or choose from the additional activity suggestions below. {10–15 minutes}",
+      "items": [
+        {
+          "ageGroup": "k2",
+          "optionNum": 1,
+          "title": "Contagion",
+          "supplies": "none",
+          "beforeClass": "",
+          "instructionsHtml": "<p>Have children sit quietly with their heads down and eyes closed. Choose one child to be “Contagion.” Have Contagion go around as quietly as possible. When Contagion taps someone on the shoulder, that child gets up and puts their hands on Contagion’s shoulders, forming a chain. They continue to move around as quietly as possible. Contagion continues to tap people until everyone is in the chain. Tell children that sin is like Contagion. It spreads everywhere and to everyone until we are all caught up in it.</p>",
+          "instructionsText": "Have children sit quietly with their heads down and eyes closed. Choose one child to be “Contagion.” Have Contagion go around as quietly as possible. When Contagion taps someone on the shoulder, that child gets up and puts their hands on Contagion’s shoulders, forming a chain. They continue to move around as quietly as possible. Contagion continues to tap people until everyone is in the chain. Tell children that sin is like Contagion. It spreads everywhere and to everyone until we are all caught up in it.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "k2",
+          "optionNum": 2,
+          "title": "Sheep and Grain",
+          "supplies": "large bowl, mini marshmallows, corn kernels, two empty bowls, two spoons",
+          "beforeClass": "Gather supplies. In the large bowl mix mini marshmallows and corn kernels.",
+          "instructionsHtml": "<p>Divide children into two teams and have teams line up single file. Give each team an empty bowl and spoon. On the opposite side of the room, place the large bowl of mini marshmallows (representing sheep—Abel’s offering) and corn kernels (representing crops—Cain’s offering). On “Go,” the first child on each team must run across the room to the large bowl and scoop only marshmallows out with the spoon. When the child has a spoonful of marshmallows, he or she must return to the team and place all marshmallows left on the spoon into the team’s bowl (any marshmallows that drop must be left on the ground). They then give the spoon to the next child, who repeats the process. Play continues for five minutes. The team with the most mini marshmallows in their bowl after five minutes wins. If any corn kernels end up in a team’s bowl, they must subtract the number of corn kernels from their total score. Remind children that God accepted Abel’s sacrifice but not Cain’s, because Abel trusted God and his promises while Cain did not.</p>",
+          "instructionsText": "Divide children into two teams and have teams line up single file. Give each team an empty bowl and spoon. On the opposite side of the room, place the large bowl of mini marshmallows (representing sheep—Abel’s offering) and corn kernels (representing crops—Cain’s offering). On “Go,” the first child on each team must run across the room to the large bowl and scoop only marshmallows out with the spoon. When the child has a spoonful of marshmallows, he or she must return to the team and place all marshmallows left on the spoon into the team’s bowl (any marshmallows that drop must be left on the ground). They then give the spoon to the next child, who repeats the process. Play continues for five minutes. The team with the most mini marshmallows in their bowl after five minutes wins. If any corn kernels end up in a team’s bowl, they must subtract the number of corn kernels from their total score. Remind children that God accepted Abel’s sacrifice but not Cain’s, because Abel trusted God and his promises while Cain did not.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 1,
+          "title": "Blob Tag",
+          "supplies": "none",
+          "beforeClass": "",
+          "instructionsHtml": "<p>Have children spread out in the room. Choose one child to be the “Blob.” Start a game of tag. The Blob is “It.” When the Blob tags someone, the tagged child links arms with the Blob. Continue play until everyone is a part of the Blob. Tell children that sin is like the Blob. It spreads everywhere and to everyone so that we are all caught up in it.</p>",
+          "instructionsText": "Have children spread out in the room. Choose one child to be the “Blob.” Start a game of tag. The Blob is “It.” When the Blob tags someone, the tagged child links arms with the Blob. Continue play until everyone is a part of the Blob. Tell children that sin is like the Blob. It spreads everywhere and to everyone so that we are all caught up in it.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 2,
+          "title": "Sin Is Crouching at Your Door",
+          "supplies": "none",
+          "beforeClass": "",
+          "instructionsHtml": "<p>Divide children into teams and have teams line up single file. Have the first child from each team crouch down and walk in this position as quickly as she can from the starting line to the other side of the room and back. When the first person returns to the starting line, have her tag the next person, who repeats the process. The first team to have all participants finish the race wins. Remind children that God warned Cain that sin was crouching at his door.</p>",
+          "instructionsText": "Divide children into teams and have teams line up single file. Have the first child from each team crouch down and walk in this position as quickly as she can from the starting line to the other side of the room and back. When the first person returns to the starting line, have her tag the next person, who repeats the process. The first team to have all participants finish the race wins. Remind children that God warned Cain that sin was crouching at his door.",
+          "previewImage": null,
+          "templatePdf": null
+        }
+      ]
+    },
+    "crafts": {
+      "meta": "Choose from the following craft suggestions depending on time, age ranges, and group size. {10–15 minutes}",
+      "items": [
+        {
+          "ageGroup": "k2",
+          "optionNum": 1,
+          "title": "Coffee Filter Art",
+          "supplies": "coffee filters, hole punch, string, washable markers, spray bottle",
+          "beforeClass": "Gather supplies. Punch a hole at the top of each coffee filter (one per child). Cut string into one-foot lengths (one per child).",
+          "instructionsHtml": "<p>Place supplies on tables. Have children use washable markers to color a coffee filter with a design of their choice, leaving some white space in the design. Have them take the water bottle, lightly spray the coffee filter with water, and watch the colors spread. Have children put the string through the hole in the filter for hanging. Remind children that sin spreads. Cain’s anger spread into bigger sin in his heart. That sin spread to impact other people and his relationship with God.</p>",
+          "instructionsText": "Place supplies on tables. Have children use washable markers to color a coffee filter with a design of their choice, leaving some white space in the design. Have them take the water bottle, lightly spray the coffee filter with water, and watch the colors spread. Have children put the string through the hole in the filter for hanging. Remind children that sin spreads. Cain’s anger spread into bigger sin in his heart. That sin spread to impact other people and his relationship with God.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "k2",
+          "optionNum": 2,
+          "title": "Heart Jars",
+          "supplies": "jars or bottles, vegetable (or other) oil, water, funnels (if using small mouth jars/bottles), glitter, food coloring, sequins, small pom-poms",
+          "beforeClass": "Gather supplies. Fill jars or bottles halfway with equal parts oil and water.",
+          "instructionsHtml": "<p>Place glitter, food coloring, sequins, and small pom-poms on tables<em>. </em>Distribute one jar to each child. Have children add provided supplies to their jars. Have them put on the lid and shake their jar to mix up the items, then hold them still and watch the items settle into separate layers. While the layers are settling, remind children that Cain let anger shake him up until he exploded. We don’t want to be like Cain; we need to let our hearts settle down when we are angry.</p>",
+          "instructionsText": "Place glitter, food coloring, sequins, and small pom-poms on tables. Distribute one jar to each child. Have children add provided supplies to their jars. Have them put on the lid and shake their jar to mix up the items, then hold them still and watch the items settle into separate layers. While the layers are settling, remind children that Cain let anger shake him up until he exploded. We don’t want to be like Cain; we need to let our hearts settle down when we are angry.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 1,
+          "title": "Coffee Filter Art",
+          "supplies": "coffee filters, hole punch, string, washable markers, spray bottle",
+          "beforeClass": "Gather supplies. Punch a hole at the top of each coffee filter (one per child). Cut string into one-foot lengths (one per child).",
+          "instructionsHtml": "<p>Place supplies on tables. Have children use washable markers to color a coffee filter with a design of their choice, leaving some white space in the design. Have them take the water bottle, lightly spray the coffee filter with water, and watch the colors spread. Have children put the string through the hole in the filter for hanging. Remind children that sin spreads. Cain’s anger spread into bigger sin in his heart. That sin spread to impact other people and his relationship with God.</p>",
+          "instructionsText": "Place supplies on tables. Have children use washable markers to color a coffee filter with a design of their choice, leaving some white space in the design. Have them take the water bottle, lightly spray the coffee filter with water, and watch the colors spread. Have children put the string through the hole in the filter for hanging. Remind children that sin spreads. Cain’s anger spread into bigger sin in his heart. That sin spread to impact other people and his relationship with God.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 2,
+          "title": "Heart Jars",
+          "supplies": "jars or bottles, vegetable (or other) oil, water, funnels (if using small mouth jars/bottles), glitter, food coloring, sequins, small pom-poms",
+          "beforeClass": "Gather supplies. Fill jars or bottles halfway with equal parts oil and water.",
+          "instructionsHtml": "<p>Place glitter, food coloring, sequins, and small pom-poms on tables<em>. </em>Distribute one jar to each child. Have children add provided supplies to their jars. Have them put on the lid and shake their jar to mix up the items, then hold them still and watch the items settle into separate layers. While the layers are settling, remind children that Cain let anger shake him up until he exploded. We don’t want to be like Cain; we need to let our hearts settle down when we are angry.</p>",
+          "instructionsText": "Place glitter, food coloring, sequins, and small pom-poms on tables. Distribute one jar to each child. Have children add provided supplies to their jars. Have them put on the lid and shake their jar to mix up the items, then hold them still and watch the items settle into separate layers. While the layers are settling, remind children that Cain let anger shake him up until he exploded. We don’t want to be like Cain; we need to let our hearts settle down when we are angry.",
+          "previewImage": null,
+          "templatePdf": null
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "label": "Coloring Page",
+      "path": "/media/printables/term-1/story-03/Coloring_Page_Story003.pdf",
+      "age": "k2"
+    },
+    {
+      "label": "Activity Page",
+      "path": "/media/printables/term-1/story-03/Activity_Page_Story003.pdf",
+      "age": "36"
+    }
+  ],
+  "extras": [
+    {
+      "label": "Big Truth Square",
+      "path": "/media/printables/term-1/story-03/Big_Truth_Square_Story003.pdf"
+    },
+    {
+      "label": "Classroom Sign",
+      "path": "/media/printables/term-1/story-03/Classroom_Sign_Story003.pdf"
+    },
+    {
+      "label": "Verse Square",
+      "path": "/media/printables/term-1/story-03/Verse_Square_Story003.pdf"
+    }
+  ],
+  "parentFiles": [
+    {
+      "label": "Coloring Page",
+      "path": "/media/printables/term-1/story-03/Coloring_Page_Story003.pdf",
+      "age": "k2"
+    },
+    {
+      "label": "Activity Page",
+      "path": "/media/printables/term-1/story-03/Activity_Page_Story003.pdf",
+      "age": "36"
+    }
+  ]
+}

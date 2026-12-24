@@ -1,5 +1,6 @@
-# Keep downloaded publisher PDFs/ZIPs local (do not publish to public GitHub)
+# Keep downloaded publisher PDFs/ZIPs and R2 media mirror local
 printables/
+.r2-media/
 node_modules/
 .cloudflare/
 .wrangler/

@@ -1,0 +1,212 @@
+{
+  "id": 40,
+  "slug": "story-040",
+  "story": 40,
+  "volume": "Vol 3: Poetry & Prophets",
+  "term": null,
+  "week": null,
+  "defaultDate": "2027-12-19",
+  "title": "The Beginning of Wisdom",
+  "passage": "Proverbs 1",
+  "bibleGatewayUrl": "https://www.biblegateway.com/passage/?search=Proverbs%201&version=ESV",
+  "youtubeId": "9g6IX4awFLc",
+  "artwork": {
+    "card": "/assets/artwork/tbs-image-040.webp",
+    "banner": "/assets/artwork/header-background-image-040.webp",
+    "printablesPreview": "/assets/artwork/printables-image-040.webp"
+  },
+  "videoLoop": "/media/videos/story-040.mp4",
+  "read": {
+    "esvHtml": "<h3 id=\"p20001001_01-1\">The Beginning of Knowledge</h3><p id=\"p20001001_05-1\" class=\"starts-chapter\"><b class=\"chapter-num\" id=\"v20001001-1\">1&nbsp;</b>The proverbs of Solomon, son of David, king of Israel:</p><p class=\"block-indent\"><span class=\"begin-line-group\"></span><span id=\"p20001002_05-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001002-1\">2&nbsp;</b>&nbsp;&nbsp;To know wisdom and instruction,</span><br><span id=\"p20001002_05-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;to understand words of insight,</span><br><span id=\"p20001003_05-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001003-1\">3&nbsp;</b>&nbsp;&nbsp;to receive instruction in wise dealing,</span><br><span id=\"p20001003_05-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;in righteousness, justice, and equity;</span><br><span id=\"p20001004_05-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001004-1\">4&nbsp;</b>&nbsp;&nbsp;to give prudence to the simple,</span><br><span id=\"p20001004_05-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;knowledge and discretion to the youth—</span><br><span id=\"p20001005_05-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001005-1\">5&nbsp;</b>&nbsp;&nbsp;Let the wise hear and increase in learning,</span><br><span id=\"p20001005_05-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and the one who understands obtain guidance,</span><br><span id=\"p20001006_05-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001006-1\">6&nbsp;</b>&nbsp;&nbsp;to understand a proverb and a saying,</span><br><span id=\"p20001006_05-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;the words of the wise and their riddles.</span><br><span class=\"end-line-group\"></span><span class=\"begin-line-group\"></span><span id=\"p20001007_05-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001007-1\">7&nbsp;</b>&nbsp;&nbsp;The fear of the LORD is the beginning of knowledge;</span><br><span id=\"p20001007_05-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;fools despise wisdom and instruction.</span><br><span class=\"end-line-group\"></span></p><h3 id=\"p20001007_05-1\">The Enticement of Sinners</h3><p class=\"block-indent\"><span class=\"begin-line-group\"></span><span id=\"p20001008_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001008-1\">8&nbsp;</b>&nbsp;&nbsp;Hear, my son, your father’s instruction,</span><br><span id=\"p20001008_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and forsake not your mother’s teaching,</span><br><span id=\"p20001009_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001009-1\">9&nbsp;</b>&nbsp;&nbsp;for they are a graceful garland for your head</span><br><span id=\"p20001009_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and pendants for your neck.</span><br><span id=\"p20001010_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001010-1\">10&nbsp;</b>&nbsp;&nbsp;My son, if sinners entice you,</span><br><span id=\"p20001010_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;do not consent.</span><br><span id=\"p20001011_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001011-1\">11&nbsp;</b>&nbsp;&nbsp;If they say, “Come with us, let us lie in wait for blood;</span><br><span id=\"p20001011_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;let us ambush the innocent without reason;</span><br><span id=\"p20001012_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001012-1\">12&nbsp;</b>&nbsp;&nbsp;like Sheol let us swallow them alive,</span><br><span id=\"p20001012_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and whole, like those who go down to the pit;</span><br><span id=\"p20001013_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001013-1\">13&nbsp;</b>&nbsp;&nbsp;we shall find all precious goods,</span><br><span id=\"p20001013_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;we shall fill our houses with plunder;</span><br><span id=\"p20001014_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001014-1\">14&nbsp;</b>&nbsp;&nbsp;throw in your lot among us;</span><br><span id=\"p20001014_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;we will all have one purse”—</span><br><span id=\"p20001015_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001015-1\">15&nbsp;</b>&nbsp;&nbsp;my son, do not walk in the way with them;</span><br><span id=\"p20001015_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;hold back your foot from their paths,</span><br><span id=\"p20001016_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001016-1\">16&nbsp;</b>&nbsp;&nbsp;for their feet run to evil,</span><br><span id=\"p20001016_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and they make haste to shed blood.</span><br><span id=\"p20001017_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001017-1\">17&nbsp;</b>&nbsp;&nbsp;For in vain is a net spread</span><br><span id=\"p20001017_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;in the sight of any bird,</span><br><span id=\"p20001018_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001018-1\">18&nbsp;</b>&nbsp;&nbsp;but these men lie in wait for their own blood;</span><br><span id=\"p20001018_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;they set an ambush for their own lives.</span><br><span id=\"p20001019_09-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001019-1\">19&nbsp;</b>&nbsp;&nbsp;Such are the ways of everyone who is greedy for unjust gain;</span><br><span id=\"p20001019_09-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;it takes away the life of its possessors.</span><br><span class=\"end-line-group\"></span></p><h3 id=\"p20001019_09-1\">The Call of Wisdom</h3><p class=\"block-indent\"><span class=\"begin-line-group\"></span><span id=\"p20001020_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001020-1\">20&nbsp;</b>&nbsp;&nbsp;Wisdom cries aloud in the street,</span><br><span id=\"p20001020_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;in the markets she raises her voice;</span><br><span id=\"p20001021_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001021-1\">21&nbsp;</b>&nbsp;&nbsp;at the head of the noisy streets she cries out;</span><br><span id=\"p20001021_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;at the entrance of the city gates she speaks:</span><br><span id=\"p20001022_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001022-1\">22&nbsp;</b>&nbsp;&nbsp;“How long, O simple ones, will you love being simple?</span><br><span id=\"p20001022_13-1\" class=\"line\">&nbsp;&nbsp;How long will scoffers delight in their scoffing</span><br><span id=\"p20001022_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and fools hate knowledge?</span><br><span id=\"p20001023_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001023-1\">23&nbsp;</b>&nbsp;&nbsp;If you turn at my reproof,<sup class=\"footnote\"><a class=\"fn\" href=\"#f1-1\" id=\"fb1-1\">1</a></sup></span><br><span id=\"p20001023_13-1\" class=\"line\">&nbsp;&nbsp;behold, I will pour out my spirit to you;</span><br><span id=\"p20001023_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;I will make my words known to you.</span><br><span id=\"p20001024_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001024-1\">24&nbsp;</b>&nbsp;&nbsp;Because I have called and you refused to listen,</span><br><span id=\"p20001024_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;have stretched out my hand and no one has heeded,</span><br><span id=\"p20001025_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001025-1\">25&nbsp;</b>&nbsp;&nbsp;because you have ignored all my counsel</span><br><span id=\"p20001025_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and would have none of my reproof,</span><br><span id=\"p20001026_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001026-1\">26&nbsp;</b>&nbsp;&nbsp;I also will laugh at your calamity;</span><br><span id=\"p20001026_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;I will mock when terror strikes you,</span><br><span id=\"p20001027_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001027-1\">27&nbsp;</b>&nbsp;&nbsp;when terror strikes you like a storm</span><br><span id=\"p20001027_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and your calamity comes like a whirlwind,</span><br><span id=\"p20001027_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;when distress and anguish come upon you.</span><br><span id=\"p20001028_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001028-1\">28&nbsp;</b>&nbsp;&nbsp;Then they will call upon me, but I will not answer;</span><br><span id=\"p20001028_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;they will seek me diligently but will not find me.</span><br><span id=\"p20001029_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001029-1\">29&nbsp;</b>&nbsp;&nbsp;Because they hated knowledge</span><br><span id=\"p20001029_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and did not choose the fear of the LORD,</span><br><span id=\"p20001030_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001030-1\">30&nbsp;</b>&nbsp;&nbsp;would have none of my counsel</span><br><span id=\"p20001030_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and despised all my reproof,</span><br><span id=\"p20001031_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001031-1\">31&nbsp;</b>&nbsp;&nbsp;therefore they shall eat the fruit of their way,</span><br><span id=\"p20001031_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and have their fill of their own devices.</span><br><span id=\"p20001032_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001032-1\">32&nbsp;</b>&nbsp;&nbsp;For the simple are killed by their turning away,</span><br><span id=\"p20001032_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and the complacency of fools destroys them;</span><br><span id=\"p20001033_13-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v20001033-1\">33&nbsp;</b>&nbsp;&nbsp;but whoever listens to me will dwell secure</span><br><span id=\"p20001033_13-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and will be at ease, without dread of disaster.”</span><br></p><span class=\"end-line-group\"></span><div class=\"footnotes extra_text\"><h3>Footnotes</h3><p><span class=\"footnote\"><a href=\"#fb1-1\" id=\"f1-1\">[1]</a></span> <span class=\"footnote-ref\">1:23</span> <note class=\"alternative\">Or <i>Will you turn away at my reproof?</i></note></p></div>",
+    "bibleAudio": null,
+    "storybookHtml": "<p>There are a lot of smart people in the world. People who know how to build stuff, bake stuff, and blow stuff up (sometimes on purpose). Almost anyone today can learn new things just by ordering a book, going to the library, or looking on the internet. We know more things than ever before.</p><p>But wisdom is something different.</p><p>Oh, it helps to know lots of things, but you can get straight As in school and still be foolish. Wisdom is about understanding how the world works and how God wants us to live in the world.</p><p>The Bible has a lot to say about wisdom, because the God who wants to redeem us also wants to remake us. And God knows that all by ourselves we are likely to make bad decisions, especially when we are young. So he gives us parents and teachers and pastors to help us. And best of all, he gives us his word.</p><p>There is a whole book in the Bible about wisdom. It’s called Proverbs, and it tells us at the very beginning of the book about the very beginning of knowledge: “The fear of the <span class=\"small-caps\">Lord</span> is the beginning of knowledge.” Later, Proverbs says the same thing about the beginning of wisdom.</p><p>It’s easy to be scared—scared of the dark, scared of getting sick, scared of runaway unicorns eating all your ice cream. Okay, maybe that’s not your biggest fear, but there are lots of fears out there. The fear of God is the only thing that makes us wise.</p><p>God doesn’t want us to be afraid of him (or of mischievous unicorns). That’s not what “the fear of the Lord” means. It means that we adore God and love God and stand amazed by God so much that we know we can trust him, and we hate to displease him.</p><p>If you were hiking in the mountains and feared the edge of a cliff, you wouldn’t hide out in a cave and cry yourself to sleep. You would keep walking. But you would be careful, you would pay attention to the map, you would not climb the guardrails. That’s a good kind of fear. It keeps us safe and keeps us on the right path.</p><p>Just like the fear of the Lord. When we fear God more than we fear people, we learn that God always wants what is best for us. That’s the way of wisdom. That’s the way of Jesus. And that’s the way for us.</p>",
+    "storybookAudio": null
+  },
+  "teach": {
+    "bigPicture": {
+      "meta": "At the beginning of your lesson, build anticipation by introducing the setting and the significance of what is about to happen in this week's story. {5 minutes}",
+      "html": "<p>The Bible, the Biggest Story, has lots of great stories and lots of great songs. It also has something called proverbs. A proverb is a short memorable truth. There are lots of proverbs scattered throughout the Bible: “He who loves money will not be satisfied with money” (Eccles. 5:10); “Draw near to God, and he will draw near to you” (James 4:8); “Your sin will find you out” (Num. 32:23). Jesus spoke in proverbs too. For example, he said, “No one can serve two masters. .&nbsp;.&nbsp;. You cannot serve God and money” (Matt. 6:24). In the Old Testament, there is a whole book that has almost one thousand proverbs. It’s called the book of Proverbs. Original name, isn’t it? God gave us the book of Proverbs to help us understand how to live a good and godly life. When we read through Proverbs, we can pray that God would give us his wisdom. The Bible tells us, “If any of you lacks wisdom, let him ask God .&nbsp;.&nbsp;. and it will be given him” (James 1:5). And this book of Proverbs tells us the most important secret to becoming wise. Any guess what it is? Let’s listen and find out!</p>"
+    },
+    "teachTheStory": {
+      "meta": "Teach your students what this story tells us about God and about us. {5 minutes}",
+      "html": "<p>Who is the smartest person you know? Maybe she can figure out every math problem and always gets straight <em>A</em>s. Do you know someone who can fix just about everything? Maybe he repairs a broken fan in the morning, unclogs a sink in the afternoon, and builds a treehouse before the sun sets. Wisdom is something more than knowing a lot of information or figuring out how to make things work. Wisdom is understanding how the world works and how God wants us to live in it. The opposite of wisdom is foolishness. Left to ourselves, we wouldn’t live wisely. We would just do whatever we wanted to do! How foolish. But God is gracious. He gives us parents and pastors and teachers to teach us his wisdom. And he gives us a book to teach us how we ought to live.</p><p>That book is Proverbs! There are thirty-one chapters in Proverbs. Read a chapter a day to keep foolishness away! Proverbs teaches us that it is wise to listen to our parents, make the right friends, work hard, be honest and generous, and speak kindly to others. But Proverbs doesn’t just tell us some wise ways to live. It also tells us the secret to being wise. It says, “The fear of the <span class=\"small-caps\">Lord</span> is the beginning of wisdom” (Prov. 9:10). Fear of the Lord? Wait a minute, we get wisdom by being afraid of God? Afraid like we would be if we were alone in a dark room or if a pit bull were charging us? No, that’s not what the fear of God means.</p><p>To fear God means that we understand how powerful God is—more powerful and amazing than anything in the world. Remember, he spoke the whole world into existence. That’s power! He is the King and he rules everything. So we should never think “Who cares?” about what God says. We should fear him. We should obey him. We should trust him. It is a good fear, the kind of fear that keeps us wise—since we are looking to our wise God.</p>"
+    },
+    "bigTruth": {
+      "meta": "The main takeaway for your kids this week is …",
+      "text": "Fearing God makes us wise."
+    },
+    "gospelConnection": {
+      "meta": "Show how the story points to Jesus and his rescue mission as the snake crusher. {5 minutes}",
+      "html": "<p>Proverbs and Job are part of the Wisdom Books of the Bible. In Job this question is asked: “Where shall wisdom be found?” (Job 28:12, 20). The answer is in God and his word, and the way that we get this wisdom is through fearing God. “The fear of the Lord, that is wisdom” (Job 28:28). Sounds like Proverbs, huh?</p><p>We also find wisdom in Jesus. The Bible tells us in Jesus “are hidden all the treasures of wisdom and knowledge” (Col. 2:3). Do you ever think of wisdom as a treasure? Something you would hunt for? Well, it is! And Jesus is where we can find it. If you want to become wise, go to Jesus. That means read the Bible. Talk to him through prayer. Ask him to help you live wisely. And the wisest thing of all? Put all your faith in Jesus and what he has done for you on the cross. The Bible calls Jesus’s death on the cross “the wisdom of God” (1&nbsp;Cor. 1:24). So where can wisdom be found? God’s word. Jesus. The cross.</p>"
+    }
+  },
+  "engage": {
+    "discussion": {
+      "meta": "Discuss the story in small groups using the following questions. {10–15 minutes}",
+      "questions": [
+        {
+          "question": "How would you explain wisdom to a friend? Is it just knowing a lot of stuff? Why would someone want to be wise instead of foolish? Why does God want us to be wise?",
+          "takeaway": "Wisdom is understanding how the world works and how God wants us to live in it."
+        },
+        {
+          "question": "Are we born wise? How do we become wise? What is the beginning of wisdom? What does it mean to fear God?",
+          "takeaway": "The fear of the Lord is the beginning of wisdom."
+        },
+        {
+          "question": "What are some things that you treasure? Why would the Bible call wisdom a treasure?",
+          "takeaway": "Wisdom is a treasure."
+        },
+        {
+          "question": "Where can wisdom be found? Who is the wisest person? How do we grow in wisdom?",
+          "takeaway": "Wisdom is found in God’s word, in Jesus, and on the cross."
+        }
+      ]
+    },
+    "memoryVerse": {
+      "meta": "Recite the Memory Verse with your class. Practice memorizing it together. {5–10 minutes}",
+      "text": "The fear of the Lord is the beginning of knowledge.",
+      "reference": "Proverbs 1:7"
+    },
+    "activities": {
+      "meta": "Use the following coloring and activity sheets, or choose from the additional activity suggestions below. {10–15 minutes}",
+      "items": [
+        {
+          "ageGroup": "k2",
+          "optionNum": 1,
+          "title": "Safe in the Corner",
+          "supplies": "soft balls, masking tape",
+          "beforeClass": "Gather supplies. Use masking tape to make a square in each corner of the room.",
+          "instructionsHtml": "<p>Explain to children that each of the four taped squares is a safe zone. Choose two children (three if it is a large group) to be “It” and give them each a ball. Have the other players stand in the corner of their choice. When one of the throwers calls out “Safe in the Corner!” the children run from one corner to another and try not to get hit with a ball. They can go any direction (including diagonal), but they may not stay in the same corner. When the children are not in a corner, those who are “It” try to hit them with a ball. If the thrower hits a person anywhere below the head, that person is out of the game and should stand to the side. If the thrower hits them in the head, it does not count and he or she can remain in the game. Continue playing until only two (or three) children remain. Those children are the winners and can be “It” for the next game. Remind children that we are protected when we stay in the safety of God’s word and his wisdom.</p>",
+          "instructionsText": "Explain to children that each of the four taped squares is a safe zone. Choose two children (three if it is a large group) to be “It” and give them each a ball. Have the other players stand in the corner of their choice. When one of the throwers calls out “Safe in the Corner!” the children run from one corner to another and try not to get hit with a ball. They can go any direction (including diagonal), but they may not stay in the same corner. When the children are not in a corner, those who are “It” try to hit them with a ball. If the thrower hits a person anywhere below the head, that person is out of the game and should stand to the side. If the thrower hits them in the head, it does not count and he or she can remain in the game. Continue playing until only two (or three) children remain. Those children are the winners and can be “It” for the next game. Remind children that we are protected when we stay in the safety of God’s word and his wisdom.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "k2",
+          "optionNum": 2,
+          "title": "Pass the Present Relay",
+          "supplies": "two Bibles, different types of paper/coverings (newspaper, wrapping paper, tissue paper, plastic wrap, aluminum foil, etc.), tape, four gloves",
+          "beforeClass": "Gather supplies. Wrap two Bibles in an equal number of layers of different types of paper or covering (at least one layer per child on a team).",
+          "instructionsHtml": "<p>Divide the children into two teams and have each team sit around a table. Give each team two gloves. The relay starts when the teacher says “Go!” The first child puts on the gloves and unwraps one layer of the present. Then she takes off the gloves and hands them and the present to the person next to her, who unwraps the next layer. The first team to completely unwrap the Bible wins. Remind children that the Bible is an incredible gift from God because it contains wisdom and truth.</p>",
+          "instructionsText": "Divide the children into two teams and have each team sit around a table. Give each team two gloves. The relay starts when the teacher says “Go!” The first child puts on the gloves and unwraps one layer of the present. Then she takes off the gloves and hands them and the present to the person next to her, who unwraps the next layer. The first team to completely unwrap the Bible wins. Remind children that the Bible is an incredible gift from God because it contains wisdom and truth.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 1,
+          "title": "Protect the Ping-Pong Ball",
+          "supplies": "large bedsheet, ping-pong ball",
+          "beforeClass": "Gather supplies.",
+          "instructionsHtml": "<p>Divide children into four teams. Have each team hold one side of a large bedsheet. The teacher drops a ping-pong ball in the middle of the sheet. Have each team keep the ball from falling off their side of the sheet while trying to get the ball to fall off the other teams’ sides. If the ball falls off a team’s side, that team gets a point. The team with the lowest number of points after a predetermined amount of time wins. Remind children that God’s word is like a guardrail that keeps us safe and on the right path.</p>",
+          "instructionsText": "Divide children into four teams. Have each team hold one side of a large bedsheet. The teacher drops a ping-pong ball in the middle of the sheet. Have each team keep the ball from falling off their side of the sheet while trying to get the ball to fall off the other teams’ sides. If the ball falls off a team’s side, that team gets a point. The team with the lowest number of points after a predetermined amount of time wins. Remind children that God’s word is like a guardrail that keeps us safe and on the right path.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 2,
+          "title": "Pass the Present Relay",
+          "supplies": "two Bibles, different types of paper/coverings (newspaper, wrapping paper, tissue paper, plastic wrap, aluminum foil, etc.), tape, four gloves",
+          "beforeClass": "Gather supplies. Wrap two Bibles in an equal number of layers of different types of paper or covering (at least one layer per child on a team).",
+          "instructionsHtml": "<p>Divide the children into two teams and have each team sit around a table. Give each team two gloves. The relay starts when the teacher says “Go!” The first child puts on the gloves and unwraps one layer of the present. Then she takes off the gloves and hands them and the present to the person next to her, who unwraps the next layer. The first team to completely unwrap the Bible wins. Remind children that the Bible is an incredible gift from God because it contains wisdom and truth.</p>",
+          "instructionsText": "Divide the children into two teams and have each team sit around a table. Give each team two gloves. The relay starts when the teacher says “Go!” The first child puts on the gloves and unwraps one layer of the present. Then she takes off the gloves and hands them and the present to the person next to her, who unwraps the next layer. The first team to completely unwrap the Bible wins. Remind children that the Bible is an incredible gift from God because it contains wisdom and truth.",
+          "previewImage": null,
+          "templatePdf": null
+        }
+      ]
+    },
+    "crafts": {
+      "meta": "Choose from the following craft suggestions depending on time, age ranges, and group size. {10–15 minutes}",
+      "items": [
+        {
+          "ageGroup": "k2",
+          "optionNum": 1,
+          "title": "Wisdom Protection Umbrella",
+          "supplies": "white basket coffee filters, markers, spray bottle with water, pipe cleaners",
+          "beforeClass": "Gather supplies. Fill spray bottles with water. Make a sample craft.",
+          "instructionsHtml": "<p>Give each child a white basket coffee filter and pipe cleaner. Set markers and spray bottles on the tables. Have children color the coffee filters with markers. Have children lightly spray the filter with water so the colors bleed into each other. Help children insert a pipe cleaner through the center of the filter and bend the tip so it doesn’t fall out. Make a hook at the bottom so it resembles an umbrella. Remind children that God’s gift of wisdom is like an umbrella of protection for us.</p>",
+          "instructionsText": "Give each child a white basket coffee filter and pipe cleaner. Set markers and spray bottles on the tables. Have children color the coffee filters with markers. Have children lightly spray the filter with water so the colors bleed into each other. Help children insert a pipe cleaner through the center of the filter and bend the tip so it doesn’t fall out. Make a hook at the bottom so it resembles an umbrella. Remind children that God’s gift of wisdom is like an umbrella of protection for us.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "k2",
+          "optionNum": 2,
+          "title": "Thinking Cap Crown",
+          "supplies": "paper, stapler, staples, glue sticks, tape, pipe cleaners (five per child)",
+          "beforeClass": "Gather supplies. Cut construction paper lengthwise into 2-inch-wide strips and staple two strips together to make one long strip (one per child). Print paper with the Big Truth or Memory Verse so that it will fit on the 2-inch strip (cut them out, one per child). Make a sample craft.",
+          "instructionsHtml": "<p>Give each child the Big Truth strip, one long strip of construction paper, and five pipe cleaners. Place glue and tape on each table. Have the children glue the Big Truth to the middle of their strip. Have the children bend five pipe cleaners into different shapes and designs to represent thoughts/ideas. Then have them attach the pipe cleaners to the “crown” using tape. Help them staple the strip into a crown so that it fits their head. Explain that sometimes people say, “Put on your thinking cap.” Remind children to think wisely by fearing God.</p>",
+          "instructionsText": "Give each child the Big Truth strip, one long strip of construction paper, and five pipe cleaners. Place glue and tape on each table. Have the children glue the Big Truth to the middle of their strip. Have the children bend five pipe cleaners into different shapes and designs to represent thoughts/ideas. Then have them attach the pipe cleaners to the “crown” using tape. Help them staple the strip into a crown so that it fits their head. Explain that sometimes people say, “Put on your thinking cap.” Remind children to think wisely by fearing God.",
+          "previewImage": "/assets/artwork/Story040_Template_C2_Thinking_Cap_Crown.webp",
+          "templatePdf": "/media/printables/templates/story-040/Story040_Template_C2_Thinking_Cap_Crown.pdf"
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 1,
+          "title": "Wisdom Cuff",
+          "supplies": "empty toilet paper or paper towel rolls, scissors, markers, yarn, sequins, jewels, glue sticks",
+          "beforeClass": "Gather supplies. Cut the paper towel or toilet paper roll 2 to 3 inches thick. Then make vertical cuts on the roll so it will fit a child’s wrist. Make a sample craft.",
+          "instructionsHtml": "<p>Give each child a paper cuff. Set decorating supplies and glue on the tables. Have them write “Fear God” on the cuffs, then decorate them with yarn, markers, sequins, and jewels. Remind children that Proverbs tells us the fear of God is the beginning of knowledge.</p>",
+          "instructionsText": "Give each child a paper cuff. Set decorating supplies and glue on the tables. Have them write “Fear God” on the cuffs, then decorate them with yarn, markers, sequins, and jewels. Remind children that Proverbs tells us the fear of God is the beginning of knowledge.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 2,
+          "title": "Thinking Cap Crown",
+          "supplies": "paper, stapler, staples, glue sticks, tape, pipe cleaners (five per child)",
+          "beforeClass": "Gather supplies. Cut construction paper lengthwise into 2-inch-wide strips and staple two strips together to make one long strip (one per child). Print paper with the Big Truth or Memory Verse so that it will fit on the 2-inch strip (cut them out, one per child). Make a sample craft.",
+          "instructionsHtml": "<p>Give each child the Big Truth strip, one long strip of construction paper, and five pipe cleaners. Place glue and tape on each table. Have the children glue the Big Truth to the middle of their strip. Have the children bend five pipe cleaners into different shapes and designs to represent thoughts/ideas. Then have them attach the pipe cleaners to the “crown” using tape. Help them staple the strip into a crown so that it fits their head. Explain that sometimes people say, “Put on your thinking cap.” Remind children to think wisely by fearing God.</p>",
+          "instructionsText": "Give each child the Big Truth strip, one long strip of construction paper, and five pipe cleaners. Place glue and tape on each table. Have the children glue the Big Truth to the middle of their strip. Have the children bend five pipe cleaners into different shapes and designs to represent thoughts/ideas. Then have them attach the pipe cleaners to the “crown” using tape. Help them staple the strip into a crown so that it fits their head. Explain that sometimes people say, “Put on your thinking cap.” Remind children to think wisely by fearing God.",
+          "previewImage": "/assets/artwork/Story040_Template_C4_Thinking_Cap_Crown.webp",
+          "templatePdf": "/media/printables/templates/story-040/Story040_Template_C4_Thinking_Cap_Crown.pdf"
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "label": "Activity Page",
+      "path": "/media/printables/poetry-prophets/story-40/Activity_Page_Story040.pdf",
+      "age": "36"
+    },
+    {
+      "label": "Coloring Page",
+      "path": "/media/printables/poetry-prophets/story-40/Coloring_Page_Story040.pdf",
+      "age": "k2"
+    },
+    {
+      "label": "K–2 Craft: Thinking Cap Crown",
+      "path": "/media/printables/poetry-prophets/story-40/Template_C2_Thinking_Cap_Crown_Story040.pdf",
+      "age": "k2"
+    }
+  ],
+  "extras": [
+    {
+      "label": "Big Truth Square",
+      "path": "/media/printables/poetry-prophets/story-40/Big_Truth_Square_Story040.pdf"
+    },
+    {
+      "label": "Classroom Sign",
+      "path": "/media/printables/poetry-prophets/story-40/Classroom_Sign_Story040.pdf"
+    },
+    {
+      "label": "Verse Square",
+      "path": "/media/printables/poetry-prophets/story-40/Verse_Square_Story040.pdf"
+    }
+  ],
+  "parentFiles": [
+    {
+      "label": "Activity Page",
+      "path": "/media/printables/poetry-prophets/story-40/Activity_Page_Story040.pdf",
+      "age": "36"
+    },
+    {
+      "label": "Coloring Page",
+      "path": "/media/printables/poetry-prophets/story-40/Coloring_Page_Story040.pdf",
+      "age": "k2"
+    }
+  ]
+}

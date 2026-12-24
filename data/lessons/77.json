@@ -1,0 +1,216 @@
+{
+  "id": 77,
+  "slug": "story-077",
+  "story": 77,
+  "volume": "Vol 4: Gospels",
+  "term": null,
+  "week": null,
+  "defaultDate": "2028-09-03",
+  "title": "The King Comes",
+  "passage": "Luke 19",
+  "bibleGatewayUrl": "https://www.biblegateway.com/passage/?search=Luke%2019&version=ESV",
+  "youtubeId": "zmeY4c_zocA",
+  "artwork": {
+    "card": "/assets/artwork/tbs-image-077.webp",
+    "banner": "/assets/artwork/header-background-image-077.webp",
+    "printablesPreview": "/assets/artwork/printables-image-077.webp"
+  },
+  "videoLoop": "/media/videos/story-077.mp4",
+  "read": {
+    "esvHtml": "<h3 id=\"p42019001_01-1\">Jesus and Zacchaeus</h3><p id=\"p42019001_04-1\" class=\"starts-chapter\"><b class=\"chapter-num\" id=\"v42019001-1\">19&nbsp;</b>He entered Jericho and was passing through. <b class=\"verse-num\" id=\"v42019002-1\">2&nbsp;</b>And behold, there was a man named Zacchaeus. He was a chief tax collector and was rich. <b class=\"verse-num\" id=\"v42019003-1\">3&nbsp;</b>And he was seeking to see who Jesus was, but on account of the crowd he could not, because he was small in stature. <b class=\"verse-num\" id=\"v42019004-1\">4&nbsp;</b>So he ran on ahead and climbed up into a sycamore tree to see him, for he was about to pass that way. <b class=\"verse-num\" id=\"v42019005-1\">5&nbsp;</b>And when Jesus came to the place, he looked up and said to him, <span class=\"woc\">“Zacchaeus, hurry and come down, for I must stay at your house today.”</span> <b class=\"verse-num\" id=\"v42019006-1\">6&nbsp;</b>So he hurried and came down and received him joyfully. <b class=\"verse-num\" id=\"v42019007-1\">7&nbsp;</b>And when they saw it, they all grumbled, “He has gone in to be the guest of a man who is a sinner.” <b class=\"verse-num\" id=\"v42019008-1\">8&nbsp;</b>And Zacchaeus stood and said to the Lord, “Behold, Lord, the half of my goods I give to the poor. And if I have defrauded anyone of anything, I restore it fourfold.” <b class=\"verse-num\" id=\"v42019009-1\">9&nbsp;</b>And Jesus said to him, <span class=\"woc\">“Today salvation has come to this house, since he also is a son of Abraham.</span> <b class=\"verse-num woc\" id=\"v42019010-1\">10&nbsp;</b><span class=\"woc\">For the Son of Man came to seek and to save the lost.”</span></p><h3 id=\"p42019010_04-1\">The Parable of the Ten Minas</h3><p id=\"p42019010_10-1\"><b class=\"verse-num\" id=\"v42019011-1\">11&nbsp;</b>As they heard these things, he proceeded to tell a parable, because he was near to Jerusalem, and because they supposed that the kingdom of God was to appear immediately. <b class=\"verse-num\" id=\"v42019012-1\">12&nbsp;</b>He said therefore, <span class=\"woc\">“A nobleman went into a far country to receive for himself a kingdom and then return.</span> <b class=\"verse-num woc\" id=\"v42019013-1\">13&nbsp;</b><span class=\"woc\">Calling ten of his servants,<sup class=\"footnote\"><a class=\"fn\" href=\"#f1-1\" id=\"fb1-1\">1</a></sup> he gave them ten minas,<sup class=\"footnote\"><a class=\"fn\" href=\"#f2-1\" id=\"fb2-1\">2</a></sup> and said to them, ‘Engage in business until I come.’</span> <b class=\"verse-num woc\" id=\"v42019014-1\">14&nbsp;</b><span class=\"woc\">But his citizens hated him and sent a delegation after him, saying, ‘We do not want this man to reign over us.’</span> <b class=\"verse-num woc\" id=\"v42019015-1\">15&nbsp;</b><span class=\"woc\">When he returned, having received the kingdom, he ordered these servants to whom he had given the money to be called to him, that he might know what they had gained by doing business.</span> <b class=\"verse-num woc\" id=\"v42019016-1\">16&nbsp;</b><span class=\"woc\">The first came before him, saying, ‘Lord, your mina has made ten minas more.’</span> <b class=\"verse-num woc\" id=\"v42019017-1\">17&nbsp;</b><span class=\"woc\">And he said to him, ‘Well done, good servant!<sup class=\"footnote\"><a class=\"fn\" href=\"#f3-1\" id=\"fb3-1\">3</a></sup> Because you have been faithful in a very little, you shall have authority over ten cities.’</span> <b class=\"verse-num woc\" id=\"v42019018-1\">18&nbsp;</b><span class=\"woc\">And the second came, saying, ‘Lord, your mina has made five minas.’</span> <b class=\"verse-num woc\" id=\"v42019019-1\">19&nbsp;</b><span class=\"woc\">And he said to him, ‘And you are to be over five cities.’</span> <b class=\"verse-num woc\" id=\"v42019020-1\">20&nbsp;</b><span class=\"woc\">Then another came, saying, ‘Lord, here is your mina, which I kept laid away in a handkerchief;</span> <b class=\"verse-num woc\" id=\"v42019021-1\">21&nbsp;</b><span class=\"woc\">for I was afraid of you, because you are a severe man. You take what you did not deposit, and reap what you did not sow.’</span> <b class=\"verse-num woc\" id=\"v42019022-1\">22&nbsp;</b><span class=\"woc\">He said to him, ‘I will condemn you with your own words, you wicked servant! You knew that I was a severe man, taking what I did not deposit and reaping what I did not sow?</span> <b class=\"verse-num woc\" id=\"v42019023-1\">23&nbsp;</b><span class=\"woc\">Why then did you not put my money in the bank, and at my coming I might have collected it with interest?’</span> <b class=\"verse-num woc\" id=\"v42019024-1\">24&nbsp;</b><span class=\"woc\">And he said to those who stood by, ‘Take the mina from him, and give it to the one who has the ten minas.’</span> <b class=\"verse-num woc\" id=\"v42019025-1\">25&nbsp;</b><span class=\"woc\">And they said to him, ‘Lord, he has ten minas!’</span> <b class=\"verse-num woc\" id=\"v42019026-1\">26&nbsp;</b><span class=\"woc\">‘I tell you that to everyone who has, more will be given, but from the one who has not, even what he has will be taken away.</span> <b class=\"verse-num woc\" id=\"v42019027-1\">27&nbsp;</b><span class=\"woc\">But as for these enemies of mine, who did not want me to reign over them, bring them here and slaughter them before me.’”</span></p><h3 id=\"p42019027_10-1\">The Triumphal Entry</h3><p id=\"p42019027_13-1\"><b class=\"verse-num\" id=\"v42019028-1\">28&nbsp;</b>And when he had said these things, he went on ahead, going up to Jerusalem. <b class=\"verse-num\" id=\"v42019029-1\">29&nbsp;</b>When he drew near to Bethphage and Bethany, at the mount that is called Olivet, he sent two of the disciples, <b class=\"verse-num\" id=\"v42019030-1\">30&nbsp;</b>saying, <span class=\"woc\">“Go into the village in front of you, where on entering you will find a colt tied, on which no one has ever yet sat. Untie it and bring it here.</span> <b class=\"verse-num woc\" id=\"v42019031-1\">31&nbsp;</b><span class=\"woc\">If anyone asks you, ‘Why are you untying it?’ you shall say this: ‘The Lord has need of it.’”</span> <b class=\"verse-num\" id=\"v42019032-1\">32&nbsp;</b>So those who were sent went away and found it just as he had told them. <b class=\"verse-num\" id=\"v42019033-1\">33&nbsp;</b>And as they were untying the colt, its owners said to them, “Why are you untying the colt?” <b class=\"verse-num\" id=\"v42019034-1\">34&nbsp;</b>And they said, “The Lord has need of it.” <b class=\"verse-num\" id=\"v42019035-1\">35&nbsp;</b>And they brought it to Jesus, and throwing their cloaks on the colt, they set Jesus on it. <b class=\"verse-num\" id=\"v42019036-1\">36&nbsp;</b>And as he rode along, they spread their cloaks on the road. <b class=\"verse-num\" id=\"v42019037-1\">37&nbsp;</b>As he was drawing near—already on the way down the Mount of Olives—the whole multitude of his disciples began to rejoice and praise God with a loud voice for all the mighty works that they had seen, <b class=\"verse-num\" id=\"v42019038-1\">38&nbsp;</b>saying, “Blessed is the King who comes in the name of the Lord! Peace in heaven and glory in the highest!” <b class=\"verse-num\" id=\"v42019039-1\">39&nbsp;</b>And some of the Pharisees in the crowd said to him, “Teacher, rebuke your disciples.” <b class=\"verse-num\" id=\"v42019040-1\">40&nbsp;</b>He answered, <span class=\"woc\">“I tell you, if these were silent, the very stones would cry out.”</span></p><h3 id=\"p42019040_13-1\">Jesus Weeps over Jerusalem</h3><p id=\"p42019040_17-1\"><b class=\"verse-num\" id=\"v42019041-1\">41&nbsp;</b>And when he drew near and saw the city, he wept over it, <b class=\"verse-num\" id=\"v42019042-1\">42&nbsp;</b>saying, <span class=\"woc\">“Would that you, even you, had known on this day the things that make for peace! But now they are hidden from your eyes.</span> <b class=\"verse-num woc\" id=\"v42019043-1\">43&nbsp;</b><span class=\"woc\">For the days will come upon you, when your enemies will set up a barricade around you and surround you and hem you in on every side</span> <b class=\"verse-num woc\" id=\"v42019044-1\">44&nbsp;</b><span class=\"woc\">and tear you down to the ground, you and your children within you. And they will not leave one stone upon another in you, because you did not know the time of your visitation.”</span></p><h3 id=\"p42019044_17-1\">Jesus Cleanses the Temple</h3><p id=\"p42019044_21-1\"><b class=\"verse-num\" id=\"v42019045-1\">45&nbsp;</b>And he entered the temple and began to drive out those who sold, <b class=\"verse-num\" id=\"v42019046-1\">46&nbsp;</b>saying to them, <span class=\"woc\">“It is written, ‘My house shall be a house of prayer,’ but you have made it a den of robbers.”</span></p><p id=\"p42019046_21-1\"><b class=\"verse-num\" id=\"v42019047-1\">47&nbsp;</b>And he was teaching daily in the temple. The chief priests and the scribes and the principal men of the people were seeking to destroy him, <b class=\"verse-num\" id=\"v42019048-1\">48&nbsp;</b>but they did not find anything they could do, for all the people were hanging on his words.</p><div class=\"footnotes extra_text\"><h3>Footnotes</h3><p><span class=\"footnote\"><a href=\"#fb1-1\" id=\"f1-1\">[1]</a></span> <span class=\"footnote-ref\">19:13</span> <note class=\"translation\" sub-class=\"bondservant\">Or <i>bondservants</i>; also verse 15</note><br><span class=\"footnote\"><a href=\"#fb2-1\" id=\"f2-1\">[2]</a></span> <span class=\"footnote-ref\">19:13</span> <note class=\"background\" sub-class=\"measurement\">A <i class=\"catch-word-plural\">mina</i> was about three months’ wages for a laborer</note><br><span class=\"footnote\"><a href=\"#fb3-1\" id=\"f3-1\">[3]</a></span> <span class=\"footnote-ref\">19:17</span> <note class=\"translation\" sub-class=\"bondservant\">Or <i>bondservant</i>; also verse 22</note></p></div>",
+    "bibleAudio": null,
+    "storybookHtml": "<p>The Biggest Story is all about Jesus—the Son of God, the Savior of the world, the Snake Crusher. And believe it or not, the story that is told is mainly about his death. Yes, there’s the Christmas story about his birth. And there are plenty of stories about his miracles and his ministry. But the biggest thing about the Biggest Story is that Jesus died—and of course, that he didn’t stay dead.</p><p>That’s why the Bible tells us nothing about Jesus the toddler, or Jesus the teenager, or Jesus the college student (okay, there wasn’t college yet), but it does tell us a lot about the last week of Jesus’s life. The last week started happy on Sunday, but for just a few hours. Then things got sad, and sadder, and sadder still, until Friday and Saturday were the saddest days in the history of the world.</p><p>Then Sunday came, and it turned out that all the very sad things were a part of God’s very amazing plan. But we’ll get to that Sunday soon enough. If you skip the sad parts of the story, the happy parts won’t seem nearly as happy as they really are.</p><p>So let’s start with the first Sunday of the last week of Jesus’s life. We call the day Palm Sunday, because the crowds lined the road with their coats and with palm branches, like a king was coming to town.</p><p>And he was! The king was Jesus, and as he rode to Jerusalem on a donkey, the disciples and the crowd of pilgrims gathered round to sing his praises. “Hosanna to the Son of David!” they shouted. “Blessed is the King who comes in the name of the Lord!”</p><p>In other words, they believed Jesus was the Messiah they had been waiting for. What a happy day.</p><p>Except it wasn’t happy for everyone. The Pharisees didn’t like all the attention Jesus was getting, and they didn’t think Jesus deserved the praise he was receiving. “Teacher,” they said to Jesus, “tell your disciples to be quiet.”</p><p>Jesus made clear he didn’t agree with the professional party poopers. “If these people were silent,” he said to the Pharisees, “the stones would start singing in their place.” You can’t shut up the whole world when its Creator comes to town.</p><p>As happy as the crowds were on Palm Sunday, by the time Jesus made it near the city, his smiles had turned to tears. He looked at the great city of Jerusalem and wept because he knew what was going to happen. The people were going to reject him. They were refusing to follow the true King. They were going to kill the one who came to save them. Jesus cried for the sad days that would come upon Jerusalem in the years ahead. That was hard.</p><p>Harder still, Jesus knew on that happy Palm Sunday that the hardest, saddest days of all would be the ones he would have to endure over the next week.</p>",
+    "storybookAudio": null
+  },
+  "teach": {
+    "bigPicture": {
+      "meta": "At the beginning of your lesson, build anticipation by introducing the setting and the significance of what is about to happen in this week's story. {5 minutes}",
+      "html": "<p>What is the name of the holiday that celebrates the birth of Jesus? How about the holiday where Jesus rose from the dead? Christmas and Easter are two of the most important days in history, and that is why we celebrate them every year, year after year. Christians around the world and throughout history have also celebrated Holy Week. Holy Week ends with Easter, but it begins with Palm Sunday, when Jesus rode into Jerusalem on a donkey and people waved palm branches to welcome him as the King. They welcomed him as King because they witnessed, or heard about, Jesus’s wonderful words and amazing miracles. He taught terrific truths, fed the hungry, cared for the poor, blessed children, healed the sick, raised the dead, gave sight to the blind, and cast out thousands of demons. No wonder people wanted to make him king! Of course, Jesus is a king. He is the King of kings. But he didn’t come on Holy Week to be made an earthly king. He came to suffer and die on Good Friday. So while the lesson for today focuses on a happy day in history—Palm Sunday—let’s remember where the week is heading.</p>"
+    },
+    "teachTheStory": {
+      "meta": "Teach your students what this story tells us about God and about us. {5 minutes}",
+      "html": "<p>If you were a great king and had lots of power, money, and servants, how would you decide to make your entrance into an important city, like London or Washington DC? Would you fly into the airport on a private jet and then take a big, bulletproof limousine through town? Back in Jesus’s day, if the Roman Emperor rode into an important town, he would ride on a strong and beautiful horse with hundreds of guards surrounding him—holding banners, shields, and swords. When Jesus decided to make his entrance into Jerusalem, he did things differently. He sent two of his disciples into a small town to borrow a young donkey, called a colt. No one had ever ridden this colt. After the disciples found the colt, they brought it to Jesus and laid their coats on it as a saddle. Then Jesus sat on it. It took days to train a colt to let a person ride it, yet Jesus immediately steadied the small creature like he steadied the big waves.</p><p>As Jesus rode up to Jerusalem, a crowd ran ahead of him to spread their coats and palm branches on the road. Some shouted, “Blessed is the King who comes in the name of the Lord! Peace in heaven and glory in the highest!” (Luke 19:38). Others yelled, “Hosanna! Blessed is he who comes in the name of the Lord! Blessed is the coming kingdom of our father David! Hosanna in the highest!” (Mark 11:9–10). “Hosanna” means “save us.” They were asking King Jesus to save them. The Pharisees didn’t like what they heard. They didn’t want to praise Jesus. They didn’t believe that Jesus was the King they were waiting for. “Tell them to stop shouting such things,” they told Jesus. But he would have none of their nonsense: “Even the stones would cry out in praise, if I silenced all the people” (see Luke 19:40). All creation should praise the Creator. All people, then and now, should cry out, “Save us, King Jesus!”</p>"
+    },
+    "bigTruth": {
+      "meta": "The main takeaway for your kids this week is …",
+      "text": "Jesus is the King of kings—but not the king God’s people expected."
+    },
+    "gospelConnection": {
+      "meta": "Show how the story points to Jesus and his rescue mission as the snake crusher. {5 minutes}",
+      "html": "<p>There was a lot to make Jesus happy on Palm Sunday. How wonderful it was that so many people praised him as King and Savior. But Jesus was also sad. He was sad to hear what the Pharisees said. It also made him sad to see Jerusalem. In fact, the Bible tells us that when he “saw the city, he wept over it” (Luke 19:41). He knew that Holy Week was going to be the hardest week. Even as the crowds that day praised him shouting, “Blessed is the King,” he knew a few days later the crowds would be shouting, “Crucify, crucify him” (23:21). He wept because his own people would reject him as King. He also wept because he knew that in a few years, after the Romans crucified him, they would destroy the city.</p><p>But is all hope lost? Of course not. We have the gospel—the good news! What is the good news? Jesus suffered and died. But then he rose from the dead. Now Jesus is crowned King and reigns in heaven. One day soon he will come again and enter earth (not just one city) in power and glory, riding on a white horse, with millions of mighty angels at his side. Then and there every knee will bow before him and confess that Jesus is <em>the </em>King.</p>"
+    }
+  },
+  "engage": {
+    "discussion": {
+      "meta": "Discuss the story in small groups using the following questions. {10–15 minutes}",
+      "questions": [
+        {
+          "question": "What are some things you remember about Jesus from the Biggest Story so far? What do you think is the most important thing about Jesus in the Biggest Story? Why do you think the Gospels spend the most time on the last week of Jesus’s life?",
+          "takeaway": "The biggest thing about the Biggest Story is that Jesus died—and didn’t stay dead."
+        },
+        {
+          "question": "Who were God’s people waiting for from King David’s line? What did they expect this king to do? Was Jesus the King they were waiting for? How was he different than they expected?",
+          "takeaway": "Jesus is the King God’s people had waited for—but not the king they expected."
+        },
+        {
+          "question": "Who was praising Jesus in our story? Who was not? What did Jesus say to the Pharisees when they tried to get Jesus to stop the people from worshiping him? Why would the stones praise Jesus?",
+          "takeaway": "If we didn’t praise Jesus, the stones would cry out in worship."
+        },
+        {
+          "question": "When Jesus came to Jerusalem, did everyone recognize he was the promised King? What will be different when he comes again?",
+          "takeaway": "When Jesus returns, every knee will bow and every tongue confess that he is King."
+        }
+      ]
+    },
+    "memoryVerse": {
+      "meta": "Recite the Memory Verse with your class. Practice memorizing it together. {5–10 minutes}",
+      "text": "Blessed is the King who comes in the name of the Lord!",
+      "reference": "Luke 19:38"
+    },
+    "activities": {
+      "meta": "Use the following coloring and activity sheets, or choose from the additional activity suggestions below. {10–15 minutes}",
+      "items": [
+        {
+          "ageGroup": "k2",
+          "optionNum": 1,
+          "title": "Pin a Coat on the Donkey",
+          "supplies": "paper, scissors, large piece of paper or poster board, black marker, tape, blindfold",
+          "beforeClass": "Gather supplies. Print and cut out pictures of a coat (one per child). Draw a large picture of a donkey (big enough for the coat to fit as a saddle). Tape the donkey to the wall at a child’s shoulder height.",
+          "instructionsHtml": "<p>Give each child a coat picture with tape and the child’s name on it. Going one at a time, each child will be blindfolded, spun around, and be pointed in the direction of the donkey. Instruct each child to tape his coat where he first touches the wall. The child whose coat is closest to the correct place to sit on the donkey wins.</p>",
+          "instructionsText": "Give each child a coat picture with tape and the child’s name on it. Going one at a time, each child will be blindfolded, spun around, and be pointed in the direction of the donkey. Instruct each child to tape his coat where he first touches the wall. The child whose coat is closest to the correct place to sit on the donkey wins.",
+          "previewImage": "/assets/artwork/Story077_Template_A1_Pin_a_Coat_on_the_Donkey.webp",
+          "templatePdf": "/media/printables/templates/story-077/Story077_Template_A1_Pin_a_Coat_on_the_Donkey.pdf"
+        },
+        {
+          "ageGroup": "k2",
+          "optionNum": 2,
+          "title": "Pass the Palm",
+          "supplies": "chairs (one per child), palm branches (one per team)",
+          "beforeClass": "Gather supplies. Place chairs in lines of six around the room.",
+          "instructionsHtml": "<p>Divide children into teams of six. Have each team go to a line of chairs and sit down. Give a palm branch to the first child in each line. On “Go” the first child passes the branch to the person sitting next to her and so on down the row. When the branch gets to the last child, he runs behind his team’s chairs to the first chair while the other children all move down one seat. The child who sits in the first seat then passes the branch back down the row. Children continue this cycle until all children have returned to their original chairs. The first team to return to its original position wins.</p>",
+          "instructionsText": "Divide children into teams of six. Have each team go to a line of chairs and sit down. Give a palm branch to the first child in each line. On “Go” the first child passes the branch to the person sitting next to her and so on down the row. When the branch gets to the last child, he runs behind his team’s chairs to the first chair while the other children all move down one seat. The child who sits in the first seat then passes the branch back down the row. Children continue this cycle until all children have returned to their original chairs. The first team to return to its original position wins.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 1,
+          "title": "Donkey Relay",
+          "supplies": "balloons",
+          "beforeClass": "Gather supplies. Inflate balloons (one per team plus a few extra).",
+          "instructionsHtml": "<p>Divide children into teams of five or six and have each team line up single file. Give the first person on each team a balloon. On “Go” have the first person place the balloon between his knees, run to the other side of the room and back, and pass the balloon to the next team member, who repeats the process. If the balloon falls at any time, the child must stop and reset the balloon before continuing. The first team to finish wins. Tell children that if you ride a donkey, you may walk a little funny when you get off.</p>",
+          "instructionsText": "Divide children into teams of five or six and have each team line up single file. Give the first person on each team a balloon. On “Go” have the first person place the balloon between his knees, run to the other side of the room and back, and pass the balloon to the next team member, who repeats the process. If the balloon falls at any time, the child must stop and reset the balloon before continuing. The first team to finish wins. Tell children that if you ride a donkey, you may walk a little funny when you get off.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 2,
+          "title": "Travel by Coats",
+          "supplies": "old coats (two per team)",
+          "beforeClass": "Gather supplies.",
+          "instructionsHtml": "<p>Divide children into teams of five or six. Give each team two coats. Tell teams they must travel to the opposite side of the room by only stepping on the coats (by placing one down, stepping on it, placing the next down, stepping on it, picking up the first, etc.). Once she reaches the opposite side of the room, the child must use the coats and slide step back to her team. The child should give the coats to the next player, who repeats the process. The first team to race all team members wins. Remind children the crowds lined the road with their coats to welcome Jesus like a king.</p>",
+          "instructionsText": "Divide children into teams of five or six. Give each team two coats. Tell teams they must travel to the opposite side of the room by only stepping on the coats (by placing one down, stepping on it, placing the next down, stepping on it, picking up the first, etc.). Once she reaches the opposite side of the room, the child must use the coats and slide step back to her team. The child should give the coats to the next player, who repeats the process. The first team to race all team members wins. Remind children the crowds lined the road with their coats to welcome Jesus like a king.",
+          "previewImage": null,
+          "templatePdf": null
+        }
+      ]
+    },
+    "crafts": {
+      "meta": "Choose from the following craft suggestions depending on time, age ranges, and group size. {10–15 minutes}",
+      "items": [
+        {
+          "ageGroup": "k2",
+          "optionNum": 1,
+          "title": "My “Palms” Branch",
+          "supplies": "various shades of green paper, craft sticks, glue sticks, pencils, scissors, permanent markers",
+          "beforeClass": "Gather supplies. Make a sample craft.",
+          "instructionsHtml": "<p>Set supplies on tables. Have children trace their hand six times on shades of green paper. Have them cut out all six hand prints and glue them onto a craft stick so the hands slightly overlap, resembling a palm branch. With a permanent marker, children then write “Hosanna!” on the craft stick. Remind children that people waved palm branches and shouted “Hosanna!” as Jesus entered Jerusalem.</p>",
+          "instructionsText": "Set supplies on tables. Have children trace their hand six times on shades of green paper. Have them cut out all six hand prints and glue them onto a craft stick so the hands slightly overlap, resembling a palm branch. With a permanent marker, children then write “Hosanna!” on the craft stick. Remind children that people waved palm branches and shouted “Hosanna!” as Jesus entered Jerusalem.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "k2",
+          "optionNum": 2,
+          "title": "Praise Tambourine",
+          "supplies": "heavy-duty paper plates, paint, paintbrushes, cups, water, pipe cleaners, scissors, markers, bells, hole punches",
+          "beforeClass": "Gather supplies. Place various colors of washable paint on paper plates. Fill cups halfway with water for cleaning paintbrushes. Cut pipe cleaners in half (four halves per child). Make a sample craft.",
+          "instructionsHtml": "<p>Give each child a paper plate, four bells, and four pipe cleaner pieces. Set remaining supplies on tables. Children first write “Hosanna!” on the plate with markers. They then punch four holes around the edge of the plate. Have children attach the bells to the plate by threading each pipe cleaner through a bell and hole, twisting to secure. Children then paint the back of the paper plate. When the paint dries, encourage children to shake their tambourines and shout “Hosanna!”</p>",
+          "instructionsText": "Give each child a paper plate, four bells, and four pipe cleaner pieces. Set remaining supplies on tables. Children first write “Hosanna!” on the plate with markers. They then punch four holes around the edge of the plate. Have children attach the bells to the plate by threading each pipe cleaner through a bell and hole, twisting to secure. Children then paint the back of the paper plate. When the paint dries, encourage children to shake their tambourines and shout “Hosanna!”",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 1,
+          "title": "King of Kings Palm",
+          "supplies": "paper, glue sticks, tissue paper in shades of green, scissors",
+          "beforeClass": "Gather supplies. Print a template of a palm branch (one per child). On the bottom of a separate paper, print the words “Jesus is the King of kings!” (one per child). Make a sample craft.",
+          "instructionsHtml": "<p>Set copies and remaining supplies on tables. Have children cut out the palm branch. Have them cut out pieces of tissue paper and glue them to the palm branch until it is covered. Glue the palm branch onto the “Jesus is the King of kings” paper.</p>",
+          "instructionsText": "Set copies and remaining supplies on tables. Have children cut out the palm branch. Have them cut out pieces of tissue paper and glue them to the palm branch until it is covered. Glue the palm branch onto the “Jesus is the King of kings” paper.",
+          "previewImage": "/assets/artwork/Story077_Template_C3_King_of_Kings_Palm.webp",
+          "templatePdf": "/media/printables/templates/story-077/Story077_Template_C3_King_of_Kings_Palm.pdf"
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 2,
+          "title": "Praise Tambourine",
+          "supplies": "heavy-duty paper plates, paint, paintbrushes, cups, water, pipe cleaners, scissors, markers, bells, hole punches",
+          "beforeClass": "Gather supplies. Place various colors of washable paint on paper plates. Fill cups halfway with water for cleaning paintbrushes. Cut pipe cleaners in half (four halves per child). Make a sample craft.",
+          "instructionsHtml": "<p>Give each child a paper plate, four bells, and four pipe cleaner pieces. Set remaining supplies on tables. Children first write “Hosanna!” on the plate with markers. They then punch four holes around the edge of the plate. Have children attach the bells to the plate by threading each pipe cleaner through a bell and hole, twisting to secure. Children then paint the back of the paper plate. When the paint dries, encourage children to shake their tambourines and shout “Hosanna!”</p>",
+          "instructionsText": "Give each child a paper plate, four bells, and four pipe cleaner pieces. Set remaining supplies on tables. Children first write “Hosanna!” on the plate with markers. They then punch four holes around the edge of the plate. Have children attach the bells to the plate by threading each pipe cleaner through a bell and hole, twisting to secure. Children then paint the back of the paper plate. When the paint dries, encourage children to shake their tambourines and shout “Hosanna!”",
+          "previewImage": null,
+          "templatePdf": null
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "label": "Activity Page",
+      "path": "/media/printables/gospels/story-77/Activity_Page_Story077.pdf",
+      "age": "36"
+    },
+    {
+      "label": "Coloring Page",
+      "path": "/media/printables/gospels/story-77/Coloring_Page_Story077.pdf",
+      "age": "k2"
+    },
+    {
+      "label": "3–6 Craft: King of Kings Palm",
+      "path": "/media/printables/gospels/story-77/Template_C3_King_of_Kings_Palm_Story077.pdf",
+      "age": "36"
+    }
+  ],
+  "extras": [
+    {
+      "label": "Big Truth Square",
+      "path": "/media/printables/gospels/story-77/Big_Truth_Square_Story077.pdf"
+    },
+    {
+      "label": "Classroom Sign",
+      "path": "/media/printables/gospels/story-77/Classroom_Sign_Story077.pdf"
+    },
+    {
+      "label": "Game: Pin a Coat on the Donkey",
+      "path": "/media/printables/gospels/story-77/Template_A1_Pin_a_Coat_on_the_Donkey_Story077.pdf"
+    },
+    {
+      "label": "Verse Square",
+      "path": "/media/printables/gospels/story-77/Verse_Square_Story077.pdf"
+    }
+  ],
+  "parentFiles": [
+    {
+      "label": "Activity Page",
+      "path": "/media/printables/gospels/story-77/Activity_Page_Story077.pdf",
+      "age": "36"
+    },
+    {
+      "label": "Coloring Page",
+      "path": "/media/printables/gospels/story-77/Coloring_Page_Story077.pdf",
+      "age": "k2"
+    }
+  ]
+}

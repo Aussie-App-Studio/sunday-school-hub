@@ -13,6 +13,9 @@ export default defineConfig({
       SCHEDULE_KV: bindings.kv({
         id: "8af1917350a3473db999b05cc5e47519",
       }),
+      MEDIA_BUCKET: bindings.r2({
+        name: "sunday-school-media",
+      }),
     },
   },
 });
