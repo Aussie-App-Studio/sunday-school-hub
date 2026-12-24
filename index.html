@@ -7,7 +7,10 @@
   <title>Sunday School Hub — The Biggest Story</title>
   <link rel="icon" type="image/png" href="assets/app-icon.png" />
   <link rel="apple-touch-icon" href="assets/app-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
   <header class="site-header">
@@ -15,7 +18,7 @@
       <div class="header-top-row">
         <div class="brand-lockup">
           <img class="brand-emblem" src="assets/app-icon.png" alt="" aria-hidden="true" />
-          <div>
+          <div class="brand-text">
             <p class="eyebrow" id="church-name">HopeCCC Sunday School</p>
             <h1>The Biggest Story</h1>
           </div>
@@ -94,9 +97,9 @@
 
   <!-- Lesson Detail Modal -->
   <div id="lesson-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
+    <div class="modal-card lesson-modal-card">
       <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
-      <div id="modal-content"></div>
+      <div id="modal-content" class="lesson-modal-content"></div>
     </div>
   </div>
 
@@ -129,6 +132,11 @@
       </div>
 
       <div id="scheduler-body" class="scheduler-body"></div>
+
+      <div class="scheduler-footer">
+        <span class="scheduler-footer-note" id="scheduler-footer-note">Changes save automatically.</span>
+        <button type="button" class="btn btn-primary" id="scheduler-done-btn">Done</button>
+      </div>
     </div>
   </div>
 
@@ -149,10 +157,13 @@
   </div>
 
   <!-- Toast notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-msg"></span>
+    <button type="button" class="toast-undo-btn" id="toast-undo-btn" hidden>Undo</button>
+  </div>
 
-  <script src="schedule.js?v=21"></script>
-  <script src="schedule-config.js?v=21"></script>
-  <script src="app.js?v=21"></script>
+  <script src="schedule.js?v=23"></script>
+  <script src="schedule-config.js?v=23"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>

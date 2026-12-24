@@ -53,8 +53,23 @@ async function verifyCookie(request, secret) {
   return token === expected;
 }
 
-function renderPinGateHtml(redirectPath) {
+function renderPinGateHtml(redirectPath, pinLength) {
   const safeRedirect = String(redirectPath || "/").replace(/[<>"']/g, "");
+  const count = Math.max(4, Math.min(8, Number(pinLength) || 4));
+  const boxesHtml = Array.from({ length: count }, (_, i) =>
+    `<input
+      type="password"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      maxlength="1"
+      class="pin-digit"
+      data-pin-index="${i}"
+      aria-label="PIN digit ${i + 1} of ${count}"
+      autocomplete="${i === 0 ? "one-time-code" : "off"}"
+      ${i === 0 ? "autofocus" : ""}
+    />`
+  ).join("");
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,24 +79,28 @@ function renderPinGateHtml(redirectPath) {
   <title>Teacher Access — Sunday School Hub</title>
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #faf8f4;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #f3efe6 0%, #faf8f4 60%);
       color: #1f2924;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      -webkit-font-smoothing: antialiased;
     }
     .card {
       background: #fff;
       border: 1px solid #e4e0d8;
-      border-radius: 18px;
-      box-shadow: 0 16px 44px rgba(27, 67, 50, 0.12);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(27, 67, 50, 0.12);
       max-width: 400px;
       width: 100%;
       overflow: hidden;
@@ -89,7 +108,7 @@ function renderPinGateHtml(redirectPath) {
     }
     .banner-wrap {
       position: relative;
-      height: 155px;
+      height: 158px;
       background: #1b4332;
     }
     .banner-img {
@@ -101,13 +120,13 @@ function renderPinGateHtml(redirectPath) {
     .emblem-badge {
       position: absolute;
       left: 50%;
-      bottom: -26px;
+      bottom: -28px;
       transform: translateX(-50%);
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
       border: 3px solid #fff;
-      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.22);
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.24);
       background: #1b4332;
       overflow: hidden;
     }
@@ -117,79 +136,109 @@ function renderPinGateHtml(redirectPath) {
       display: block;
     }
     .card-body {
-      padding: 36px 26px 26px;
+      padding: 38px 26px 26px;
     }
     .eyebrow {
       margin: 0;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: #5c6b63;
       font-weight: 700;
     }
     h1 {
       margin: 6px 0 6px;
-      font-size: 1.45rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       color: #1b4332;
     }
     .sub {
-      margin: 0 0 20px;
-      font-size: 0.9rem;
+      margin: 0 0 22px;
+      font-size: 0.89rem;
+      line-height: 1.45;
       color: #5c6b63;
     }
-    .pin-input {
-      width: 100%;
-      font-size: 1.8rem;
-      letter-spacing: 0.45em;
-      text-align: center;
-      padding: 12px 16px;
-      border: 2px solid #d7d2c8;
-      border-radius: 12px;
-      color: #1b4332;
-      font-weight: 700;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+    .pin-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto;
     }
-    .pin-input:focus {
+    .pin-boxes.shake {
+      animation: pin-shake 0.36s ease;
+    }
+    @keyframes pin-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .pin-digit {
+      width: ${count <= 4 ? "58px" : "46px"};
+      height: 60px;
+      font-family: inherit;
+      font-size: 1.7rem;
+      font-weight: 700;
+      text-align: center;
+      color: #1b4332;
+      background: #faf8f4;
+      border: 2px solid #d7d2c8;
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s, transform 0.12s;
+      caret-color: #1b4332;
+    }
+    .pin-digit:focus {
+      background: #fff;
       border-color: #1b4332;
       box-shadow: 0 0 0 4px rgba(27, 67, 50, 0.12);
+      transform: translateY(-1px);
+    }
+    .pin-digit.filled {
+      background: #fff;
+      border-color: #79a78e;
     }
     .remember {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin: 14px 0 18px;
-      font-size: 0.86rem;
+      margin: 18px 0 18px;
+      font-size: 0.85rem;
       color: #5c6b63;
       cursor: pointer;
     }
     .remember input {
       accent-color: #1b4332;
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       cursor: pointer;
     }
     .btn {
       width: 100%;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #1b4332;
       color: #fff;
-      font-size: 0.98rem;
+      font-family: inherit;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, transform 0.1s;
     }
-    .btn:hover { background: #143326; }
-    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn:hover:not(:disabled) { background: #143326; }
+    .btn:active:not(:disabled) { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.65; cursor: wait; }
     .error {
       margin: 12px 0 0;
       color: #9b2c4e;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      min-height: 1.2em;
+      min-height: 1.25em;
     }
   </style>
 </head>
@@ -204,23 +253,14 @@ function renderPinGateHtml(redirectPath) {
     <div class="card-body">
       <p class="eyebrow">HopeCCC Sunday School</p>
       <h1>Teacher Access</h1>
-      <p class="sub">Enter the 4-digit teacher PIN to view lessons, printables, and the roster.</p>
-      <form id="pin-form">
-        <input
-          id="pin-input"
-          class="pin-input"
-          type="password"
-          inputmode="numeric"
-          pattern="[0-9]*"
-          maxlength="8"
-          placeholder="••••"
-          autocomplete="one-time-code"
-          autofocus
-          required
-        />
+      <p class="sub">Enter the ${count}-digit teacher PIN to view lessons, printables, and the roster.</p>
+      <form id="pin-form" novalidate>
+        <div class="pin-boxes" id="pin-boxes" role="group" aria-label="${count}-digit teacher PIN">
+          ${boxesHtml}
+        </div>
         <label class="remember">
           <input type="checkbox" id="remember-box" checked />
-          Remember this browser
+          Remember this browser (6 months)
         </label>
         <button type="submit" class="btn" id="submit-btn">Unlock Sunday School Hub</button>
         <p class="error" id="error-msg" role="alert"></p>
@@ -228,16 +268,41 @@ function renderPinGateHtml(redirectPath) {
     </div>
   </main>
   <script>
+    const PIN_LENGTH = ${count};
     const form = document.getElementById("pin-form");
-    const pinInput = document.getElementById("pin-input");
+    const boxWrap = document.getElementById("pin-boxes");
+    const digits = Array.from(document.querySelectorAll(".pin-digit"));
     const rememberBox = document.getElementById("remember-box");
     const submitBtn = document.getElementById("submit-btn");
     const errorMsg = document.getElementById("error-msg");
+    let submitting = false;
+
+    function getPinValue() {
+      return digits.map((d) => d.value).join("");
+    }
+
+    function syncFilledStyles() {
+      digits.forEach((d) => d.classList.toggle("filled", Boolean(d.value)));
+    }
+
+    function clearBoxes() {
+      digits.forEach((d) => { d.value = ""; });
+      syncFilledStyles();
+      digits[0].focus();
+    }
 
     async function submitPin() {
-      const pin = pinInput.value.trim();
-      if (!pin) return;
+      if (submitting) return;
+      const pin = getPinValue().trim();
+      if (pin.length < PIN_LENGTH) {
+        errorMsg.textContent = "Please enter all " + PIN_LENGTH + " digits.";
+        const firstEmpty = digits.find((d) => !d.value) || digits[0];
+        firstEmpty.focus();
+        return;
+      }
+      submitting = true;
       submitBtn.disabled = true;
+      submitBtn.textContent = "Unlocking...";
       errorMsg.textContent = "";
       try {
         const res = await fetch("/api/login", {
@@ -250,25 +315,85 @@ function renderPinGateHtml(redirectPath) {
           return;
         }
         errorMsg.textContent = "Incorrect PIN — please try again.";
-        pinInput.value = "";
-        pinInput.focus();
+        boxWrap.classList.remove("shake");
+        void boxWrap.offsetWidth;
+        boxWrap.classList.add("shake");
+        clearBoxes();
       } catch {
         errorMsg.textContent = "Could not connect. Please try again.";
       } finally {
+        submitting = false;
         submitBtn.disabled = false;
+        submitBtn.textContent = "Unlock Sunday School Hub";
       }
     }
+
+    digits.forEach((input, idx) => {
+      input.addEventListener("input", (e) => {
+        errorMsg.textContent = "";
+        const raw = (input.value || "").replace(/\\D/g, "");
+        if (raw.length > 1) {
+          // Handle autofill or multi-char paste into a single box
+          raw.slice(0, PIN_LENGTH).split("").forEach((ch, j) => {
+            if (digits[j]) digits[j].value = ch;
+          });
+          syncFilledStyles();
+          const next = digits[Math.min(raw.length, PIN_LENGTH - 1)];
+          if (next) next.focus();
+          if (getPinValue().length === PIN_LENGTH) submitPin();
+          return;
+        }
+        input.value = raw;
+        syncFilledStyles();
+        if (raw && idx < PIN_LENGTH - 1) {
+          digits[idx + 1].focus();
+        }
+        if (getPinValue().length === PIN_LENGTH) {
+          submitPin();
+        }
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace") {
+          if (!input.value && idx > 0) {
+            digits[idx - 1].value = "";
+            syncFilledStyles();
+            digits[idx - 1].focus();
+            e.preventDefault();
+          }
+        } else if (e.key === "ArrowLeft" && idx > 0) {
+          digits[idx - 1].focus();
+          e.preventDefault();
+        } else if (e.key === "ArrowRight" && idx < PIN_LENGTH - 1) {
+          digits[idx + 1].focus();
+          e.preventDefault();
+        }
+      });
+
+      input.addEventListener("paste", (e) => {
+        const text = (e.clipboardData || window.clipboardData).getData("text") || "";
+        const nums = text.replace(/\\D/g, "").slice(0, PIN_LENGTH);
+        if (!nums) return;
+        e.preventDefault();
+        nums.split("").forEach((ch, j) => {
+          if (digits[j]) digits[j].value = ch;
+        });
+        syncFilledStyles();
+        if (nums.length === PIN_LENGTH) {
+          submitPin();
+        } else if (digits[nums.length]) {
+          digits[nums.length].focus();
+        }
+      });
+
+      input.addEventListener("focus", () => {
+        input.select();
+      });
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       submitPin();
-    });
-
-    pinInput.addEventListener("input", () => {
-      errorMsg.textContent = "";
-      if (pinInput.value.length === 4) {
-        submitPin();
-      }
     });
   </script>
 </body>
@@ -322,7 +447,7 @@ export default {
       if (url.pathname.startsWith("/api/")) {
         return jsonResponse({ error: "Unauthorized" }, 401);
       }
-      return new Response(renderPinGateHtml(url.pathname + url.search), {
+      return new Response(renderPinGateHtml(url.pathname + url.search, pin.length), {
         status: 401,
         headers: {
           "Content-Type": "text/html; charset=utf-8",
