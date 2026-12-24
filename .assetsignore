@@ -3,9 +3,15 @@
 .assetsignore
 .cloudflare
 .wrangler
+.r2-media
 node_modules
+printables
+scripts
 src
 functions
+app.js
+schedule.js
+schedule-config.js
 package.json
 package-lock.json
 cloudflare.config.ts

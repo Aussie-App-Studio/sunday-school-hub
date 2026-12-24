@@ -1,0 +1,218 @@
+{
+  "id": 5,
+  "slug": "story-005",
+  "story": 5,
+  "volume": "Vol 1: Pentateuch",
+  "term": 1,
+  "week": 5,
+  "defaultDate": "2027-03-07",
+  "title": "A Table and a Tower",
+  "passage": "Genesis 10–11",
+  "bibleGatewayUrl": "https://www.biblegateway.com/passage/?search=Genesis%2010-11&version=ESV",
+  "youtubeId": "E7BKBo4M_jg",
+  "artwork": {
+    "card": "/assets/artwork/tbs-image-005.webp",
+    "banner": "/assets/artwork/header-background-image-005.webp",
+    "printablesPreview": "/assets/artwork/printables-image-005.webp"
+  },
+  "videoLoop": "/media/videos/story-005.mp4",
+  "read": {
+    "esvHtml": "<h3 id=\"p01010001_01-1\">Nations Descended from Noah</h3><p id=\"p01010001_05-1\" class=\"starts-chapter\"><b class=\"chapter-num\" id=\"v01010001-1\">10&nbsp;</b>These are the generations of the sons of Noah, Shem, Ham, and Japheth. Sons were born to them after the flood.</p><p id=\"p01010001_05-1\"><b class=\"verse-num\" id=\"v01010002-1\">2&nbsp;</b>The sons of Japheth: Gomer, Magog, Madai, Javan, Tubal, Meshech, and Tiras. <b class=\"verse-num\" id=\"v01010003-1\">3&nbsp;</b>The sons of Gomer: Ashkenaz, Riphath, and Togarmah. <b class=\"verse-num\" id=\"v01010004-1\">4&nbsp;</b>The sons of Javan: Elishah, Tarshish, Kittim, and Dodanim. <b class=\"verse-num\" id=\"v01010005-1\">5&nbsp;</b>From these the coastland peoples spread in their lands, each with his own language, by their clans, in their nations.</p><p id=\"p01010005_05-1\"><b class=\"verse-num\" id=\"v01010006-1\">6&nbsp;</b>The sons of Ham: Cush, Egypt, Put, and Canaan. <b class=\"verse-num\" id=\"v01010007-1\">7&nbsp;</b>The sons of Cush: Seba, Havilah, Sabtah, Raamah, and Sabteca. The sons of Raamah: Sheba and Dedan. <b class=\"verse-num\" id=\"v01010008-1\">8&nbsp;</b>Cush fathered Nimrod; he was the first on earth to be a mighty man.<sup class=\"footnote\"><a class=\"fn\" href=\"#f1-1\" id=\"fb1-1\">1</a></sup> <b class=\"verse-num\" id=\"v01010009-1\">9&nbsp;</b>He was a mighty hunter before the LORD. Therefore it is said, “Like Nimrod a mighty hunter before the LORD.” <b class=\"verse-num\" id=\"v01010010-1\">10&nbsp;</b>The beginning of his kingdom was Babel, Erech, Accad, and Calneh, in the land of Shinar. <b class=\"verse-num\" id=\"v01010011-1\">11&nbsp;</b>From that land he went into Assyria and built Nineveh, Rehoboth-Ir, Calah, and <b class=\"verse-num\" id=\"v01010012-1\">12&nbsp;</b>Resen between Nineveh and Calah; that is the great city. <b class=\"verse-num\" id=\"v01010013-1\">13&nbsp;</b>Egypt fathered Ludim, Anamim, Lehabim, Naphtuhim, <b class=\"verse-num\" id=\"v01010014-1\">14&nbsp;</b>Pathrusim, Casluhim (from whom<sup class=\"footnote\"><a class=\"fn\" href=\"#f2-1\" id=\"fb2-1\">2</a></sup> the Philistines came), and Caphtorim.</p><p id=\"p01010014_05-1\"><b class=\"verse-num\" id=\"v01010015-1\">15&nbsp;</b>Canaan fathered Sidon his firstborn and Heth, <b class=\"verse-num\" id=\"v01010016-1\">16&nbsp;</b>and the Jebusites, the Amorites, the Girgashites, <b class=\"verse-num\" id=\"v01010017-1\">17&nbsp;</b>the Hivites, the Arkites, the Sinites, <b class=\"verse-num\" id=\"v01010018-1\">18&nbsp;</b>the Arvadites, the Zemarites, and the Hamathites. Afterward the clans of the Canaanites dispersed. <b class=\"verse-num\" id=\"v01010019-1\">19&nbsp;</b>And the territory of the Canaanites extended from Sidon in the direction of Gerar as far as Gaza, and in the direction of Sodom, Gomorrah, Admah, and Zeboiim, as far as Lasha. <b class=\"verse-num\" id=\"v01010020-1\">20&nbsp;</b>These are the sons of Ham, by their clans, their languages, their lands, and their nations.</p><p id=\"p01010020_05-1\"><b class=\"verse-num\" id=\"v01010021-1\">21&nbsp;</b>To Shem also, the father of all the children of Eber, the elder brother of Japheth, children were born. <b class=\"verse-num\" id=\"v01010022-1\">22&nbsp;</b>The sons of Shem: Elam, Asshur, Arpachshad, Lud, and Aram. <b class=\"verse-num\" id=\"v01010023-1\">23&nbsp;</b>The sons of Aram: Uz, Hul, Gether, and Mash. <b class=\"verse-num\" id=\"v01010024-1\">24&nbsp;</b>Arpachshad fathered Shelah; and Shelah fathered Eber. <b class=\"verse-num\" id=\"v01010025-1\">25&nbsp;</b>To Eber were born two sons: the name of the one was Peleg,<sup class=\"footnote\"><a class=\"fn\" href=\"#f3-1\" id=\"fb3-1\">3</a></sup> for in his days the earth was divided, and his brother’s name was Joktan. <b class=\"verse-num\" id=\"v01010026-1\">26&nbsp;</b>Joktan fathered Almodad, Sheleph, Hazarmaveth, Jerah, <b class=\"verse-num\" id=\"v01010027-1\">27&nbsp;</b>Hadoram, Uzal, Diklah, <b class=\"verse-num\" id=\"v01010028-1\">28&nbsp;</b>Obal, Abimael, Sheba, <b class=\"verse-num\" id=\"v01010029-1\">29&nbsp;</b>Ophir, Havilah, and Jobab; all these were the sons of Joktan. <b class=\"verse-num\" id=\"v01010030-1\">30&nbsp;</b>The territory in which they lived extended from Mesha in the direction of Sephar to the hill country of the east. <b class=\"verse-num\" id=\"v01010031-1\">31&nbsp;</b>These are the sons of Shem, by their clans, their languages, their lands, and their nations.</p><p id=\"p01010031_05-1\"><b class=\"verse-num\" id=\"v01010032-1\">32&nbsp;</b>These are the clans of the sons of Noah, according to their genealogies, in their nations, and from these the nations spread abroad on the earth after the flood.</p><h3 id=\"p01011001_05-1\">The Tower of Babel</h3><p id=\"p01011001_09-1\" class=\"starts-chapter\"><b class=\"chapter-num\" id=\"v01011001-1\">11&nbsp;</b>Now the whole earth had one language and the same words. <b class=\"verse-num\" id=\"v01011002-1\">2&nbsp;</b>And as people migrated from the east, they found a plain in the land of Shinar and settled there. <b class=\"verse-num\" id=\"v01011003-1\">3&nbsp;</b>And they said to one another, “Come, let us make bricks, and burn them thoroughly.” And they had brick for stone, and bitumen for mortar. <b class=\"verse-num\" id=\"v01011004-1\">4&nbsp;</b>Then they said, “Come, let us build ourselves a city and a tower with its top in the heavens, and let us make a name for ourselves, lest we be dispersed over the face of the whole earth.” <b class=\"verse-num\" id=\"v01011005-1\">5&nbsp;</b>And the LORD came down to see the city and the tower, which the children of man had built. <b class=\"verse-num\" id=\"v01011006-1\">6&nbsp;</b>And the LORD said, “Behold, they are one people, and they have all one language, and this is only the beginning of what they will do. And nothing that they propose to do will now be impossible for them. <b class=\"verse-num\" id=\"v01011007-1\">7&nbsp;</b>Come, let us go down and there confuse their language, so that they may not understand one another’s speech.” <b class=\"verse-num\" id=\"v01011008-1\">8&nbsp;</b>So the LORD dispersed them from there over the face of all the earth, and they left off building the city. <b class=\"verse-num\" id=\"v01011009-1\">9&nbsp;</b>Therefore its name was called Babel, because there the LORD confused<sup class=\"footnote\"><a class=\"fn\" href=\"#f4-1\" id=\"fb4-1\">4</a></sup> the language of all the earth. And from there the LORD dispersed them over the face of all the earth.</p><h3 id=\"p01011009_09-1\">Shem’s Descendants</h3><p id=\"p01011009_11-1\"><b class=\"verse-num\" id=\"v01011010-1\">10&nbsp;</b>These are the generations of Shem. When Shem was 100 years old, he fathered Arpachshad two years after the flood. <b class=\"verse-num\" id=\"v01011011-1\">11&nbsp;</b>And Shem lived after he fathered Arpachshad 500 years and had other sons and daughters.</p><p id=\"p01011011_11-1\"><b class=\"verse-num\" id=\"v01011012-1\">12&nbsp;</b>When Arpachshad had lived 35 years, he fathered Shelah. <b class=\"verse-num\" id=\"v01011013-1\">13&nbsp;</b>And Arpachshad lived after he fathered Shelah 403 years and had other sons and daughters.</p><p id=\"p01011013_11-1\"><b class=\"verse-num\" id=\"v01011014-1\">14&nbsp;</b>When Shelah had lived 30 years, he fathered Eber. <b class=\"verse-num\" id=\"v01011015-1\">15&nbsp;</b>And Shelah lived after he fathered Eber 403 years and had other sons and daughters.</p><p id=\"p01011015_11-1\"><b class=\"verse-num\" id=\"v01011016-1\">16&nbsp;</b>When Eber had lived 34 years, he fathered Peleg. <b class=\"verse-num\" id=\"v01011017-1\">17&nbsp;</b>And Eber lived after he fathered Peleg 430 years and had other sons and daughters.</p><p id=\"p01011017_11-1\"><b class=\"verse-num\" id=\"v01011018-1\">18&nbsp;</b>When Peleg had lived 30 years, he fathered Reu. <b class=\"verse-num\" id=\"v01011019-1\">19&nbsp;</b>And Peleg lived after he fathered Reu 209 years and had other sons and daughters.</p><p id=\"p01011019_11-1\"><b class=\"verse-num\" id=\"v01011020-1\">20&nbsp;</b>When Reu had lived 32 years, he fathered Serug. <b class=\"verse-num\" id=\"v01011021-1\">21&nbsp;</b>And Reu lived after he fathered Serug 207 years and had other sons and daughters.</p><p id=\"p01011021_11-1\"><b class=\"verse-num\" id=\"v01011022-1\">22&nbsp;</b>When Serug had lived 30 years, he fathered Nahor. <b class=\"verse-num\" id=\"v01011023-1\">23&nbsp;</b>And Serug lived after he fathered Nahor 200 years and had other sons and daughters.</p><p id=\"p01011023_11-1\"><b class=\"verse-num\" id=\"v01011024-1\">24&nbsp;</b>When Nahor had lived 29 years, he fathered Terah. <b class=\"verse-num\" id=\"v01011025-1\">25&nbsp;</b>And Nahor lived after he fathered Terah 119 years and had other sons and daughters.</p><p id=\"p01011025_11-1\"><b class=\"verse-num\" id=\"v01011026-1\">26&nbsp;</b>When Terah had lived 70 years, he fathered Abram, Nahor, and Haran.</p><h3 id=\"p01011026_11-1\">Terah’s Descendants</h3><p id=\"p01011026_13-1\"><b class=\"verse-num\" id=\"v01011027-1\">27&nbsp;</b>Now these are the generations of Terah. Terah fathered Abram, Nahor, and Haran; and Haran fathered Lot. <b class=\"verse-num\" id=\"v01011028-1\">28&nbsp;</b>Haran died in the presence of his father Terah in the land of his kindred, in Ur of the Chaldeans. <b class=\"verse-num\" id=\"v01011029-1\">29&nbsp;</b>And Abram and Nahor took wives. The name of Abram’s wife was Sarai, and the name of Nahor’s wife, Milcah, the daughter of Haran the father of Milcah and Iscah. <b class=\"verse-num\" id=\"v01011030-1\">30&nbsp;</b>Now Sarai was barren; she had no child.</p><p id=\"p01011030_13-1\"><b class=\"verse-num\" id=\"v01011031-1\">31&nbsp;</b>Terah took Abram his son and Lot the son of Haran, his grandson, and Sarai his daughter-in-law, his son Abram’s wife, and they went forth together from Ur of the Chaldeans to go into the land of Canaan, but when they came to Haran, they settled there. <b class=\"verse-num\" id=\"v01011032-1\">32&nbsp;</b>The days of Terah were 205 years, and Terah died in Haran.</p><div class=\"footnotes extra_text\"><h3>Footnotes</h3><p><span class=\"footnote\"><a href=\"#fb1-1\" id=\"f1-1\">[1]</a></span> <span class=\"footnote-ref\">10:8</span> <note class=\"alternative\">Or <i>he began to be a mighty man on the earth</i></note><br><span class=\"footnote\"><a href=\"#fb2-1\" id=\"f2-1\">[2]</a></span> <span class=\"footnote-ref\">10:14</span> <note class=\"alternative\">Or <i><span class=\"catch-word\">from</span> where</i></note><br><span class=\"footnote\"><a href=\"#fb3-1\" id=\"f3-1\">[3]</a></span> <span class=\"footnote-ref\">10:25</span> <note class=\"explanation\" sub-class=\"name-meaning\"><i class=\"catch-word\">Peleg</i> means <i>division</i></note><br><span class=\"footnote\"><a href=\"#fb4-1\" id=\"f4-1\">[4]</a></span> <span class=\"footnote-ref\">11:9</span> <note class=\"explanation\" sub-class=\"name-meaning\"><i class=\"catch-word\">Babel</i> sounds like the Hebrew for <i class=\"catch-word\">confused</i></note></p></div>",
+    "bibleAudio": null,
+    "storybookHtml": "<p>The Bible is a big book that tells the Biggest Story. But that doesn’t mean everything in the Bible is a story. There are also songs, poems, sermons, laws, letters, and lists.</p><p>Most people skip the lists. They seem kind of boring, and they usually have names that even adults can’t pronounce. But the lists are really important. They tell us about families, and where people came from, and how God can take care of everything and keep his promises.</p><p>One of the first lists in the Bible is about Noah’s three sons—Shem, Ham, and Japheth—and all the kids that came from them. There were seventy different clans and tribes that came from Noah. Sometimes this list is called the Table of Nations. Not like a table for eating breakfast, but like a table full of facts and figures. It was God’s way of saying, “Look at all these people in all these places—they all belong to me.”</p><p>Don’t ever forget that the Biggest Story is about a big God who wants everyone everywhere to know him, no matter how big or small.</p><p>Unfortunately, people often want to be known more than they want to know God. Which brings us from the table to a tower. The nations on the earth came up with what seemed like a great idea. “We’ll build a tower all the way up to heaven!” they said to themselves. “Then everyone will see how amazing we are!”</p><p>Don’t misunderstand: God doesn’t have a problem with big buildings. But he does have a problem with people who think they are bigger than him. The nations wanted to be as impressive as God, but God wasn’t impressed. In fact, their big building must not have been all that big, because God had to come down from heaven just to see it.</p><p>The people who wanted to make a name for themselves ended up with a name, all right. But it wasn’t the name they wanted. God called the place Babel, because from there he scattered the people and scrambled their language. The nations had to give up their plans for a tower reaching into heaven.</p><p>And yet, the God of heaven hadn’t given up on his plan for reaching the nations.</p>",
+    "storybookAudio": null
+  },
+  "teach": {
+    "bigPicture": {
+      "meta": "At the beginning of your lesson, build anticipation by introducing the setting and the significance of what is about to happen in this week's story. {5 minutes}",
+      "html": "<p>What country are you from? The United States of America? England? India? South Africa? Do you know anyone from other countries? Maybe someone from Iceland? Cuba? Kenya? Mars? (Wait, that’s not a country, it’s a planet.) Anyway, you likely have not met a Martian from Mars, but maybe you have met a Canadian from Canada. And do you know what language Canadians speak? Some speak French, but most speak English. Oui? Yes!</p><p>Why are there so many nations? And why are there so many languages? Over six thousand today! And why do so many Chinese people speak Mandarin, so many Russians speak Russian, and so many Saudi Arabians speak Arabic? Do you know? The Bible shares a story about how God created the nations, gave people different languages, and scattered them around the world. It might sound like a fun story. But it’s actually another sad story. Or, it starts fun and ends sad. It starts with God’s image bearers’ keeping God’s command to be fruitful and multiply (start lots of families!). But it ends with God’s image bearers’ wanting to make themselves as great as God, instead of showing how great God is.</p>"
+    },
+    "teachTheStory": {
+      "meta": "Teach your students what this story tells us about God and about us. {5 minutes}",
+      "html": "<p>[<em>The teacher should begin the lesson with a Bible in hand. Flip through the Bible and show a few title pages</em>.]</p><p>The Bible is a big book made up of many books—like Genesis, Exodus, Leviticus, Numbers, and Deuteronomy. Each of those books has lots of little stories that are all telling the Biggest Story. We also learn the Biggest Story from the songs, laws, letters, and lists we find in the Bible. The lists are called genealogies (family trees). Have you ever seen your family tree? It has lots and lots of names. Like your mom, your cousin, and your grandpa.</p><p>Well, Genesis 10 records a list of seventy names. [<em>Open to Genesis </em><em>10</em><em> and show the names.</em>] Do you see them? This list is sometimes called the Table of Nations. The word <em>table</em> is just another name for <em>list</em>. This table starts with the sons of Noah—Shem, Ham, and Japheth. How would you like to be called Ham? “Hey, Ham, can you make me a ham sandwich?” Ham (the person, not the sandwich) had lots of children. So did his brothers. From them came all the nations—tribes that spread across the earth after the flood.</p><p>All of these different nations, who all spoke the same language, came up with a brilliant idea. (Or they thought it was.) “Let’s stay in one place and build a great city and a tall tower!” There is nothing wrong with building something great and tall. Noah built something really big. The problem is that God told them to fill the earth—not stay in one place. Plus, they wanted to show off. “Look how amazing we are! We can create like God!” Well, God hates pride and disobedience. Do you know what pride is? These people showed us. They thought and acted like they were number one and God and everyone else was number two. But God destroyed their prideful plan by confusing their language. The place where it happened was called Babel, which means “confusion.” And God scattered them from that place so they filled the earth.</p>"
+    },
+    "bigTruth": {
+      "meta": "The main takeaway for your kids this week is …",
+      "text": "People wanted to be great, but only God is great."
+    },
+    "gospelConnection": {
+      "meta": "Show how the story points to Jesus and his rescue mission as the snake crusher. {5 minutes}",
+      "html": "<p>Imagine building the Tower of Babel. One day you say, “Hey, Joe, can you get me more bricks?” And he does. But the next day, after God confused the language, Joe can’t understand a word you say and you can’t understand a word he says. How can you possibly finish building a tower? You can’t, and they didn’t. The people back then were so frustrated that each tribe (the ones who spoke the same language) decided to spread over the earth and find a new place to live. Even this was part of God’s good plan for his people to fill the earth.</p><p>When Jesus came, he didn’t just save his own tribe (the Jews), but people from every language and tribe and nation (the Gentiles). That is what happened. First, people from Jerusalem believed in him. Then, people from the Middle East, Africa, and Europe. Then, people from the Americas and Asia. From the North Pole to the South! And it’s still happening today. Someday, in heaven, God will be praised by people from every nation in languages that all God’s people will understand. And, then and there, we will finally work together to show just how amazing God is.</p>"
+    }
+  },
+  "engage": {
+    "discussion": {
+      "meta": "Discuss the story in small groups using the following questions. {10–15 minutes}",
+      "questions": [
+        {
+          "question": "Why did the people want to build the tower? What are some ways we can put ourselves first like the people at Babel? Is it better to make ourselves look good or to show how great God is? What are some ways we can show how great God is?",
+          "takeaway": "People wanted to be great, but only God is great."
+        },
+        {
+          "question": "Why was God angry with the people for building the tower? What was the consequence for their sin?",
+          "takeaway": "God hates and judges pride and disobedience."
+        },
+        {
+          "question": "After God scattered the people and confused their language, what good plan did he have for these nations?",
+          "takeaway": "As part of God’s good plan, through Jesus, God will save people from every nation and language."
+        }
+      ]
+    },
+    "memoryVerse": {
+      "meta": "Recite the Memory Verse with your class. Practice memorizing it together. {5–10 minutes}",
+      "text": "Its name was called Babel, because there the Lord confused the language of all the earth. And from there the Lord dispersed them over the face of all the earth.",
+      "reference": "Genesis 11:9"
+    },
+    "activities": {
+      "meta": "Use the following coloring and activity sheets, or choose from the additional activity suggestions below. {10–15 minutes}",
+      "items": [
+        {
+          "ageGroup": "k2",
+          "optionNum": 1,
+          "title": "Toothpick Tower",
+          "supplies": "paper plates, mini marshmallows, toothpicks",
+          "beforeClass": "Gather supplies. Set one paper plate out for each child and place twenty to thirty marshmallows and twenty to thirty toothpicks on the plate for them.",
+          "instructionsHtml": "<p>Children build a tall tower using mini marshmallows and toothpicks. Praise their work, but also remind them how small even our best efforts are compared to what God can do.</p>",
+          "instructionsText": "Children build a tall tower using mini marshmallows and toothpicks. Praise their work, but also remind them how small even our best efforts are compared to what God can do.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "k2",
+          "optionNum": 2,
+          "title": "Cup Stacking Relay",
+          "supplies": "sturdy plastic cups (ten cups needed per team), table/flat surface",
+          "beforeClass": "Have cups ready to distribute and a table set up on the far side of a larger space. Multiple tables may be needed depending on the number of teams and the size of the table.",
+          "instructionsHtml": "<p>Divide the class into teams of five to ten children, and distribute ten cups per team. Some children will have two cups and run twice (they can only place one cup at a time). The goal of the relay is to build a pyramid-shaped tower using their cups (4 on bottom, 3 next level, 2 next level, and 1 on top). When you say “Go,” the first child should run to a table on the opposite side of the room and place the cup upside down as the first cup on the pyramid base, then run back to their team and tag the next person in line. The second child runs and adds their cup to the pyramid. If the tower falls, the child at the table can rebuild the tower before returning to the team. Repeat until the team has finished their pyramid.</p>",
+          "instructionsText": "Divide the class into teams of five to ten children, and distribute ten cups per team. Some children will have two cups and run twice (they can only place one cup at a time). The goal of the relay is to build a pyramid-shaped tower using their cups (4 on bottom, 3 next level, 2 next level, and 1 on top). When you say “Go,” the first child should run to a table on the opposite side of the room and place the cup upside down as the first cup on the pyramid base, then run back to their team and tag the next person in line. The second child runs and adds their cup to the pyramid. If the tower falls, the child at the table can rebuild the tower before returning to the team. Repeat until the team has finished their pyramid.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 1,
+          "title": "Toothpick Tower",
+          "supplies": "paper plates, mini marshmallows, toothpicks",
+          "beforeClass": "Gather supplies. Set one paper plate out for each child and place twenty to thirty marshmallows and twenty to thirty toothpicks on the plate for them.",
+          "instructionsHtml": "<p>Children build a tall tower using mini marshmallows and toothpicks. Praise their work, but also remind them how small even our best efforts are compared to what God can do.</p>",
+          "instructionsText": "Children build a tall tower using mini marshmallows and toothpicks. Praise their work, but also remind them how small even our best efforts are compared to what God can do.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 2,
+          "title": "Cup Stacking Relay",
+          "supplies": "sturdy plastic cups (fifteen cups needed per team), table/flat surface",
+          "beforeClass": "Have cups ready to distribute and a table set up on the far side of a larger space. Multiple tables may be needed depending on the number of teams and the size of the table.",
+          "instructionsHtml": "<p>Divide the class into teams of five to ten children, and distribute fifteen cups per team. Some children will have two cups and run twice (they can only place one cup at a time). The goal of the relay is to build a pyramid-shaped tower using their cups (5 on bottom, 4 next level, 3 next level, 2 next level, and 1 on top). When you say “Go,” the first child should run to a table on the opposite side of the room, place the cup upside down as the first cup on the pyramid base, then run back to their team and tag the next person in line. The second child runs and adds their cup to the pyramid. If the tower falls, the child at the table can rebuild the tower before returning to the team. Repeat until the team has finished their pyramid.</p>",
+          "instructionsText": "Divide the class into teams of five to ten children, and distribute fifteen cups per team. Some children will have two cups and run twice (they can only place one cup at a time). The goal of the relay is to build a pyramid-shaped tower using their cups (5 on bottom, 4 next level, 3 next level, 2 next level, and 1 on top). When you say “Go,” the first child should run to a table on the opposite side of the room, place the cup upside down as the first cup on the pyramid base, then run back to their team and tag the next person in line. The second child runs and adds their cup to the pyramid. If the tower falls, the child at the table can rebuild the tower before returning to the team. Repeat until the team has finished their pyramid.",
+          "previewImage": null,
+          "templatePdf": null
+        }
+      ]
+    },
+    "crafts": {
+      "meta": "Choose from the following craft suggestions depending on time, age ranges, and group size. {10–15 minutes}",
+      "items": [
+        {
+          "ageGroup": "k2",
+          "optionNum": 1,
+          "title": "“God Is #1” Hand",
+          "supplies": "construction paper (two pieces per child), crayons/markers, stapler/staples",
+          "beforeClass": "Gather supplies. Make a sample craft.",
+          "instructionsHtml": "<p>Ask the children if they have ever been to a sporting event where the fans held up a big foam hand that declared that their team was number one. Give each child two pieces of construction paper. Have children draw a large hand that is making the “#1” gesture on each piece of paper (hands should be the same size). Have children write (or have the teacher write) “God Is #1” in the middle of one hand. Decorate both hands using the crayons/markers. Staple the two construction paper hands together so that their hand can be inserted into the bottom.</p>",
+          "instructionsText": "Ask the children if they have ever been to a sporting event where the fans held up a big foam hand that declared that their team was number one. Give each child two pieces of construction paper. Have children draw a large hand that is making the “#1” gesture on each piece of paper (hands should be the same size). Have children write (or have the teacher write) “God Is #1” in the middle of one hand. Decorate both hands using the crayons/markers. Staple the two construction paper hands together so that their hand can be inserted into the bottom.",
+          "previewImage": "/assets/artwork/005_c1_god_is_no1_hand.webp",
+          "templatePdf": "/media/printables/templates/story-005/Story005_Template_C1_God_Is_No1_Hand.pdf"
+        },
+        {
+          "ageGroup": "k2",
+          "optionNum": 2,
+          "title": "Pipe Cleaner Towers",
+          "supplies": "eight to ten pipe cleaners per child",
+          "beforeClass": "Gather supplies.",
+          "instructionsHtml": "<p>Give each child eight to ten pipe cleaners. Ask them to create the tallest building they can using the pipe cleaners. Provide helpful tips if they are having a hard time getting started. Praise their work, but also remind them how small even our best efforts are compared to what God can do.</p>",
+          "instructionsText": "Give each child eight to ten pipe cleaners. Ask them to create the tallest building they can using the pipe cleaners. Provide helpful tips if they are having a hard time getting started. Praise their work, but also remind them how small even our best efforts are compared to what God can do.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 1,
+          "title": "“God Is #1” Hand",
+          "supplies": "construction paper (two pieces per child), crayons/markers, stapler/staples",
+          "beforeClass": "Gather supplies. Make a sample craft.",
+          "instructionsHtml": "<p>Ask the children if they have ever been to a sporting event where the fans held up a big foam hand that declared that their team was number one. Give each child two pieces of construction paper. Have children draw a large hand that is making the “#1” gesture on each piece of paper (hands should be the same size). Have children write (or have the teacher write) “God Is #1” in the middle of one hand. Decorate both hands using the crayons/markers. Staple the two construction paper hands together so that their hand can be inserted into the bottom.</p>",
+          "instructionsText": "Ask the children if they have ever been to a sporting event where the fans held up a big foam hand that declared that their team was number one. Give each child two pieces of construction paper. Have children draw a large hand that is making the “#1” gesture on each piece of paper (hands should be the same size). Have children write (or have the teacher write) “God Is #1” in the middle of one hand. Decorate both hands using the crayons/markers. Staple the two construction paper hands together so that their hand can be inserted into the bottom.",
+          "previewImage": "/assets/artwork/005_c3_god_is_no1_hand.webp",
+          "templatePdf": "/media/printables/templates/story-005/Story005_Template_C3_God_Is_No1_Hand.pdf"
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 2,
+          "title": "Pipe Cleaner and Aluminum Foil Towers",
+          "supplies": "eight to ten pipe cleaners, two sheets of aluminum foil per child",
+          "beforeClass": "Gather supplies.",
+          "instructionsHtml": "<p>Give each child eight to ten pipe cleaners and two sheets of aluminum foil. Ask them to create the tallest building they can using the materials. Provide helpful tips if they are having a hard time getting started. Praise their work, but also remind them how small even our best efforts are compared to what God can do.</p>",
+          "instructionsText": "Give each child eight to ten pipe cleaners and two sheets of aluminum foil. Ask them to create the tallest building they can using the materials. Provide helpful tips if they are having a hard time getting started. Praise their work, but also remind them how small even our best efforts are compared to what God can do.",
+          "previewImage": null,
+          "templatePdf": null
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "label": "Coloring Page",
+      "path": "/media/printables/term-1/story-05/Coloring_Page_Story005.pdf",
+      "age": "k2"
+    },
+    {
+      "label": "Activity Page",
+      "path": "/media/printables/term-1/story-05/Activity_Page_Story005.pdf",
+      "age": "36"
+    },
+    {
+      "label": "K–2 Craft: God Is No. 1 Hand",
+      "path": "/media/printables/term-1/story-05/Template_C1_God_Is_No1_Hand_Story005.pdf",
+      "age": "k2"
+    },
+    {
+      "label": "K–2 Craft: “God Is #1” Hand",
+      "path": "/media/printables/templates/story-005/Story005_Template_C1_God_Is_No1_Hand.pdf",
+      "age": "k2"
+    },
+    {
+      "label": "3–6 Craft: “God Is #1” Hand",
+      "path": "/media/printables/templates/story-005/Story005_Template_C3_God_Is_No1_Hand.pdf",
+      "age": "36"
+    }
+  ],
+  "extras": [
+    {
+      "label": "Big Truth Square",
+      "path": "/media/printables/term-1/story-05/Big_Truth_Square_Story005.pdf"
+    },
+    {
+      "label": "Classroom Sign",
+      "path": "/media/printables/term-1/story-05/Classroom_Sign_Story005.pdf"
+    },
+    {
+      "label": "Verse Square",
+      "path": "/media/printables/term-1/story-05/Verse_Square_Story005.pdf"
+    }
+  ],
+  "parentFiles": [
+    {
+      "label": "Coloring Page",
+      "path": "/media/printables/term-1/story-05/Coloring_Page_Story005.pdf",
+      "age": "k2"
+    },
+    {
+      "label": "Activity Page",
+      "path": "/media/printables/term-1/story-05/Activity_Page_Story005.pdf",
+      "age": "36"
+    }
+  ]
+}

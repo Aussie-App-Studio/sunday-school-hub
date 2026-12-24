@@ -1,0 +1,207 @@
+{
+  "id": 2,
+  "slug": "story-002",
+  "story": 2,
+  "volume": "Vol 1: Pentateuch",
+  "term": 1,
+  "week": 2,
+  "defaultDate": "2027-02-14",
+  "title": "A Very Bad Day",
+  "passage": "Genesis 3",
+  "bibleGatewayUrl": "https://www.biblegateway.com/passage/?search=Genesis%203&version=ESV",
+  "youtubeId": "dqRNtoGjKqI",
+  "artwork": {
+    "card": "/assets/artwork/tbs-image-002.webp",
+    "banner": "/assets/artwork/header-background-image-002.webp",
+    "printablesPreview": "/assets/artwork/printables-image-002.webp"
+  },
+  "videoLoop": "/media/videos/story-002.mp4",
+  "read": {
+    "esvHtml": "<h3 id=\"p01003001_01-1\">The Fall</h3><p id=\"p01003001_03-1\" class=\"starts-chapter\"><b class=\"chapter-num\" id=\"v01003001-1\">3&nbsp;</b>Now the serpent was more crafty than any other beast of the field that the LORD God had made.</p><p id=\"p01003001_03-1\">He said to the woman, “Did God actually say, ‘You<sup class=\"footnote\"><a class=\"fn\" href=\"#f1-1\" id=\"fb1-1\">1</a></sup> shall not eat of any tree in the garden’?” <b class=\"verse-num\" id=\"v01003002-1\">2&nbsp;</b>And the woman said to the serpent, “We may eat of the fruit of the trees in the garden, <b class=\"verse-num\" id=\"v01003003-1\">3&nbsp;</b>but God said, ‘You shall not eat of the fruit of the tree that is in the midst of the garden, neither shall you touch it, lest you die.’” <b class=\"verse-num\" id=\"v01003004-1\">4&nbsp;</b>But the serpent said to the woman, “You will not surely die. <b class=\"verse-num\" id=\"v01003005-1\">5&nbsp;</b>For God knows that when you eat of it your eyes will be opened, and you will be like God, knowing good and evil.” <b class=\"verse-num\" id=\"v01003006-1\">6&nbsp;</b>So when the woman saw that the tree was good for food, and that it was a delight to the eyes, and that the tree was to be desired to make one wise,<sup class=\"footnote\"><a class=\"fn\" href=\"#f2-1\" id=\"fb2-1\">2</a></sup> she took of its fruit and ate, and she also gave some to her husband who was with her, and he ate. <b class=\"verse-num\" id=\"v01003007-1\">7&nbsp;</b>Then the eyes of both were opened, and they knew that they were naked. And they sewed fig leaves together and made themselves loincloths.</p><p id=\"p01003007_03-1\"><b class=\"verse-num\" id=\"v01003008-1\">8&nbsp;</b>And they heard the sound of the LORD God walking in the garden in the cool<sup class=\"footnote\"><a class=\"fn\" href=\"#f3-1\" id=\"fb3-1\">3</a></sup> of the day, and the man and his wife hid themselves from the presence of the LORD God among the trees of the garden. <b class=\"verse-num\" id=\"v01003009-1\">9&nbsp;</b>But the LORD God called to the man and said to him, “Where are you?”<sup class=\"footnote\"><a class=\"fn\" href=\"#f4-1\" id=\"fb4-1\">4</a></sup> <b class=\"verse-num\" id=\"v01003010-1\">10&nbsp;</b>And he said, “I heard the sound of you in the garden, and I was afraid, because I was naked, and I hid myself.” <b class=\"verse-num\" id=\"v01003011-1\">11&nbsp;</b>He said, “Who told you that you were naked? Have you eaten of the tree of which I commanded you not to eat?” <b class=\"verse-num\" id=\"v01003012-1\">12&nbsp;</b>The man said, “The woman whom you gave to be with me, she gave me fruit of the tree, and I ate.” <b class=\"verse-num\" id=\"v01003013-1\">13&nbsp;</b>Then the LORD God said to the woman, “What is this that you have done?” The woman said, “The serpent deceived me, and I ate.”</p><p id=\"p01003013_03-1\"><b class=\"verse-num\" id=\"v01003014-1\">14&nbsp;</b>The LORD God said to the serpent,</p><p class=\"block-indent\"><span class=\"begin-line-group\"></span><span id=\"p01003014_03-1\" class=\"line\">&nbsp;&nbsp;“Because you have done this,</span><br><span id=\"p01003014_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;cursed are you above all livestock</span><br><span id=\"p01003014_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and above all beasts of the field;</span><br><span id=\"p01003014_03-1\" class=\"line\">&nbsp;&nbsp;on your belly you shall go,</span><br><span id=\"p01003014_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and dust you shall eat</span><br><span id=\"p01003014_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;all the days of your life.</span><br><span id=\"p01003015_03-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v01003015-1\">15&nbsp;</b>&nbsp;&nbsp;I will put enmity between you and the woman,</span><br><span id=\"p01003015_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and between your offspring<sup class=\"footnote\"><a class=\"fn\" href=\"#f5-1\" id=\"fb5-1\">5</a></sup> and her offspring;</span><br><span id=\"p01003015_03-1\" class=\"line\">&nbsp;&nbsp;he shall bruise your head,</span><br><span id=\"p01003015_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and you shall bruise his heel.”</span><br><span class=\"end-line-group\"></span></p><p id=\"p01003015_03-1\"><b class=\"verse-num\" id=\"v01003016-1\">16&nbsp;</b>To the woman he said,</p><p class=\"block-indent\"><span class=\"begin-line-group\"></span><span id=\"p01003016_03-1\" class=\"line\">&nbsp;&nbsp;“I will surely multiply your pain in childbearing;</span><br><span id=\"p01003016_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;in pain you shall bring forth children.</span><br><span id=\"p01003016_03-1\" class=\"line\">&nbsp;&nbsp;Your desire shall be contrary to<sup class=\"footnote\"><a class=\"fn\" href=\"#f6-1\" id=\"fb6-1\">6</a></sup> your husband,</span><br><span id=\"p01003016_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;but he shall rule over you.”</span><br><span class=\"end-line-group\"></span></p><p id=\"p01003016_03-1\"><b class=\"verse-num\" id=\"v01003017-1\">17&nbsp;</b>And to Adam he said,</p><p class=\"block-indent\"><span class=\"begin-line-group\"></span><span id=\"p01003017_03-1\" class=\"line\">&nbsp;&nbsp;“Because you have listened to the voice of your wife</span><br><span id=\"p01003017_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and have eaten of the tree</span><br><span id=\"p01003017_03-1\" class=\"line\">&nbsp;&nbsp;of which I commanded you,</span><br><span id=\"p01003017_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;‘You shall not eat of it,’</span><br><span id=\"p01003017_03-1\" class=\"line\">&nbsp;&nbsp;cursed is the ground because of you;</span><br><span id=\"p01003017_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;in pain you shall eat of it all the days of your life;</span><br><span id=\"p01003018_03-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v01003018-1\">18&nbsp;</b>&nbsp;&nbsp;thorns and thistles it shall bring forth for you;</span><br><span id=\"p01003018_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and you shall eat the plants of the field.</span><br><span id=\"p01003019_03-1\" class=\"line\"><b class=\"verse-num inline\" id=\"v01003019-1\">19&nbsp;</b>&nbsp;&nbsp;By the sweat of your face</span><br><span id=\"p01003019_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;you shall eat bread,</span><br><span id=\"p01003019_03-1\" class=\"line\">&nbsp;&nbsp;till you return to the ground,</span><br><span id=\"p01003019_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;for out of it you were taken;</span><br><span id=\"p01003019_03-1\" class=\"line\">&nbsp;&nbsp;for you are dust,</span><br><span id=\"p01003019_03-1\" class=\"indent line\">&nbsp;&nbsp;&nbsp;&nbsp;and to dust you shall return.”</span><br><span class=\"end-line-group\"></span></p><p id=\"p01003019_03-1\"><b class=\"verse-num\" id=\"v01003020-1\">20&nbsp;</b>The man called his wife’s name Eve, because she was the mother of all living.<sup class=\"footnote\"><a class=\"fn\" href=\"#f7-1\" id=\"fb7-1\">7</a></sup> <b class=\"verse-num\" id=\"v01003021-1\">21&nbsp;</b>And the LORD God made for Adam and for his wife garments of skins and clothed them.</p><p id=\"p01003021_03-1\"><b class=\"verse-num\" id=\"v01003022-1\">22&nbsp;</b>Then the LORD God said, “Behold, the man has become like one of us in knowing good and evil. Now, lest he reach out his hand and take also of the tree of life and eat, and live forever—” <b class=\"verse-num\" id=\"v01003023-1\">23&nbsp;</b>therefore the LORD God sent him out from the garden of Eden to work the ground from which he was taken. <b class=\"verse-num\" id=\"v01003024-1\">24&nbsp;</b>He drove out the man, and at the east of the garden of Eden he placed the cherubim and a flaming sword that turned every way to guard the way to the tree of life.</p><div class=\"footnotes extra_text\"><h3>Footnotes</h3><p><span class=\"footnote\"><a href=\"#fb1-1\" id=\"f1-1\">[1]</a></span> <span class=\"footnote-ref\">3:1</span> <note class=\"explanation\" sub-class=\"plurality\">In Hebrew <i class=\"catch-word\">you</i> is plural in verses 1–5</note><br><span class=\"footnote\"><a href=\"#fb2-1\" id=\"f2-1\">[2]</a></span> <span class=\"footnote-ref\">3:6</span> <note class=\"alternative\">Or <i><span class=\"catch-word\">to</span> give insight</i></note><br><span class=\"footnote\"><a href=\"#fb3-1\" id=\"f3-1\">[3]</a></span> <span class=\"footnote-ref\">3:8</span> <note class=\"translation\" sub-class=\"original\">Hebrew <i>wind</i></note><br><span class=\"footnote\"><a href=\"#fb4-1\" id=\"f4-1\">[4]</a></span> <span class=\"footnote-ref\">3:9</span> <note class=\"explanation\" sub-class=\"plurality\">In Hebrew <i class=\"catch-word\">you</i> is singular in verses 9 and 11</note><br><span class=\"footnote\"><a href=\"#fb5-1\" id=\"f5-1\">[5]</a></span> <span class=\"footnote-ref\">3:15</span> <note class=\"translation\" sub-class=\"original\">Hebrew <i>seed</i>; so throughout Genesis</note><br><span class=\"footnote\"><a href=\"#fb6-1\" id=\"f6-1\">[6]</a></span> <span class=\"footnote-ref\">3:16</span> <note class=\"alternative\">Or <i>shall be toward</i> (see 4:7)</note><br><span class=\"footnote\"><a href=\"#fb7-1\" id=\"f7-1\">[7]</a></span> <span class=\"footnote-ref\">3:20</span> <note class=\"explanation\" sub-class=\"name-meaning\"><i class=\"catch-word\">Eve</i> sounds like the Hebrew for <i>life-giver</i> and resembles the word for <i class=\"catch-word\">living</i></note></p></div>",
+    "bibleAudio": null,
+    "storybookHtml": "<p>Never trust a snake. Sometime after the beginning that began so well, everything began to fall apart. It all started one day when a snake slithered up to Eve.</p><p>“Did God actually say . . .”</p><p>That’s what that devilish snake whispered to the woman. See, God had put a special tree in the middle of the garden. It was a testing tree, an off-limits tree. It was called the tree of the knowledge of good and evil, and God told Adam not to eat of it.</p><p>The problem wasn’t knowledge itself. God wanted the man and the woman to learn and grow and do good things in the world. The problem was thinking that we get to decide what is right and wrong. That’s what the tree stood for—God’s authority to call the shots.</p><p>But that’s what Satan hates about God. And, it turns out, that’s what a lot of people hate about God too. We like to do things our way. We like to be the boss of ourselves. We like to be the boss of other people. We even like to be the boss of God.</p><p>So Eve doubted God and believed the serpent. She thought the devil was on her side and God was against her. She thought the snake was sweet and God’s commands were bitter. But when Adam and Eve ate the fruit from the off-limits tree, they quickly learned that it never pays to go against God’s way.</p><p>Because of Adam’s one sin, sin and all its messes came into the world for everyone. Life would be hard from then on. The ground would be hard. Work would be hard. Marriage would be hard. Having babies would be hard. And death would be really hard. What a rotten day—the second-worst day in the history of the world.</p><p>And yet, before you close this book and crawl under your covers and cry, you need to know that just as all the bad things began to happen, God’s promise was beginning too. He promised that one day there would be a Snake Crusher to flatten that slimy serpent and save his sinful people.</p><p>A war was about to begin. But God had already guaranteed that because of a great one to come, the good guys would win.</p>",
+    "storybookAudio": null
+  },
+  "teach": {
+    "bigPicture": {
+      "meta": "At the beginning of your lesson, build anticipation by introducing the setting and the significance of what is about to happen in this week's story. {5 minutes}",
+      "html": "<p>Last lesson we explored how our amazing God created everything out of nothing. He created the sun, moon, and stars. The land and waters. The animals, birds, insects, and fish. It was good day after good day. Then, on the sixth day, God made man and woman. That was a very good day!</p><p>Next, our very good God placed his very good people in a very perfect place: the garden of Eden. This is the special place that Adam and Eve would work, play, and raise their family. It was the most beautiful place you can ever imagine. There was a clear blue river that flowed throughout the garden and watered all the trees. The trees grew. And each tree was amazing to look at and had delicious fruit. Maybe they ate coconuts, apples, and oranges. Yum! There was a special tree in the garden called the tree of the knowledge of good and evil. The Lord God gave Adam one command: “You may surely eat of every tree of the garden, but of the tree of the knowledge of good and evil you shall not eat, for in the day that you eat of it you shall surely die” (Gen. 2:16–17). This tree was off-limits. Do you think Adam will keep this command? Let’s find out.</p>"
+    },
+    "teachTheStory": {
+      "meta": "Teach your students what this story tells us about God and about us. {5 minutes}",
+      "html": "<p>Remember all the trees in the garden? Remember the off-limits tree? Remember God’s command to Adam? “You can eat of every tree except the tree of the knowledge of good and evil.” Remember the warning? “For if you eat of that tree you shall surely die” (see Gen. 2:16–17) This special tree was a testing tree. God put it in the garden to see if Adam and Eve would obey and trust him to tell them right from wrong.</p><p>But did Adam and Eve listen to God? No. They listened to Satan. One day Satan, in the form of a snake, slithered into the garden. Adam and Eve were not afraid of snakes because all of God’s creatures were created good. Adam named a snake “snake,” just like he named a dog “dog,” a beaver “beaver,” and a Rasberry crazy ant, well, “Rasberry crazy ant.” That’s a real bug!</p><p>The snake slithered around Eve. He wanted to trick and deceive her. He asked, “Did God actually say, ‘You shall not eat of any tree in the garden?’” She replied, “We may eat of the fruit of all the trees except the tree in the middle. Because if you even touch that tree you will die” (see Gen. 3:2–3). The snake hissed, then laughed. “Ha!” He said, “You won’t die. God just wants to keep good things from you!”</p><p>But is that true? Did God lie? She looked at the tree. She was tempted. Tricked. Adam was too. In fact, he was there with her. He should have said, “Stop, Eve! Trust God.” But he said nothing. He wanted knowledge like only God had. He wanted to be more than God’s image bearer. He wanted to be God. He had believed Satan’s lie. The fruit looked so beautiful and so good. Too good not to touch, taste, and eat. Eve grabbed the fruit from the off-limits tree. She bit it. She gave Adam a bite too. They had disobeyed God’s one command. Right away, Adam knew it. Eve knew it. God knew it.</p><p>God sent them out of the garden. And he cursed his perfect world. The ground would be hard. Work would be hard. Marriage would be hard. Having babies would be hard. And death would soon come to everyone. It was a very bad day.</p>"
+    },
+    "bigTruth": {
+      "meta": "The main takeaway for your kids this week is …",
+      "text": "Sin, suffering, and death came into the world because Adam disobeyed God."
+    },
+    "gospelConnection": {
+      "meta": "Show how the story points to Jesus and his rescue mission as the snake crusher. {5 minutes}",
+      "html": "<p>It was a very bad day. God cursed the snake, the man, and the woman. He promised that hardship and death would come to every human. (And it has!) But he also promised a new start. A fresh start. Adam and Eve would die, but not right away. Eve would have children. More than that (much more than that!), one of her offspring—a child that would come from her children’s children’s children’s children—would deal with the snake. Let’s call him the Snake Crusher. We know him as Jesus.</p><p>Jesus fulfilled the mysterious promise God made:</p><p>I will put enmity between you [Satan] and the woman,</p><p>and between your offspring and her offspring;</p><p>he shall bruise your head,</p><p>and you shall bruise his heel. (Gen. 3:15)</p><p>Satan would hurt Eve’s offspring. He “bruised” Jesus. Jesus died. And yet, the Bible tells us that when Jesus died, he destroyed Satan. He crushed the snake! And God kept his amazing promise to Adam and Eve. Yes, Jesus’s worst day was our best day.</p>"
+    }
+  },
+  "engage": {
+    "discussion": {
+      "meta": "Discuss the story in small groups using the following questions. {10–15 minutes}",
+      "questions": [
+        {
+          "question": "After God gave Adam a command not to eat from one special tree, what did the snake say to Eve to try to get her to disobey God? How did Adam and Eve respond? How do you think they should have responded?",
+          "takeaway": "Sin is doubting God and choosing to disobey him."
+        },
+        {
+          "question": "When Adam and Eve ate the fruit, who were they choosing to believe? What happened to them because they listened to the snake? What are some ways choosing to sin has damaged you and your relationship with God?",
+          "takeaway": "We all choose to sin for different reasons, but it always damages us and our relationship with God."
+        },
+        {
+          "question": "What happened to the whole world as a result of Adam’s sin?",
+          "takeaway": "Sin, suffering, and death came into the world through Adam’s disobedience."
+        },
+        {
+          "question": "What promise did God make to Adam and Eve after they disobeyed? How did God keep it?",
+          "takeaway": "Jesus crushed the snake by dying on the cross. God kept his promise!"
+        }
+      ]
+    },
+    "memoryVerse": {
+      "meta": "Recite the Memory Verse with your class. Practice memorizing it together. {5–10 minutes}",
+      "text": "I will put enmity between you and the woman, and between your offspring and her offspring; he shall bruise your head, and you shall bruise his heel.",
+      "reference": "Genesis 3:15"
+    },
+    "activities": {
+      "meta": "Use the following coloring and activity sheets, or choose from the additional activity suggestions below. {10–15 minutes}",
+      "items": [
+        {
+          "ageGroup": "k2",
+          "optionNum": 1,
+          "title": "Obedience Tag",
+          "supplies": "two sheets of white paper, tape, black marker",
+          "beforeClass": "Gather supplies. Write Obey on both sheets of paper and tape on two walls facing each other.",
+          "instructionsHtml": "<p>Have the class line up on one side of the classroom. Choose one “snake” for every five to ten kids in class and ask them to come to the middle of the room. Tell the class the goal is to “obey” by running to the opposite wall without getting tagged by a snake. Tell the snakes that the goal is to tag as many kids as possible. If a snake tags someone, that child is out. Go until there is either only one student left (obedience wins!) or the snakes are left (snakes win!). Remind students that Satan will often try to stop us from obeying, but it is always good to obey.</p>",
+          "instructionsText": "Have the class line up on one side of the classroom. Choose one “snake” for every five to ten kids in class and ask them to come to the middle of the room. Tell the class the goal is to “obey” by running to the opposite wall without getting tagged by a snake. Tell the snakes that the goal is to tag as many kids as possible. If a snake tags someone, that child is out. Go until there is either only one student left (obedience wins!) or the snakes are left (snakes win!). Remind students that Satan will often try to stop us from obeying, but it is always good to obey.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "k2",
+          "optionNum": 2,
+          "title": "Domino Reaction",
+          "supplies": "ten dominoes for every two students",
+          "beforeClass": "Gather supplies.",
+          "instructionsHtml": "<p>Provide ten dominoes to every two children. Show them how to make a “train” of dominoes and then ask them to make their own train using the ten dominoes. After knocking down the dominoes, talk about how one sin often leads to more sins and impacts many people.</p>",
+          "instructionsText": "Provide ten dominoes to every two children. Show them how to make a “train” of dominoes and then ask them to make their own train using the ten dominoes. After knocking down the dominoes, talk about how one sin often leads to more sins and impacts many people.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 1,
+          "title": "Obedience Tag",
+          "supplies": "two sheets of white paper, tape, black marker",
+          "beforeClass": "Gather supplies. Write Obey on both sheets of paper and tape on two walls facing each other.",
+          "instructionsHtml": "<p>Have the class line up on one side of the classroom. Choose one “snake” for every five to ten kids in your class and ask them to come to the middle of the room. Tell the class the goal is to “obey” by running to the opposite wall without getting tagged by a snake. Tell the snakes that the goal is to tag as many kids as possible. If a snake tags someone, that child is out. Go until there is either only one student left (obedience wins!) or the snakes are left (snakes win!). Remind students that Satan will often try to stop us from obeying, but it is always good to obey.</p>",
+          "instructionsText": "Have the class line up on one side of the classroom. Choose one “snake” for every five to ten kids in your class and ask them to come to the middle of the room. Tell the class the goal is to “obey” by running to the opposite wall without getting tagged by a snake. Tell the snakes that the goal is to tag as many kids as possible. If a snake tags someone, that child is out. Go until there is either only one student left (obedience wins!) or the snakes are left (snakes win!). Remind students that Satan will often try to stop us from obeying, but it is always good to obey.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 2,
+          "title": "Two Truths and a Lie",
+          "supplies": "none",
+          "beforeClass": "",
+          "instructionsHtml": "<p>Have children sit in a circle. Give them a minute to think of two true things about themselves and one lie. Go around the circle allowing each child to share his or her three statements. (Example: “I have a pet turtle. I sing in the shower. I went to Iceland for my birthday.”) Other children raise their hands and guess which statement the child shared is a lie. Remind students that God wants us to know truth and not be tricked by the lies of Satan.</p>",
+          "instructionsText": "Have children sit in a circle. Give them a minute to think of two true things about themselves and one lie. Go around the circle allowing each child to share his or her three statements. (Example: “I have a pet turtle. I sing in the shower. I went to Iceland for my birthday.”) Other children raise their hands and guess which statement the child shared is a lie. Remind students that God wants us to know truth and not be tricked by the lies of Satan.",
+          "previewImage": null,
+          "templatePdf": null
+        }
+      ]
+    },
+    "crafts": {
+      "meta": "Choose from the following craft suggestions depending on time, age ranges, and group size. {10–15 minutes}",
+      "items": [
+        {
+          "ageGroup": "k2",
+          "optionNum": 1,
+          "title": "Sin vs. Obedience Signs",
+          "supplies": "paper plates, popsicle sticks, decorating items (markers/crayons, stickers, mini pom-poms, sequins, ribbon, etc.), tape, stapler",
+          "beforeClass": "Gather supplies. Teacher labels one paper plate with the word Obey and one paper plate with the word Sin (make one set for each child).",
+          "instructionsHtml": "<p>Give each student their set of two labeled plates. Ask students to decorate the <em>Obey</em> plate as beautifully as possible and to decorate the <em>Sin</em> plate as ugly as possible. When students are done, tape the popsicle stick to the back of one plate. Then staple the two plates together so that the decorations are facing outwards. These signs can remind children how wonderful obedience is and how horrible sin is.</p>",
+          "instructionsText": "Give each student their set of two labeled plates. Ask students to decorate the Obey plate as beautifully as possible and to decorate the Sin plate as ugly as possible. When students are done, tape the popsicle stick to the back of one plate. Then staple the two plates together so that the decorations are facing outwards. These signs can remind children how wonderful obedience is and how horrible sin is.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "k2",
+          "optionNum": 2,
+          "title": "Watercolor Crayon Obey Artwork",
+          "supplies": "watercolor paints, cups of water, paintbrushes, white crayons, cardstock paper",
+          "beforeClass": "Gather supplies. Prepare cardstock paper by writing obey in bubble letters on each sheet (one per child).",
+          "instructionsHtml": "<p>Use white crayon to color in bubble letters that say <span class=\"small-caps\">obey</span>. Encourage children to press hard with the white crayon and fill in the letters completely. Next, have children use watercolors to paint the entire picture with different colors of their choosing. The wax of the crayon will keep the word <span class=\"small-caps\">obey</span> white. Remind children that obedience stands out. Note: You may want to do this craft at the beginning of class so the paint has time to dry.</p>",
+          "instructionsText": "Use white crayon to color in bubble letters that say obey. Encourage children to press hard with the white crayon and fill in the letters completely. Next, have children use watercolors to paint the entire picture with different colors of their choosing. The wax of the crayon will keep the word obey white. Remind children that obedience stands out. Note: You may want to do this craft at the beginning of class so the paint has time to dry.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 1,
+          "title": "Sin vs. Obedience Signs",
+          "supplies": "paper plates, popsicle sticks, decorating items (markers/crayons, stickers, mini pom-poms, sequins, ribbon, etc.), tape, stapler",
+          "beforeClass": "Gather supplies. Teacher labels one paper plate with the word Obey and one paper plate with the word Sin (make one set for each child).",
+          "instructionsHtml": "<p>Give each student a set of two labeled plates. Ask students to decorate the <em>Obey</em> plate as beautifully as possible and to decorate the <em>Sin</em> plate as ugly as possible. When students are done, tape the popsicle stick to the back of one plate. Then staple the two plates together so that the decorations are facing outwards. These signs can remind children how wonderful obedience is and how horrible sin is.</p>",
+          "instructionsText": "Give each student a set of two labeled plates. Ask students to decorate the Obey plate as beautifully as possible and to decorate the Sin plate as ugly as possible. When students are done, tape the popsicle stick to the back of one plate. Then staple the two plates together so that the decorations are facing outwards. These signs can remind children how wonderful obedience is and how horrible sin is.",
+          "previewImage": null,
+          "templatePdf": null
+        },
+        {
+          "ageGroup": "36",
+          "optionNum": 2,
+          "title": "Watercolor Crayon Obey Artwork",
+          "supplies": "watercolor paints, cups of water, paintbrushes, white crayons, cardstock paper",
+          "beforeClass": "Gather supplies. Prepare cardstock paper by writing obey in bubble letters on each sheet (one per child).",
+          "instructionsHtml": "<p>Use white crayon to color in bubble letters that say <span class=\"small-caps\">obey</span>. Encourage children to press hard with the white crayon and fill in the letters completely. Next, have children use watercolors to paint the entire picture with different colors of their choosing. The wax of the crayon will keep the word <span class=\"small-caps\">obey</span> white. Remind children that obedience stands out. Note: You may want to do this craft at the beginning of class so the paint has time to dry.</p>",
+          "instructionsText": "Use white crayon to color in bubble letters that say obey. Encourage children to press hard with the white crayon and fill in the letters completely. Next, have children use watercolors to paint the entire picture with different colors of their choosing. The wax of the crayon will keep the word obey white. Remind children that obedience stands out. Note: You may want to do this craft at the beginning of class so the paint has time to dry.",
+          "previewImage": null,
+          "templatePdf": null
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "label": "Coloring Page",
+      "path": "/media/printables/term-1/story-02/Coloring_Page_Story002.pdf",
+      "age": "k2"
+    },
+    {
+      "label": "Activity Page",
+      "path": "/media/printables/term-1/story-02/Activity_Page_Story002.pdf",
+      "age": "36"
+    }
+  ],
+  "extras": [
+    {
+      "label": "Big Truth Square",
+      "path": "/media/printables/term-1/story-02/Big_Truth_Square_Story002.pdf"
+    },
+    {
+      "label": "Classroom Sign",
+      "path": "/media/printables/term-1/story-02/Classroom_Sign_Story002.pdf"
+    },
+    {
+      "label": "Verse Square",
+      "path": "/media/printables/term-1/story-02/Verse_Square_Story002.pdf"
+    }
+  ],
+  "parentFiles": [
+    {
+      "label": "Coloring Page",
+      "path": "/media/printables/term-1/story-02/Coloring_Page_Story002.pdf",
+      "age": "k2"
+    },
+    {
+      "label": "Activity Page",
+      "path": "/media/printables/term-1/story-02/Activity_Page_Story002.pdf",
+      "age": "36"
+    }
+  ]
+}

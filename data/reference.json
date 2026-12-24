@@ -1,0 +1,343 @@
+{
+  "howToUse": {
+    "intro": [
+      "The Biggest Story Curriculum includes 104 lessons designed to help children understand God's plan to redeem the world through his Son, Jesus, by leading them through the overarching story of the Bible over the course of roughly two years. Created from the ground up by a team of pastors, children's ministry workers, and content creators, the curriculum features guided lessons that can be used in Sunday school, children's church, or homeschooling contexts.",
+      "A major strength of The Biggest Story Curriculum is its modular design, allowing teachers to pick and choose which components to use based on the age of the students, specific educational goals, or available time.",
+      "The chart below shows suggested components for 30-, 45-, and 60-minute class times."
+    ],
+    "matrix": [
+      {
+        "phase": "Teach",
+        "name": "The Big Picture",
+        "time": "5 minutes",
+        "min30": false,
+        "min45": true,
+        "min60": true
+      },
+      {
+        "phase": "Teach",
+        "name": "Tell the Story",
+        "time": "5–10 minutes",
+        "min30": true,
+        "min45": true,
+        "min60": true
+      },
+      {
+        "phase": "Teach",
+        "name": "Teach the Story",
+        "time": "10 minutes",
+        "min30": false,
+        "min45": true,
+        "min60": true
+      },
+      {
+        "phase": "Teach",
+        "name": "Gospel Connection",
+        "time": "5 minutes",
+        "min30": true,
+        "min45": true,
+        "min60": true
+      },
+      {
+        "phase": "Engage",
+        "name": "Discuss the Story",
+        "time": "10 minutes",
+        "min30": false,
+        "min45": false,
+        "min60": true
+      },
+      {
+        "phase": "Engage",
+        "name": "Activities",
+        "time": "10–15 minutes",
+        "min30": true,
+        "min45": true,
+        "min60": true
+      },
+      {
+        "phase": "Engage",
+        "name": "Crafts",
+        "time": "10–15 minutes",
+        "min30": false,
+        "min45": false,
+        "min60": true
+      }
+    ],
+    "sections": [
+      {
+        "phase": "1 Read",
+        "items": [
+          {
+            "heading": "Before The Lesson",
+            "paragraphs": [
+              "This section highlights the Bible passage that teachers should read and meditate on before teaching the lesson. For a few lessons that cover longer passages, this section offers a focus passage to review within that larger context. It also includes a simple checklist designed to guide teachers as they review the lesson and prepare to teach."
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "2 Teach",
+        "items": [
+          {
+            "heading": "The Big Picture",
+            "paragraphs": [
+              "5 minutes",
+              "This section helps the teacher understand and summarize how the lesson connects with previous lessons and the overarching story of the Bible. Teachers are encouraged to review this section ahead of time, summarizing it in their own words at the beginning of the class."
+            ]
+          },
+          {
+            "heading": "Tell The Story",
+            "paragraphs": [
+              "5–10 minutes",
+              "After reviewing how the lesson fits into the preceding lessons and the overarching story of the Bible, teachers progress to telling the current week's story. This can be done in one of three ways: (1) watching the relevant animated video for that particular story, (2) reading the relevant Bible passage out loud to the class, or (3) reading the relevant story from The Biggest Story Bible Storybook."
+            ]
+          },
+          {
+            "heading": "Teach The Story",
+            "paragraphs": [
+              "10 minutes",
+              "This section provides some suggested teaching points to emphasize as teachers seek to reiterate the key themes from the story. While this section is written as a script, it can also be used as a launching pad for teachers to unpack the story for their class in ways that will serve their specific students. Don't miss the Big Truth. In the margin next to this section, teachers will find the Big Truth—a short sentence summarizing the main point of the lesson. Consider emphasizing the Big Truth throughout the lesson by saying it together as a class, incorporating it into an activity, or writing it on a craft."
+            ]
+          },
+          {
+            "heading": "Gospel Connection",
+            "paragraphs": [
+              "5 minutes",
+              "Similar to the Teach the Story section, this section can be used as a script or as a guide to help teachers show their kids how the lesson connects to the Bible's big story of redemption through Christ. Teachers are encouraged to close the teaching portion of the lesson by emphasizing how the story points to Jesus— the Snake Crusher—and his plan to save people from their sin."
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "3 Engage",
+        "items": [
+          {
+            "heading": "Discuss The Story",
+            "paragraphs": [
+              "10 minutes",
+              "Designed for use in smaller groups, the discussion questions listed in this section are a great way to help kids go deeper in their understanding of the story and why it matters. The questions listed here are intended to foster interactive group conversation between teachers and students.",
+              "Don't miss the Memory Verse. In the margin next to this section, teachers will find a Memory Verse for the lesson. These verses reinforce the main point of the lesson and are short enough for kids to memorize in a week. Consider handing out a Biggest Story Verse Card to each child as a fun tool to take home as they seek to memorize the verse."
+            ]
+          },
+          {
+            "heading": "Activities",
+            "paragraphs": [
+              "10–15 minutes",
+              "Each lesson includes a number of suggested activities that are designed to pair well with the story. These activities are broken up into two age ranges (K–2nd and 3rd–5th) and include simple instructions along with a list of necessary supplies. Teachers can also download and print a coloring page and an activity page for each lesson for each student to work on in class or take home."
+            ]
+          },
+          {
+            "heading": "Crafts",
+            "paragraphs": [
+              "10–15 minutes",
+              "Each lesson includes a number of suggested crafts that connect to the story in some way. These crafts are broken up into two age ranges (K–2nd and 3rd–5th) and include recommended preparation before the class begins, a list of necessary supplies, and simple instructions for doing the craft in class."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "forFamilies": {
+    "title": "Share the Story as a Family",
+    "subtitle": "Simple ways to continue Sunday's Bible story around the dinner table, in the car, or at bedtime.",
+    "introVideoId": "0lNlqvk6P_A",
+    "tips": [
+      {
+        "title": "Watch Together",
+        "text": "Rewatch this week's short animated Bible story video together on Sunday afternoon or during the week to spark conversation."
+      },
+      {
+        "title": "Read the Passage",
+        "text": "Tap the Bible reference link on any lesson to read the Scripture passage together from BibleGateway (ESV)."
+      },
+      {
+        "title": "Talk Through the Big Truth",
+        "text": "Use the Big Truth summary and 2–3 Discussion Questions over dinner or on the drive home to help kids see how the story points to Jesus."
+      },
+      {
+        "title": "Practice the Memory Verse",
+        "text": "Open the Memory Verse display card on a phone or tablet and recite it together a few times during the week."
+      },
+      {
+        "title": "Print Coloring & Activity Sheets",
+        "text": "Every lesson includes free Coloring and Activity pages—great for quiet time at home or catching up if your child was away on Sunday."
+      }
+    ]
+  },
+  "forTeachers": {
+    "title": "Teaching The Biggest Story at HopeCCC",
+    "subtitle": "104 Bible stories (plus Easter and Christmas specials) taking kids from Genesis to Revelation to see Jesus at the center of Scripture.",
+    "introVideoId": "JgH8g72ilfY"
+  },
+  "faq": [
+    {
+      "heading": "The Biggest Story Suite",
+      "items": [
+        {
+          "question": "What products are available in the Biggest Story suite?",
+          "answerHtml": "You can see a full list of products from The Biggest Story suite\n        <a href=\"https://uploads.crossway.org/extra/tbs-suite-spring-2027.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>."
+        }
+      ]
+    },
+    {
+      "heading": "The Biggest Story Curriculum (General)",
+      "items": [
+        {
+          "question": "What Biggest Story Curriculum products are available?",
+          "answerHtml": "The complete <em>Biggest Story Curriculum</em> is available as a <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\">box set</a>\n        and <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-pdf-download-ebook/\" target=\"_blank\" rel=\"noopener noreferrer\">PDF download</a>.\n        Individual print volumes of the curriculum are also available, as well\n        as standalone\n        <a href=\"https://www.crossway.org/books/the-biggest-story-activity-book-layflat/\" target=\"_blank\" rel=\"noopener noreferrer\">activity</a>\n        and <a href=\"https://www.crossway.org/books/the-biggest-story-coloring-book-layflat/\" target=\"_blank\" rel=\"noopener noreferrer\">coloring books</a>\n        and special curriculum for <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-easter-lessons-tpb/\" target=\"_blank\" rel=\"noopener noreferrer\">Easter</a> and <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-christmas-lesson-tpb/\" target=\"_blank\" rel=\"noopener noreferrer\">Christmas</a>. (Note: all curriculum\n        content, including activity and coloring pages, can be found in\n        <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum Box Set</em></a>.)\n        <a href=\"https://www.crossway.org/books/the-biggest-story-preschool-curriculum-box-se-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Preschool Curriculum</em></a>\n        is also available, which adapts the same lessons for ages 3–5."
+        },
+        {
+          "question": "What age groups is your curriculum made for?",
+          "answerHtml": "<a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum</em></a> was designed for grades K–5.\n        The same content has also been adapted into\n        <a href=\"https://www.crossway.org/books/the-biggest-story-preschool-curriculum-box-se-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Preschool Curriculum</em></a>,\n        giving leaders another option for teaching\n        children ages 3–5. The Bible lessons in both curriculum sets mirror\n        each other, so churches can run them concurrently with separate age\n        groups."
+        },
+        {
+          "question": "What Biggest Story Preschool Curriculum products are available?",
+          "answerHtml": "The complete <em>Biggest Story Preschool Curriculum</em> is available as\n        a <a href=\"https://www.crossway.org/books/the-biggest-story-preschool-curriculum-box-se-box/\" target=\"_blank\" rel=\"noopener noreferrer\">box set</a>\n        and PDF download. Individual print volumes of the curriculum are also\n        available, as well as a standalone\n        <a href=\"https://www.crossway.org/books/the-biggest-story-preschool-curriculum-volu-tpb-6/\" target=\"_blank\" rel=\"noopener noreferrer\">coloring book</a>.\n        (Note: all curriculum content, including coloring pages, can be found in\n        <a href=\"https://www.crossway.org/books/the-biggest-story-preschool-curriculum-box-se-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Preschool Curriculum Box Set</em></a>.)"
+        },
+        {
+          "question": "Do you have additional curriculum resources for Christmas and Easter?",
+          "answerHtml": "Yes, <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-easter-lessons-tpb/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum, Easter Lessons</em></a>\n        and <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-christmas-lesson-tpb/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum, Christmas Lessons</em></a>\n        are available separately and easily fit into a church's program."
+        },
+        {
+          "question": "What resources are designed to be used alongside The Biggest Story Curriculum?",
+          "answerHtml": "The curriculum is designed to be used on its own, but lessons can be\n        supplemented with a number of resources, including\n        <a href=\"https://www.crossway.org/books/the-biggest-story-bible-storybook-hcj/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Bible Storybook</em></a>;\n        <a href=\"https://www.crossway.org/books/the-biggest-story-posters-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Posters</em></a>;\n        <a href=\"https://www.crossway.org/books/the-biggest-story-verse-cards-cards/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Verse Cards</em></a>;\n        <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-christmas-lesson-tpb/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum, Christmas Lessons</em></a>;\n        and <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-easter-lessons-tpb/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum, Easter Lessons</em></a>."
+        },
+        {
+          "question": "What does The Biggest Story Curriculum aim to achieve over its course?",
+          "answerHtml": "The curriculum aims to introduce children grades K–5 to the big\n        story of the Bible in a more formal environment, such as a church\n        classroom or school setting. No matter what timeline the lessons are\n        used in, children will walk away from the lessons having grown in their\n        understanding and appreciation of the overarching story of Scripture\n        from Genesis to Revelation."
+        },
+        {
+          "question": "How dependent is the curriculum on The Biggest Story Bible Storybook by Kevin DeYoung?",
+          "answerHtml": "The curriculum lessons and the chapters in the storybook are based on\n        the same Scripture passages, but the curriculum is not dependent on the\n        storybook. To present the Bible passage for each lesson, you can either\n        read from the Bible, read from\n        <a href=\"https://www.crossway.org/books/the-biggest-story-bible-storybook-hcj/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Bible Storybook</em></a>,\n        show the animated videos (which are based on the storybook), or read\n        from <a href=\"https://www.crossway.org/books/the-biggest-story-posters-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Posters</em></a>."
+        },
+        {
+          "question": "Is The Biggest Story Bible Storybook included with the curriculum?",
+          "answerHtml": "<em>The Biggest Story Bible Storybook</em> content is not included in\n        the <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\">6-volume set</a>.\n        Both\n        <a href=\"https://www.crossway.org/books/the-biggest-story-bible-storybook-hcj/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Bible Storybook</em></a>\n        and <a href=\"https://www.crossway.org/books/the-biggest-story-posters-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Posters</em></a>\n        include the full Bible stories by Kevin DeYoung and are available for\n        purchase separately."
+        },
+        {
+          "question": "How is the curriculum structured?",
+          "answerHtml": "The curriculum lessons walk through the big story of the Bible,\n        featuring select passages beginning in Genesis. There are 52 lessons\n        from the Old Testament and 52 lessons from the New Testament."
+        },
+        {
+          "question": "How long will it take to work through the complete curriculum?",
+          "answerHtml": "Depending on the desired pace and schedule, it should take 2–3\n        years to complete all 104 lessons in the curriculum."
+        },
+        {
+          "question": "What are the different components of each curriculum lesson?",
+          "answerHtml": "Lessons are divided into three broad sections: Read, Teach, and Engage.\n        <ul>\n          <li>\n            The Read section contains the following components: A prompt to read\n            the Bible passage and Before the Lesson preparation tips (5 minutes).\n          </li>\n          <li>\n            The Teach section contains the following components: The Big Picture\n            introduction (5 minutes), Tell the Story presentation (5–10 minutes),\n            Teach the Story script, and Gospel Connection summary.\n          </li>\n          <li>\n            The Engage section contains the following components: Discuss the\n            Story conversation guide (10 minutes), Activities (10–15 minutes),\n            Memory Verse, and Crafts (10–15 minutes).\n          </li>\n          <li>\n            There is also a coloring page and activity sheet available for each\n            lesson. These pages can be downloaded for free from\n            TheBiggestStory.com or copied\n            from <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-volume-6-tpb/\" target=\"_blank\" rel=\"noopener noreferrer\">volume 6</a>\n            of the curriculum set.\n          </li>\n        </ul>"
+        },
+        {
+          "question": "Can lesson plans be customized for different time durations, age ranges, and class sizes?",
+          "answerHtml": "A major strength of <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum</em></a> is its modular\n        design, which allows teachers to pick and choose the components they'll\n        use based on the age of the students, specific educational goals, or\n        available time. (The curriculum contains\n        <a href=\"https://uploads.crossway.org/extra/pdf-tbsc-usage-examples-summer-fall-2023.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">sample lesson plans</a>\n        offering examples for different time durations: 30-, 45-, and 60-minute\n        class times.)"
+        },
+        {
+          "question": "Can one lesson be used over two different class hours (e.g. Sunday school and children's church)?",
+          "answerHtml": "Yes, because each lesson is already broken up into modular sections, it\n        can easily be covered using two class hours. This may require that\n        teachers fill extra time with snacks, supplementary activities,\n        discussion time, or play time."
+        },
+        {
+          "question": "Who created the curriculum?",
+          "answerHtml": "Crossway partnered with award-winning artists, pastors, curriculum\n        developers, Sunday school teachers, animators, and software developers\n        to create <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum</em></a>."
+        },
+        {
+          "question": "Can I use this curriculum for my entire K–5 children's ministry?",
+          "answerHtml": "<a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum</em></a> was designed with children in\n        kindergarten through fifth grade in mind. Teachers who use these lessons\n        with their entire group are encouraged to consider the age of their\n        class when telling the story and asking questions. In <em>The Biggest\n        Story Curriculum</em>, activities and crafts in each lesson are broken up\n        into two age ranges: K–2nd and 3rd–5th.\n        <a href=\"https://www.crossway.org/books/the-biggest-story-preschool-curriculum-box-se-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Preschool Curriculum</em></a>\n        adapts each lesson and activity for\n        preschoolers, giving teachers the option to run the same lessons\n        concurrently with separate K–2nd and 3rd–5th groups."
+        },
+        {
+          "question": "Can I reproduce the coloring and activity pages for each lesson?",
+          "answerHtml": "Yes. Coloring and activity pages are also available as free downloads at\n        TheBiggestStory.com."
+        },
+        {
+          "question": "Does the curriculum line up with the yearly calendar and holidays (i.e., are there lessons related to Christmas and Easter during those seasons)?",
+          "answerHtml": "<a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum</em></a> is not organized around the yearly\n        calendar, so it can be started at any point during the year. Complete\n        lessons for\n        <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-easter-lessons-tpb/\" target=\"_blank\" rel=\"noopener noreferrer\">Easter</a>\n        and <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-christmas-lesson-tpb/\" target=\"_blank\" rel=\"noopener noreferrer\">Christmas</a>\n        are available separately and have been designed to easily add to your\n        program."
+        },
+        {
+          "question": "Can I jump around in the curriculum, or do the lessons build on each other?",
+          "answerHtml": "While individual lessons were written as self-contained units and may be\n        used at any time, depending on your group's needs, the curriculum's full\n        value is enjoyed when it is taught linearly. The Bible's overarching\n        story of redemption develops progressively from Genesis to Revelation,\n        and this curriculum is designed to help children learn more about that\n        development."
+        },
+        {
+          "question": "How do the animated videos relate to the curriculum and the storybook?",
+          "answerHtml": "The animated videos, narrated by Michael Reeves, feature the full text\n        of the stories contained in\n        <a href=\"https://www.crossway.org/books/the-biggest-story-bible-storybook-hcj/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Bible Storybook</em></a>\n        by Kevin DeYoung."
+        },
+        {
+          "question": "What options are available for playing the videos?",
+          "answerHtml": "You can stream the videos or download them for free from the website.\n        If you want to watch the videos offline, you'll need to download them\n        first or purchase\n        <a href=\"https://www.crossway.org/books/the-biggest-story-bible-storybook-videos-dvd/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Bible Storybook Videos</em></a>\n        DVD."
+        },
+        {
+          "question": "Can I download the videos?",
+          "answerHtml": "Yes. All videos are freely available to download from\n        TheBiggestStory.com."
+        },
+        {
+          "question": "Can I watch the videos offline?",
+          "answerHtml": "Yes. All videos are freely available to download from\n        TheBiggestStory.com. They are also\n        available for purchase as a\n        <a href=\"https://www.crossway.org/books/the-biggest-story-bible-storybook-videos-dvd/\" target=\"_blank\" rel=\"noopener noreferrer\">DVD</a>."
+        },
+        {
+          "question": "Is the curriculum designed to be used with a specific Bible translation?",
+          "answerHtml": "No, users are free to use whatever Bible translation they prefer, but it\n        should be noted that all quotations featured in the curriculum are from\n        the English Standard Version."
+        },
+        {
+          "question": "Will the theological approach to the content fit with my church's/denomination's beliefs?",
+          "answerHtml": "The content in <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum</em></a> is not overtly tied\n        to a specific denomination and should fit well with everyone who loves\n        the Bible and recognizes that all Scripture bears witness about Jesus."
+        },
+        {
+          "question": "Are there any images of Jesus in the curriculum/suite?",
+          "answerHtml": "Some stories within <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum</em></a> include\n        pictures of Jesus. The illustration style shows that these are not meant\n        to be depictions of Jesus as he really was on earth. Instead, the\n        artwork used here recognizes that Jesus is indeed the main character of\n        the Biggest Story."
+        }
+      ]
+    },
+    {
+      "heading": "Church Use",
+      "items": [
+        {
+          "question": "How many curriculum sets will my church need?",
+          "answerHtml": "We have developed a\n        <a href=\"https://uploads.crossway.org/extra/tbsc-purchasing-guide-stand-alone-9.2026.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">purchasing guide</a>\n        to help churches, schools, and families decide what materials are\n        required and in what quantity."
+        },
+        {
+          "question": "If each teacher is equipped with the volume they're teaching, why does the classroom need its own set?",
+          "answerHtml": "One set in the classroom is the starting point for each group. If you\n        don't buy a volume for every teacher or volunteer, or if your church is\n        very small, there should be a common set available in each class. A\n        classroom set is also helpful when substitute volunteers fill in,\n        someone forgets a book, or a pastor wants to review the curriculum."
+        },
+        {
+          "question": "How much advance preparation is required for each lesson?",
+          "answerHtml": "Plan to spend at least 5–10 minutes reading and meditating on the\n        weekly Bible passage and another 5–10 minutes reading through the\n        Teach and Engage sections before each lesson."
+        },
+        {
+          "question": "Are the lesson plans reproducible?",
+          "answerHtml": "Yes, pages of the print curriculum volumes can be copied and\n        distributed to teachers and volunteers, or users can purchase the\n        <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-pdf-download-ebook/\" target=\"_blank\" rel=\"noopener noreferrer\">curriculum PDF</a>\n        for convenient distribution. Both copies generated from the print\n        volumes and the PDFs are shareable up to 25 times."
+        },
+        {
+          "question": "Is the curriculum available digitally?",
+          "answerHtml": "Yes, the curriculum is available for purchase as a\n        <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-pdf-download-ebook/\" target=\"_blank\" rel=\"noopener noreferrer\">downloadable PDF</a>.\n        A subscription to\n        The Biggest Story Online Curriculum\n        also allows teachers to run lessons from their mobile devices, share\n        teaching plans, build a ministry schedule, and more. Choose a\n        subscription plan based on your group size."
+        },
+        {
+          "question": "How do I equip teachers with the curriculum lesson plans?",
+          "answerHtml": "There are a few options available for providing lesson plans to\n        individual teachers. We have developed a\n        <a href=\"https://uploads.crossway.org/extra/tbsc-purchasing-guide-stand-alone-9.2026.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">purchasing guide</a>\n        to help churches and schools decide what option works best for them. A\n        subscription to\n        The Biggest Story Online Curriculum\n        makes it easy to share teaching plans, build a ministry schedule, and\n        more."
+        }
+      ]
+    },
+    {
+      "heading": "Home Use",
+      "items": [
+        {
+          "question": "Is the curriculum suitable for a homeschooling context?",
+          "answerHtml": "Yes. <a href=\"https://www.crossway.org/books/the-biggest-story-curriculum-box-set-box/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>The Biggest Story Curriculum</em></a> can be used as a homeschool\n        resource. We have created a\n        <a href=\"https://uploads.crossway.org/extra/pdf-tbsc-usage-examples-summer-fall-2023.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">lesson planning guide</a>\n        that provides example schedules adapted for the homeschool context."
+        }
+      ]
+    },
+    {
+      "heading": "Website",
+      "items": [
+        {
+          "question": "Can I plan my church's children's ministry calendar on the site?",
+          "answerHtml": "Yes, The Biggest Story Online Curriculum\n        allows administrators who have subscribed to a church account to plan\n        and order lessons week by week and push that schedule out to teachers\n        and volunteers on their church account."
+        },
+        {
+          "question": "Is there a downloadable master list of craft supplies and lesson plans?",
+          "answerHtml": "No, but each lesson page includes a list of needed supplies."
+        },
+        {
+          "question": "Can I download my schedule?",
+          "answerHtml": "No, individual schedules can only be viewed in your online account."
+        }
+      ]
+    }
+  ]
+}
