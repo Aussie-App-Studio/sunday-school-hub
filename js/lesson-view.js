@@ -154,6 +154,15 @@ function formatEsvWithCollapsibleFootnotes(html) {
   return `${main}<details class="esv-footnotes-drawer"><summary>${label}</summary>${foot}</details>`;
 }
 
+function getTeacherGuideMeta(lesson) {
+  const slug = String(lesson.slug || `story-${String(lesson.id).padStart(3, "0")}`);
+  const filename = `${slug}-teacher-guide.pdf`;
+  return {
+    filename,
+    href: `/media/teacher-guides/${encodeURIComponent(filename)}`,
+  };
+}
+
 function renderSectionBody(lesson, sectionId, scheduleItem, state) {
   const pacing = store.pacingMode;
   const labels = getAgeLabels(store.config);
@@ -484,6 +493,17 @@ function renderSectionBody(lesson, sectionId, scheduleItem, state) {
               </div>`
             : ""
         }
+        <h3 class="sub-heading">Teacher Prep Guide</h3>
+        <div class="pdf-grid">
+          <a class="pdf-card" href="${escapeHtml(getTeacherGuideMeta(lesson).href)}" download="${escapeHtml(getTeacherGuideMeta(lesson).filename)}">
+            <span class="pdf-card-icon">${ICONS.book}</span>
+            <span class="pdf-card-info">
+              <strong>Teacher Prep Guide (A4 PDF)</strong>
+              <small>Storybook, Teach scripts, Discussion, Activities &amp; Crafts</small>
+            </span>
+            <span class="pdf-card-dl">${ICONS.download}</span>
+          </a>
+        </div>
         <h3 class="sub-heading">Student &amp; Craft PDFs</h3>
         <div class="pdf-grid">
           ${files
@@ -755,7 +775,13 @@ export async function renderTeacherLessonView(container, lessonIdToken, sectionP
             }
           </div>
           <div class="context-actions">
-            <button type="button" class="btn btn-sm btn-primary" id="lesson-pack-btn">${ICONS.pdf} Lesson Pack</button>
+            <a
+              class="btn btn-sm btn-primary"
+              id="lesson-guide-pdf-btn"
+              href="${escapeHtml(getTeacherGuideMeta(lesson).href)}"
+              download="${escapeHtml(getTeacherGuideMeta(lesson).filename)}"
+            >${ICONS.download} Teacher Guide PDF</a>
+            <button type="button" class="btn btn-sm" id="lesson-pack-btn">${ICONS.pdf} Lesson Pack</button>
             <button type="button" class="btn btn-sm" id="lesson-print-btn">${ICONS.print} Print Sheet</button>
             <div class="share-dropdown">
               <button type="button" class="btn btn-sm" id="lesson-share-toggle">${ICONS.share} Share ${ICONS.chevron}</button>
