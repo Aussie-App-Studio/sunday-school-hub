@@ -27,7 +27,7 @@ function jsonResponse(data, status = 200, extraHeaders = {}) {
 }
 
 function getPins(env) {
-  const teacherPin = String((env && env.SITE_PIN) || "1212").trim();
+  const teacherPin = String((env && env.SITE_PIN) || "1234").trim();
   const parentPin = String((env && env.PARENT_PIN) || "0000").trim();
   return { teacherPin, parentPin };
 }
