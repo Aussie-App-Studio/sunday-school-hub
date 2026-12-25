@@ -12,7 +12,7 @@ import { initSchedulerModalEvents, openSchedulerModal } from "./scheduler-modal.
 import { store } from "./store.js";
 import { renderSuppliesView } from "./supplies-view.js";
 import { closeTeacherPicker } from "./teacher-picker.js";
-import { escapeHtml, getAgeLabels, ICONS } from "./utils.js";
+import { escapeHtml, ICONS } from "./utils.js";
 import { closeVideoModal } from "./video-modal.js";
 
 let currentRoute = parseRoute();
@@ -22,8 +22,6 @@ function renderHeader(route) {
   if (!headerEl) return;
 
   const isTeacher = store.isTeacher();
-  const labels = getAgeLabels(store.config);
-  const age = store.ageFilter;
 
   const navItems = isTeacher
     ? [
@@ -66,22 +64,17 @@ function renderHeader(route) {
           .join("")}
       </nav>
 
-      <div class="header-actions">
-        <div class="age-toggle" role="group" aria-label="Age group filter">
-          <button type="button" class="toggle-btn ${age === "all" ? "active" : ""}" data-age="all" aria-pressed="${age === "all"}">All ${escapeHtml(labels.all)}</button>
-          <button type="button" class="toggle-btn ${age === "k2" ? "active" : ""}" data-age="k2" aria-pressed="${age === "k2"}">${escapeHtml(labels.younger)}</button>
-          <button type="button" class="toggle-btn ${age === "36" ? "active" : ""}" data-age="36" aria-pressed="${age === "36"}">${escapeHtml(labels.older)}</button>
-        </div>
-        ${
-          isTeacher
-            ? `<button type="button" class="scheduler-trigger desktop-only" id="open-scheduler-btn" aria-haspopup="dialog" title="Manage term dates, blockouts, roster &amp; age labels">
+      ${
+        isTeacher
+          ? `<div class="header-actions desktop-only">
+              <button type="button" class="scheduler-trigger" id="open-scheduler-btn" aria-haspopup="dialog" title="Manage term dates, blockouts, roster &amp; age labels">
                 ${ICONS.calendar}
                 <span>Scheduler</span>
                 <span class="draft-dot" id="draft-dot" ${store.hasUnsavedDraft ? "" : "hidden"}></span>
-              </button>`
-            : ""
-        }
-      </div>
+              </button>
+            </div>`
+          : ""
+      }
     </div>
   `;
 
@@ -95,10 +88,6 @@ function renderHeader(route) {
       e.preventDefault();
       navigate(a.dataset.nav);
     });
-  });
-
-  headerEl.querySelectorAll("[data-age]").forEach((btn) => {
-    btn.addEventListener("click", () => store.setAgeFilter(btn.dataset.age));
   });
 
   headerEl.querySelector("#open-scheduler-btn")?.addEventListener("click", () => openSchedulerModal("timeline"));

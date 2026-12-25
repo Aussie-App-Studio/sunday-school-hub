@@ -19,6 +19,7 @@ import {
   getAgeLabels,
   ICONS,
   prefersReducedMotion,
+  renderAgePills,
   showToast,
 } from "./utils.js";
 
@@ -66,25 +67,15 @@ function getAdjacentLessons(lesson) {
   };
 }
 
-function renderOptionCardsHtml(items, kind, scheduleItem, showAllAges) {
+function renderOptionCardsHtml(items, kind, scheduleItem) {
   const ageFilter = store.ageFilter;
   const filtered =
-    showAllAges || ageFilter === "all"
+    ageFilter === "all"
       ? items
       : items.filter((it) => it.ageGroup === ageFilter);
 
   const pickedTitle = scheduleItem?.craftPick?.[kind] || "";
-  const labels = getAgeLabels(store.config);
-
-  const ageBanner =
-    ageFilter !== "all"
-      ? `<div class="lesson-age-note">
-          <span>Showing <strong>${escapeHtml(ageGroupLabel(ageFilter, store.config))}</strong> options</span>
-          <button type="button" class="link-btn" data-toggle-all-ages="1">
-            ${showAllAges ? `Filter to ${escapeHtml(ageGroupLabel(ageFilter, store.config))} only` : `Show all ${escapeHtml(labels.all)} options (${items.length})`}
-          </button>
-        </div>`
-      : "";
+  const ageBanner = "";
 
   const cardsHtml = filtered
     .map((item) => {
@@ -436,10 +427,15 @@ function renderSectionBody(lesson, sectionId, scheduleItem, state) {
   if (sectionId === "activities") {
     return `
       <div class="lesson-article phase-accent-engage">
-        <span class="phase-pill phase-engage">3. Engage &bull; 10–15 min</span>
-        <h2>Activities &amp; Games</h2>
-        <p class="article-meta">${escapeHtml(lesson.engage.activities.meta)}</p>
-        ${renderOptionCardsHtml(lesson.engage.activities.items || [], "activity", scheduleItem, state.showAllAges)}
+        <div class="article-head">
+          <div>
+            <span class="phase-pill phase-engage">3. Engage &bull; 10–15 min</span>
+            <h2>Activities &amp; Games</h2>
+            <p class="article-meta">${escapeHtml(lesson.engage.activities.meta)}</p>
+          </div>
+          ${renderAgePills(store.ageFilter, store.config)}
+        </div>
+        ${renderOptionCardsHtml(lesson.engage.activities.items || [], "activity", scheduleItem)}
       </div>
     `;
   }
@@ -447,10 +443,15 @@ function renderSectionBody(lesson, sectionId, scheduleItem, state) {
   if (sectionId === "crafts") {
     return `
       <div class="lesson-article phase-accent-engage">
-        <span class="phase-pill phase-engage">3. Engage &bull; 10–15 min</span>
-        <h2>Crafts</h2>
-        <p class="article-meta">${escapeHtml(lesson.engage.crafts.meta)}</p>
-        ${renderOptionCardsHtml(lesson.engage.crafts.items || [], "craft", scheduleItem, state.showAllAges)}
+        <div class="article-head">
+          <div>
+            <span class="phase-pill phase-engage">3. Engage &bull; 10–15 min</span>
+            <h2>Crafts</h2>
+            <p class="article-meta">${escapeHtml(lesson.engage.crafts.meta)}</p>
+          </div>
+          ${renderAgePills(store.ageFilter, store.config)}
+        </div>
+        ${renderOptionCardsHtml(lesson.engage.crafts.items || [], "craft", scheduleItem)}
       </div>
     `;
   }
@@ -469,9 +470,12 @@ function renderSectionBody(lesson, sectionId, scheduleItem, state) {
             <h2>Printable Sheets &amp; Templates</h2>
             <p class="article-meta">Download individual PDFs or merge them into one ready-to-print Weekly Lesson Pack.</p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="printables-pack-btn">
-            ${ICONS.pdf} Download Weekly Pack (${escapeHtml(ageGroupLabel(ageFilter, store.config))})
-          </button>
+          <div class="article-head-actions">
+            ${renderAgePills(ageFilter, store.config)}
+            <button type="button" class="btn btn-primary btn-sm" id="printables-pack-btn">
+              ${ICONS.pdf} Download Weekly Pack (${escapeHtml(ageGroupLabel(ageFilter, store.config))})
+            </button>
+          </div>
         </div>
         ${
           lesson.artwork?.printablesPreview
@@ -892,9 +896,9 @@ export async function renderTeacherLessonView(container, lessonIdToken, sectionP
       });
     });
 
-    container.querySelectorAll("[data-toggle-all-ages]").forEach((btn) => {
+    container.querySelectorAll("[data-age-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.showAllAges = !state.showAllAges;
+        store.setAgeFilter(btn.dataset.ageFilter, { silent: true });
         paint();
       });
     });

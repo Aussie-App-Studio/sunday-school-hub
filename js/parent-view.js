@@ -18,7 +18,6 @@ import {
   formatShortDate,
   formatStoryBadge,
   formatStoryPrefix,
-  getAgeLabels,
   getLocalIsoDate,
   getStoryKeywords,
   ICONS,
@@ -71,7 +70,6 @@ export function renderParentHome(container) {
   const heroItem = ctx.nextTeaching;
   const pastItem = ctx.pastTeaching;
   const isSched = store.homeTab === "schedule";
-  const labels = getAgeLabels(store.config);
 
   const useHeroLoop = Boolean(heroItem?.lesson?.videoLoop && !prefersReducedMotion());
   const heroHtml = heroItem?.lesson
@@ -190,7 +188,6 @@ export function renderParentHome(container) {
               <div class="sched-bottom-row">
                 <div class="parent-file-pills">
                   ${(l.parentFiles || [])
-                    .filter((f) => store.ageFilter === "all" || f.age === store.ageFilter)
                     .map(
                       (f) =>
                         `<a class="file-pill" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">${ICONS.pdf} ${escapeHtml(formatAgeLabel(f.label, store.config))}</a>`
@@ -349,14 +346,6 @@ export function renderParentHome(container) {
         </div>
       </div>
       ${browseSubbarHtml}
-      ${
-        store.ageFilter !== "all"
-          ? `<div class="active-filter-banner">
-              Showing activity &amp; coloring sheets for <strong>${escapeHtml(ageGroupLabel(store.ageFilter, store.config))}</strong>
-              <button type="button" class="link-btn" id="parent-clear-age">Show all ${escapeHtml(labels.all)}</button>
-            </div>`
-          : ""
-      }
     </section>
     <section id="parent-home-area">${initialContent.html}</section>
   `;
@@ -447,10 +436,6 @@ export function renderParentHome(container) {
     });
   });
 
-  container.querySelector("#parent-clear-age")?.addEventListener("click", () => {
-    store.setAgeFilter("all");
-  });
-
   const inp = container.querySelector("#parent-search");
   if (inp) {
     inp.addEventListener("input", () => {
@@ -489,10 +474,7 @@ export async function renderParentLessonView(container, lessonIdToken) {
     const sched = getLessonScheduleItem(lesson, store.schedule);
     const adj = getParentAdjacent(lesson);
     const useLoopVideo = Boolean(lesson.videoLoop && !prefersReducedMotion());
-    const ageFilter = store.ageFilter;
-    const files = (lesson.parentFiles || []).filter(
-      (f) => ageFilter === "all" || !f.age || f.age === "all" || f.age === ageFilter
-    );
+    const files = lesson.parentFiles || [];
     const questions = lesson.discussion?.questions || [];
 
     container.innerHTML = `

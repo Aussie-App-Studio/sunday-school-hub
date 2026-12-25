@@ -15,6 +15,7 @@ import {
   getLocalIsoDate,
   getNswTerm,
   ICONS,
+  renderAgePills,
 } from "./utils.js";
 
 function splitSupplies(str) {
@@ -177,7 +178,8 @@ export async function renderSuppliesView(container) {
           <input type="checkbox" id="sup-only-picked" ${state.onlyPicked ? "checked" : ""} />
           Show picked options only
         </label>
-        <span class="muted-note">Age filter: <strong>${escapeHtml(ageGroupLabel(ageFilter, store.config))}</strong> (${items.length} Sundays)</span>
+        ${renderAgePills(ageFilter, store.config)}
+        <span class="muted-note">${items.length} Sunday${items.length === 1 ? "" : "s"}</span>
       </div>
 
       <div class="supplies-layout">
@@ -290,6 +292,13 @@ export async function renderSuppliesView(container) {
     `;
 
     // Bind events
+    container.querySelectorAll("[data-age-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        store.setAgeFilter(btn.dataset.ageFilter, { silent: true });
+        paint();
+      });
+    });
+
     container.querySelector("#sup-range-select")?.addEventListener("change", (e) => {
       state.range = e.target.value;
       paint();

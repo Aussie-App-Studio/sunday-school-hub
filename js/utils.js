@@ -81,6 +81,17 @@ export function ageGroupLabel(ageGroup, cfg) {
   return all;
 }
 
+export function renderAgePills(activeAge, cfg) {
+  const labels = getAgeLabels(cfg);
+  return `
+    <div class="pill-group age-filter-pills" role="group" aria-label="Filter by age group">
+      <button type="button" class="pill-btn ${activeAge === "all" ? "active" : ""}" data-age-filter="all" aria-pressed="${activeAge === "all"}">All ${escapeHtml(labels.all)}</button>
+      <button type="button" class="pill-btn ${activeAge === "k2" ? "active" : ""}" data-age-filter="k2" aria-pressed="${activeAge === "k2"}">${escapeHtml(labels.younger)}</button>
+      <button type="button" class="pill-btn ${activeAge === "36" ? "active" : ""}" data-age-filter="36" aria-pressed="${activeAge === "36"}">${escapeHtml(labels.older)}</button>
+    </div>
+  `;
+}
+
 export function getLocalIsoDate(dateObj = new Date()) {
   const y = dateObj.getFullYear();
   const m = String(dateObj.getMonth() + 1).padStart(2, "0");

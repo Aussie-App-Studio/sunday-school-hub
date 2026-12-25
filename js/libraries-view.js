@@ -17,6 +17,7 @@ import {
   formatStoryPrefix,
   getStoryKeywords,
   ICONS,
+  renderAgePills,
 } from "./utils.js";
 
 // ---------------- VIDEO LIBRARY (Teacher & Parent) ----------------
@@ -189,8 +190,11 @@ export function renderPrintablesView(container) {
           <span class="phase-pill">Teacher Resources</span>
           <h1>Printables Browser</h1>
           <p class="page-sub">
-            Coloring pages, activity sheets, craft templates, Big Truth &amp; Verse squares, and classroom signs (${escapeHtml(ageGroupLabel(ageFilter, store.config))}).
+            Coloring pages, activity sheets, craft templates, Big Truth &amp; Verse squares, and classroom signs.
           </p>
+        </div>
+        <div class="page-head-actions">
+          ${renderAgePills(ageFilter, store.config)}
         </div>
       </div>
 
@@ -253,6 +257,13 @@ export function renderPrintablesView(container) {
           .join("")}
       </div>
     `;
+
+    container.querySelectorAll("[data-age-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        store.setAgeFilter(btn.dataset.ageFilter, { silent: true });
+        paint();
+      });
+    });
 
     container.querySelectorAll("[data-pvol]").forEach((btn) => {
       btn.addEventListener("click", () => {

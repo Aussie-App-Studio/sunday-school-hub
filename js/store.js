@@ -100,11 +100,11 @@ class AppStore {
     this.schedule = computeSchedule(this.config, this.lessonsIndex);
   }
 
-  setAgeFilter(val) {
+  setAgeFilter(val, { silent = false } = {}) {
     if (!["all", "k2", "36"].includes(val)) return;
     this.ageFilter = val;
     savePref(PREF_AGE_KEY, val);
-    this.notify("ageFilter");
+    if (!silent) this.notify("ageFilter");
   }
 
   setViewMode(val) {
