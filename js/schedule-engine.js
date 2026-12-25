@@ -2,7 +2,7 @@
 // AUTO-CASCADING SUNDAY SCHOOL SCHEDULE ENGINE
 // ============================================================================
 
-import { addDays, getLocalIsoDate, snapToSunday } from "./utils.js";
+import { addDays, formatShortDate, getLocalIsoDate, getNswTerm, snapToSunday } from "./utils.js";
 
 export function computeSchedule(cfg, lessonsIndex) {
   const byStory = new Map();
@@ -144,4 +144,99 @@ export function getNextSundayContext(schedule) {
     isBreakThisWeek,
     pastTeaching,
   };
+}
+
+function summarizeTermStories(teachingItems) {
+  const nums = [];
+  const specials = [];
+  for (const item of teachingItems) {
+    const s = item.lesson?.story ?? item.story;
+    if (typeof s === "number") {
+      nums.push(s);
+    } else if (s) {
+      specials.push(String(s));
+    }
+  }
+  const parts = [];
+  if (nums.length === 1) {
+    parts.push(`Story ${nums[0]}`);
+  } else if (nums.length > 1) {
+    const min = Math.min(...nums);
+    const max = Math.max(...nums);
+    const contiguous = max - min + 1 === nums.length;
+    if (contiguous || nums.length > 3) {
+      parts.push(`Stories ${min}\u2013${max}`);
+    } else {
+      parts.push(`Stories ${nums.join(", ")}`);
+    }
+  }
+  if (specials.length === 1) {
+    parts.push(specials[0]);
+  } else if (specials.length > 1) {
+    parts.push(`${specials.length} specials`);
+  }
+  return parts.join(" + ");
+}
+
+export function groupTimelineByTerm(items, todayIso = getLocalIsoDate()) {
+  const groups = [];
+  const byKey = new Map();
+
+  for (const item of items || []) {
+    const year = item.date.slice(0, 4);
+    const term = getNswTerm(item.date);
+    const key = `${year}-T${term}`;
+    let group = byKey.get(key);
+    if (!group) {
+      group = {
+        key,
+        year,
+        term,
+        label: `Term ${term}, ${year}`,
+        items: [],
+      };
+      byKey.set(key, group);
+      groups.push(group);
+    }
+    group.items.push(item);
+  }
+
+  for (const group of groups) {
+    group.teachingItems = group.items.filter((i) => i.kind !== "blockout" && i.lesson);
+    group.teachingCount = group.teachingItems.length;
+    group.blockoutCount = group.items.length - group.teachingCount;
+    group.firstDate = group.items[0]?.date || "";
+    group.lastDate = group.items[group.items.length - 1]?.date || "";
+    group.dateRange =
+      group.firstDate && group.lastDate
+        ? group.firstDate === group.lastDate
+          ? formatShortDate(group.firstDate)
+          : `${formatShortDate(group.firstDate)} \u2013 ${formatShortDate(group.lastDate)}`
+        : "";
+    group.storySummary = summarizeTermStories(group.teachingItems);
+    group.isPast = Boolean(group.lastDate && group.lastDate < todayIso);
+    group.hasUpcoming = group.items.some((i) => i.date >= todayIso);
+    group.statusTag = group.isPast ? "past" : null;
+  }
+
+  const defaultExpandedKeys = new Set();
+  if (groups.length) {
+    const firstUpcomingIdx = groups.findIndex((g) => g.hasUpcoming);
+    if (firstUpcomingIdx === -1) {
+      defaultExpandedKeys.add(groups[groups.length - 1].key);
+    } else {
+      const current = groups[firstUpcomingIdx];
+      current.statusTag = current.firstDate <= todayIso ? "current" : "next";
+      defaultExpandedKeys.add(current.key);
+
+      // Smart lookahead: if 3 or fewer upcoming teaching Sundays remain in the current/next term,
+      // expand the following term too so the page is never nearly empty near end-of-term.
+      const remainingTeaching = current.teachingItems.filter((i) => i.date >= todayIso).length;
+      if (remainingTeaching <= 3 && firstUpcomingIdx + 1 < groups.length) {
+        defaultExpandedKeys.add(groups[firstUpcomingIdx + 1].key);
+      }
+    }
+  }
+
+  return { groups, defaultExpandedKeys };
 }

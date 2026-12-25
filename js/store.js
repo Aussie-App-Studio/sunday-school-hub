@@ -59,12 +59,15 @@ class AppStore {
 
     // Ephemeral home filters
     this.homeTab = "schedule";
+    this.lastBrowseTab = "all";
     this.searchQuery = "";
     this.scheduleScope = "upcoming"; // "upcoming" | "all"
     this.scheduleTermFilter = "all";
     this.scheduleYearFilter = "all";
     this.scheduleTeacherFilter = "all";
     this.scheduleOnlyTba = false;
+    this.scheduleFiltersOpen = false;
+    this.termToggleOverrides = new Map();
     this.lastBrowseContext = "schedule"; // "schedule" | "volume"
 
     setToastUndoHandler(() => this.performUndo());

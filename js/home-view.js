@@ -6,7 +6,7 @@ import { VOLUMES } from "./config.js";
 import { downloadWeeklyLessonPack, openTermPackModal } from "./pdf-pack.js";
 import { openPresentMode } from "./present-mode.js";
 import { navigate } from "./router.js";
-import { getLessonScheduleItem, getNextSundayContext } from "./schedule-engine.js";
+import { getLessonScheduleItem, getNextSundayContext, groupTimelineByTerm } from "./schedule-engine.js";
 import {
   buildWhatsAppRosterText,
   copyParentBlurb,
@@ -58,6 +58,43 @@ function matchesSearch(lesson, scheduleItem, q) {
     .split(/\s+/)
     .filter(Boolean)
     .every((tok) => haystack.includes(tok));
+}
+
+let toolsDismissBound = false;
+
+function ensureToolsMenuDismiss() {
+  if (toolsDismissBound) return;
+  toolsDismissBound = true;
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll("details.tools-menu[open]").forEach((menu) => {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll("details.tools-menu[open]").forEach((menu) => {
+        menu.open = false;
+      });
+    }
+  });
+}
+
+function countActiveScheduleFilters() {
+  let count = 0;
+  if (store.scheduleScope !== "upcoming") count++;
+  if (store.scheduleYearFilter !== "all") count++;
+  if (store.scheduleTermFilter !== "all") count++;
+  if (store.scheduleTeacherFilter !== "all") count++;
+  if (store.scheduleOnlyTba) count++;
+  return count;
+}
+
+function resetScheduleFilters() {
+  store.scheduleScope = "upcoming";
+  store.scheduleYearFilter = "all";
+  store.scheduleTermFilter = "all";
+  store.scheduleTeacherFilter = "all";
+  store.scheduleOnlyTba = false;
 }
 
 function isUnassigned(item) {
@@ -171,117 +208,142 @@ function renderScheduleSection() {
 
   const teachingCount = filtered.filter((i) => i.kind !== "blockout").length;
   const unassignedCount = filtered.filter((i) => isUnassigned(i)).length;
+  const { groups, defaultExpandedKeys } = groupTimelineByTerm(filtered, todayIso);
+  const autoExpandAll = Boolean(
+    q ||
+      store.scheduleTermFilter !== "all" ||
+      store.scheduleTeacherFilter !== "all" ||
+      store.scheduleOnlyTba
+  );
 
-  let lastTermKey = "";
-  const rowsHtml = filtered
-    .map((item) => {
-      const yr = item.date.slice(0, 4);
-      const term = getNswTerm(item.date);
-      const termKey = `${yr}-T${term}`;
-      let header = "";
-      if (termKey !== lastTermKey) {
-        lastTermKey = termKey;
-        header = `<div class="term-divider"><span>Term ${term}, ${yr}</span></div>`;
-      }
+  const isGroupOpen = (group) => {
+    if (autoExpandAll) return true;
+    if (store.termToggleOverrides.has(group.key)) {
+      return Boolean(store.termToggleOverrides.get(group.key));
+    }
+    return defaultExpandedKeys.has(group.key);
+  };
 
-      if (item.kind === "blockout") {
-        return `${header}
-          <div class="sched-row sched-blockout">
-            <div class="sched-date-col">
-              <span class="sched-day">${escapeHtml(formatShortDate(item.date))}</span>
-              <span class="sched-year">${escapeHtml(yr)}</span>
-            </div>
-            <div class="sched-blockout-body">
-              <span class="badge-holiday">${item.blockoutType === "holiday" ? "School Holidays" : "Break"}</span>
-              <strong>${escapeHtml(item.label)}</strong>
-            </div>
-          </div>`;
-      }
-
-      const l = item.lesson;
-      const isToday = item.date === todayIso;
-      return `${header}
-        <article class="sched-row ${item.kind === "special" ? "is-special" : ""} ${isToday ? "is-today" : ""}">
+  const renderRow = (item) => {
+    const yr = item.date.slice(0, 4);
+    if (item.kind === "blockout") {
+      return `
+        <div class="sched-row sched-blockout">
           <div class="sched-date-col">
             <span class="sched-day">${escapeHtml(formatShortDate(item.date))}</span>
             <span class="sched-year">${escapeHtml(yr)}</span>
-            ${item.kind === "special" ? `<span class="badge-special-sm">Special</span>` : ""}
           </div>
-          <button type="button" class="sched-thumb" data-play-video="${l.id}" title="Watch ${escapeHtml(l.title)} video">
-            <img src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" loading="lazy" />
-            <span class="thumb-play-dot" aria-hidden="true">${ICONS.play}</span>
-          </button>
-          <div class="sched-main">
-            <div class="sched-title-row">
-              <span class="story-num">${escapeHtml(formatStoryPrefix(l.story))}</span>
-              <a href="/lesson/${l.id}" class="sched-title" data-open-lesson="${l.id}" data-ctx="schedule">${escapeHtml(l.title)}</a>
-              <span class="sched-passage">${escapeHtml(l.passage)}</span>
-            </div>
-            ${l.bigTruth ? `<p class="sched-truth">${escapeHtml(l.bigTruth)}</p>` : ""}
-            ${item.note ? `<p class="sched-note">${ICONS.note} ${escapeHtml(item.note)}</p>` : ""}
-            <div class="sched-bottom-row">
-              ${renderTeacherChips(item.teachers, item.date, l.title)}
-              <div class="sched-row-actions">
-                <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="schedule">Lesson</button>
-                <button type="button" class="btn btn-xs" data-play-video="${l.id}" title="Watch Story Video">${ICONS.play} Video</button>
-                <button type="button" class="btn btn-xs" data-pack-id="${l.id}" title="Download Weekly Lesson Pack PDF">${ICONS.pdf} Pack</button>
-                <button type="button" class="btn btn-xs" data-share-teacher="${l.id}" data-share-date="${escapeHtml(item.date)}" title="Copy Teacher Reminder">${ICONS.share}</button>
-              </div>
+          <div class="sched-blockout-body">
+            <span class="badge-holiday">${item.blockoutType === "holiday" ? "School Holidays" : "Break"}</span>
+            <strong>${escapeHtml(item.label)}</strong>
+          </div>
+        </div>`;
+    }
+
+    const l = item.lesson;
+    const isToday = item.date === todayIso;
+    return `
+      <article class="sched-row ${item.kind === "special" ? "is-special" : ""} ${isToday ? "is-today" : ""}">
+        <div class="sched-date-col">
+          <span class="sched-day">${escapeHtml(formatShortDate(item.date))}</span>
+          <span class="sched-year">${escapeHtml(yr)}</span>
+          ${item.kind === "special" ? `<span class="badge-special-sm">Special</span>` : ""}
+        </div>
+        <button type="button" class="sched-thumb" data-play-video="${l.id}" title="Watch ${escapeHtml(l.title)} video">
+          <img src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" loading="lazy" />
+          <span class="thumb-play-dot" aria-hidden="true">${ICONS.play}</span>
+        </button>
+        <div class="sched-main">
+          <div class="sched-title-row">
+            <span class="story-num">${escapeHtml(formatStoryPrefix(l.story))}</span>
+            <a href="/lesson/${l.id}" class="sched-title" data-open-lesson="${l.id}" data-ctx="schedule">${escapeHtml(l.title)}</a>
+            <span class="sched-passage">${escapeHtml(l.passage)}</span>
+          </div>
+          ${l.bigTruth ? `<p class="sched-truth">${escapeHtml(l.bigTruth)}</p>` : ""}
+          ${item.note ? `<p class="sched-note">${ICONS.note} ${escapeHtml(item.note)}</p>` : ""}
+          <div class="sched-bottom-row">
+            ${renderTeacherChips(item.teachers, item.date, l.title)}
+            <div class="sched-row-actions">
+              <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="schedule">Lesson</button>
+              <button type="button" class="btn btn-xs" data-play-video="${l.id}" title="Watch Story Video">${ICONS.play} Video</button>
+              <button type="button" class="btn btn-xs" data-pack-id="${l.id}" title="Download Weekly Lesson Pack PDF">${ICONS.pdf} Pack</button>
+              <button type="button" class="btn btn-xs" data-share-teacher="${l.id}" data-share-date="${escapeHtml(item.date)}" title="Copy Teacher Reminder">${ICONS.share}</button>
             </div>
           </div>
-        </article>`;
+        </div>
+      </article>`;
+  };
+
+  const groupsHtml = groups
+    .map((group) => {
+      const open = isGroupOpen(group);
+      const tbaCount = group.teachingItems.filter((i) => isUnassigned(i)).length;
+      const statusBadge =
+        group.statusTag === "current"
+          ? `<span class="term-status-pill is-current">This Term</span>`
+          : group.statusTag === "next"
+            ? `<span class="term-status-pill is-current">Next Term</span>`
+            : group.statusTag === "past"
+              ? `<span class="term-status-pill is-past">Past</span>`
+              : "";
+      const countLabel =
+        group.teachingCount > 0
+          ? `${group.teachingCount} ${group.teachingCount === 1 ? "Sunday" : "Sundays"}`
+          : `${group.blockoutCount} ${group.blockoutCount === 1 ? "break" : "breaks"}`;
+
+      return `
+        <details class="term-group ${group.isPast ? "is-past" : ""}" data-term-key="${escapeHtml(group.key)}" ${open ? "open" : ""}>
+          <summary class="term-group-header">
+            <span class="term-group-title-wrap">
+              <span class="term-chevron" aria-hidden="true">${ICONS.chevron}</span>
+              <span class="term-group-title">${escapeHtml(group.label)}</span>
+              ${statusBadge}
+            </span>
+            <span class="term-group-meta">
+              <span class="term-meta-dates">${escapeHtml(countLabel)}${group.dateRange ? ` &middot; ${escapeHtml(group.dateRange)}` : ""}</span>
+              ${group.storySummary ? `<span class="term-story-pill">${escapeHtml(group.storySummary)}</span>` : ""}
+              ${tbaCount > 0 ? `<span class="term-tba-pill">${tbaCount} TBA</span>` : ""}
+            </span>
+          </summary>
+          <div class="term-group-body">
+            ${group.items.map(renderRow).join("")}
+          </div>
+        </details>`;
     })
     .join("");
 
+  const allExpanded = groups.length > 0 && groups.every((g) => isGroupOpen(g));
+  const showToggleAll = groups.length > 1 && !autoExpandAll;
+  const activeFilterCount = countActiveScheduleFilters();
+
   return {
     filtered,
+    years,
+    teachers,
+    unassignedCount,
+    activeFilterCount,
+    meta: { autoExpandAll, defaultExpandedKeys },
     html: `
-      <div class="schedule-toolbar">
-        <div class="sched-filters">
-          <div class="pill-group" role="group" aria-label="Time scope">
-            <button type="button" class="pill-btn ${store.scheduleScope === "upcoming" ? "active" : ""}" data-sched-scope="upcoming">Upcoming</button>
-            <button type="button" class="pill-btn ${store.scheduleScope === "all" ? "active" : ""}" data-sched-scope="all">All Dates</button>
-          </div>
-          <select id="sched-year-select" class="compact-select" aria-label="Filter by year">
-            <option value="all" ${store.scheduleYearFilter === "all" ? "selected" : ""}>All Years</option>
-            ${years.map((y) => `<option value="${y}" ${store.scheduleYearFilter === y ? "selected" : ""}>${y}</option>`).join("")}
-          </select>
-          <select id="sched-term-select" class="compact-select" aria-label="Filter by NSW term">
-            <option value="all" ${store.scheduleTermFilter === "all" ? "selected" : ""}>All Terms</option>
-            <option value="1" ${store.scheduleTermFilter === "1" ? "selected" : ""}>Term 1</option>
-            <option value="2" ${store.scheduleTermFilter === "2" ? "selected" : ""}>Term 2</option>
-            <option value="3" ${store.scheduleTermFilter === "3" ? "selected" : ""}>Term 3</option>
-            <option value="4" ${store.scheduleTermFilter === "4" ? "selected" : ""}>Term 4</option>
-          </select>
-          ${
-            teachers.length
-              ? `<select id="sched-teacher-select" class="compact-select" aria-label="Filter by teacher">
-                  <option value="all" ${store.scheduleTeacherFilter === "all" ? "selected" : ""}>All Teachers</option>
-                  ${teachers
-                    .map(
-                      (t) =>
-                        `<option value="${escapeHtml(t)}" ${store.scheduleTeacherFilter === t ? "selected" : ""}>${escapeHtml(t)}</option>`
-                    )
-                    .join("")}
-                </select>`
+      <div class="sched-summary-line">
+        <span class="sched-summary-left">
+          Showing <strong>${teachingCount}</strong> teaching Sunday${teachingCount === 1 ? "" : "s"}${
+            groups.length > 1 ? ` across <strong>${groups.length}</strong> terms` : ""
+          }${
+            activeFilterCount > 0 && !store.scheduleFiltersOpen
+              ? ` <span class="summary-sep">&middot;</span> <button type="button" class="link-btn" id="sched-inline-clear-filters">Clear ${activeFilterCount} filter${activeFilterCount === 1 ? "" : "s"}</button>`
               : ""
           }
-          <button type="button" class="pill-btn ${store.scheduleOnlyTba ? "active" : ""}" id="sched-tba-btn">
-            Needs Teacher (${unassignedCount})
-          </button>
-        </div>
-        <div class="sched-exports">
-          <button type="button" class="btn btn-sm" id="sched-whatsapp-btn">${ICONS.copy} Roster</button>
-          <button type="button" class="btn btn-sm" id="sched-ics-btn">${ICONS.calendar} .ics</button>
-          <button type="button" class="btn btn-sm" id="sched-term-pack-btn">${ICONS.pdf} Term PDF Pack</button>
-          <button type="button" class="btn btn-sm" id="sched-supplies-btn">${ICONS.scissors} Supply List</button>
-        </div>
-      </div>
-      <div class="sched-summary-line">
-        Showing <strong>${teachingCount}</strong> teaching Sunday${teachingCount === 1 ? "" : "s"}
+        </span>
+        <span class="sched-summary-actions">
+          ${
+            showToggleAll
+              ? `<button type="button" class="link-btn" id="sched-toggle-all-terms">${allExpanded ? "Collapse to current term" : "Expand all terms"}</button>`
+              : ""
+          }
+        </span>
       </div>
       <div class="schedule-timeline">
-        ${rowsHtml || `<div class="empty-state">No Sundays match your current filters.</div>`}
+        ${groupsHtml || `<div class="empty-state">No Sundays match your current filters.${activeFilterCount > 0 ? ` <button type="button" class="link-btn" id="sched-empty-clear-filters">Clear filters</button>` : ""}</div>`}
       </div>
     `,
   };
@@ -379,45 +441,133 @@ function renderVolumeSection() {
 }
 
 export function renderTeacherHome(container) {
+  ensureToolsMenuDismiss();
   const isSched = store.homeTab === "schedule";
   const schedObj = isSched ? renderScheduleSection() : null;
   const labels = getAgeLabels(store.config);
+  const activeFilterCount = schedObj ? schedObj.activeFilterCount : 0;
+  let latestFilteredItems = schedObj ? schedObj.filtered : [];
 
-  container.innerHTML = `
-    ${renderUpNextHero()}
-    <section class="controls">
-      <div class="nav-bar">
+  const filtersDrawerHtml =
+    isSched && store.scheduleFiltersOpen && schedObj
+      ? `<div class="filters-drawer" id="sched-filters-drawer">
+          <div class="sched-filters">
+            <div class="pill-group" role="group" aria-label="Time scope">
+              <button type="button" class="pill-btn ${store.scheduleScope === "upcoming" ? "active" : ""}" data-sched-scope="upcoming">Upcoming</button>
+              <button type="button" class="pill-btn ${store.scheduleScope === "all" ? "active" : ""}" data-sched-scope="all">All Dates</button>
+            </div>
+            <select id="sched-year-select" class="compact-select" aria-label="Filter by year">
+              <option value="all" ${store.scheduleYearFilter === "all" ? "selected" : ""}>All Years</option>
+              ${schedObj.years.map((y) => `<option value="${y}" ${store.scheduleYearFilter === y ? "selected" : ""}>${y}</option>`).join("")}
+            </select>
+            <select id="sched-term-select" class="compact-select" aria-label="Filter by NSW term">
+              <option value="all" ${store.scheduleTermFilter === "all" ? "selected" : ""}>All Terms</option>
+              <option value="1" ${store.scheduleTermFilter === "1" ? "selected" : ""}>Term 1</option>
+              <option value="2" ${store.scheduleTermFilter === "2" ? "selected" : ""}>Term 2</option>
+              <option value="3" ${store.scheduleTermFilter === "3" ? "selected" : ""}>Term 3</option>
+              <option value="4" ${store.scheduleTermFilter === "4" ? "selected" : ""}>Term 4</option>
+            </select>
+            ${
+              schedObj.teachers.length
+                ? `<select id="sched-teacher-select" class="compact-select" aria-label="Filter by teacher">
+                    <option value="all" ${store.scheduleTeacherFilter === "all" ? "selected" : ""}>All Teachers</option>
+                    ${schedObj.teachers
+                      .map(
+                        (t) =>
+                          `<option value="${escapeHtml(t)}" ${store.scheduleTeacherFilter === t ? "selected" : ""}>${escapeHtml(t)}</option>`
+                      )
+                      .join("")}
+                  </select>`
+                : ""
+            }
+            <button type="button" class="pill-btn pill-btn-outline ${store.scheduleOnlyTba ? "active" : ""}" id="sched-tba-btn">
+              Needs Teacher (${schedObj.unassignedCount})
+            </button>
+            ${
+              activeFilterCount > 0
+                ? `<button type="button" class="link-btn" id="sched-clear-filters">Clear filters</button>`
+                : ""
+            }
+          </div>
+        </div>`
+      : "";
+
+  const browseSubbarHtml = !isSched
+    ? `<div class="browse-subbar">
         <div class="tabs-scroll-wrap">
-          <div class="term-tabs" role="tablist" aria-label="Filter by schedule or biblical section">
-            <button type="button" class="tab-btn ${store.homeTab === "schedule" ? "active" : ""}" role="tab" data-vol="schedule">Schedule</button>
+          <div class="term-tabs" role="tablist" aria-label="Filter by biblical section">
+            <button type="button" class="tab-btn ${store.homeTab === "all" ? "active" : ""}" role="tab" data-vol="all">All (112)</button>
             ${VOLUMES.map(
               (v) =>
                 `<button type="button" class="tab-btn ${store.homeTab === v.id ? "active" : ""}" role="tab" data-vol="${escapeHtml(v.id)}">${escapeHtml(v.short)}</button>`
             ).join("")}
-            <button type="button" class="tab-btn ${store.homeTab === "all" ? "active" : ""}" role="tab" data-vol="all">All (112)</button>
           </div>
         </div>
-        <div class="nav-tools">
-          <div class="search-wrap">
-            ${ICONS.search}
-            <input
-              type="search"
-              id="home-search-input"
-              placeholder="Search story, passage, verse, craft, teacher..."
-              value="${escapeHtml(store.searchQuery)}"
-              aria-label="Search lessons"
-            />
-          </div>
-          ${
-            !isSched
-              ? `<div class="view-toggle" role="group" aria-label="View mode">
-                  <button type="button" class="view-btn ${store.viewMode === "grid" ? "active" : ""}" data-view="grid">Grid</button>
-                  <button type="button" class="view-btn ${store.viewMode === "legacy" ? "active" : ""}" data-view="legacy">Detailed</button>
-                </div>`
-              : ""
-          }
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button type="button" class="view-btn ${store.viewMode === "grid" ? "active" : ""}" data-view="grid">Grid</button>
+          <button type="button" class="view-btn ${store.viewMode === "legacy" ? "active" : ""}" data-view="legacy">Detailed</button>
         </div>
+      </div>`
+    : "";
+
+  container.innerHTML = `
+    ${renderUpNextHero()}
+    <section class="controls">
+      <div class="nav-bar nav-bar-compact">
+        <div class="pill-group mode-switch" role="tablist" aria-label="Homepage view">
+          <button type="button" class="pill-btn ${isSched ? "active" : ""}" role="tab" aria-selected="${isSched}" data-home-mode="schedule">Schedule</button>
+          <button type="button" class="pill-btn ${!isSched ? "active" : ""}" role="tab" aria-selected="${!isSched}" data-home-mode="browse">Browse</button>
+        </div>
+        <div class="search-wrap search-wrap-grow">
+          ${ICONS.search}
+          <input
+            type="search"
+            id="home-search-input"
+            placeholder="${isSched ? "Search story, passage, teacher..." : "Search story, passage, verse, craft..."}"
+            value="${escapeHtml(store.searchQuery)}"
+            aria-label="Search lessons"
+          />
+        </div>
+        ${
+          isSched
+            ? `<div class="nav-bar-actions">
+                <button
+                  type="button"
+                  class="btn btn-sm filter-trigger ${store.scheduleFiltersOpen ? "is-open" : ""} ${activeFilterCount > 0 ? "has-active" : ""}"
+                  id="sched-filters-toggle"
+                  aria-expanded="${store.scheduleFiltersOpen}"
+                  aria-controls="sched-filters-drawer"
+                >
+                  ${ICONS.filter}
+                  <span>Filters</span>
+                  ${activeFilterCount > 0 ? `<span class="filter-count-badge">${activeFilterCount}</span>` : ""}
+                </button>
+                <details class="tools-menu" id="sched-tools-menu">
+                  <summary class="btn btn-sm tools-trigger">
+                    <span>Tools</span>
+                    ${ICONS.chevron}
+                  </summary>
+                  <div class="tools-dropdown" role="menu">
+                    <button type="button" class="tools-item" role="menuitem" id="sched-whatsapp-btn">
+                      ${ICONS.copy}
+                      <span>Copy WhatsApp Roster</span>
+                    </button>
+                    <button type="button" class="tools-item" role="menuitem" id="sched-ics-btn">
+                      ${ICONS.calendar}
+                      <span>Download Calendar (.ics)</span>
+                    </button>
+                    <button type="button" class="tools-item" role="menuitem" id="sched-term-pack-btn">
+                      ${ICONS.pdf}
+                      <span>Term PDF Pack</span>
+                    </button>
+                  </div>
+                </details>
+              </div>`
+            : ""
+        }
       </div>
+      ${filtersDrawerHtml}
+      ${browseSubbarHtml}
       ${
         store.ageFilter !== "all"
           ? `<div class="active-filter-banner">
@@ -432,12 +582,48 @@ export function renderTeacherHome(container) {
     </section>
   `;
 
-  // Bind tabs
+  // Bind top-level Schedule / Browse switch
+  container.querySelectorAll("[data-home-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.homeMode === "schedule") {
+        store.homeTab = "schedule";
+      } else {
+        store.homeTab = store.lastBrowseTab || "all";
+      }
+      renderTeacherHome(container);
+    });
+  });
+
+  // Bind Browse volume tabs
   container.querySelectorAll("[data-vol]").forEach((btn) => {
     btn.addEventListener("click", () => {
       store.homeTab = btn.dataset.vol;
+      store.lastBrowseTab = btn.dataset.vol;
       renderTeacherHome(container);
     });
+  });
+
+  // Bind Filters drawer toggle
+  container.querySelector("#sched-filters-toggle")?.addEventListener("click", () => {
+    store.scheduleFiltersOpen = !store.scheduleFiltersOpen;
+    renderTeacherHome(container);
+  });
+
+  // Bind Tools menu actions
+  const toolsMenu = container.querySelector("#sched-tools-menu");
+  container.querySelector("#sched-whatsapp-btn")?.addEventListener("click", () => {
+    if (toolsMenu) toolsMenu.open = false;
+    copyTextToClipboard(buildWhatsAppRosterText(latestFilteredItems), "WhatsApp roster copied!");
+  });
+
+  container.querySelector("#sched-ics-btn")?.addEventListener("click", () => {
+    if (toolsMenu) toolsMenu.open = false;
+    downloadIcsEvents(latestFilteredItems, "HopeCCC-Sunday-School.ics");
+  });
+
+  container.querySelector("#sched-term-pack-btn")?.addEventListener("click", () => {
+    if (toolsMenu) toolsMenu.open = false;
+    openTermPackModal(latestFilteredItems);
   });
 
   // Bind view mode
@@ -462,8 +648,9 @@ export function renderTeacherHome(container) {
       if (area) {
         if (store.homeTab === "schedule") {
           const next = renderScheduleSection();
+          latestFilteredItems = next.filtered;
           area.innerHTML = next.html;
-          bindScheduleControls(container, next.filtered);
+          bindScheduleControls(container, next.meta);
         } else {
           area.innerHTML = renderVolumeSection();
           bindLessonLinksAndPacks(area);
@@ -472,9 +659,16 @@ export function renderTeacherHome(container) {
     });
   }
 
-  // Hero & shared actions
-  bindTeacherChipButtons(container);
-  bindLessonLinksAndPacks(container);
+  // Hero & shared actions (bind hero separately from #home-content-area to avoid double-binding)
+  const heroEl = container.querySelector(".hero-card");
+  if (heroEl) {
+    bindTeacherChipButtons(heroEl);
+    bindLessonLinksAndPacks(heroEl);
+  }
+  if (!isSched) {
+    const area = container.querySelector("#home-content-area");
+    if (area) bindLessonLinksAndPacks(area);
+  }
 
   container.querySelectorAll("[data-hero-pack]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -515,7 +709,8 @@ export function renderTeacherHome(container) {
   });
 
   if (isSched && schedObj) {
-    bindScheduleControls(container, schedObj.filtered);
+    bindScheduleFilterControls(container);
+    bindScheduleControls(container, schedObj.meta);
   }
 }
 
@@ -558,10 +753,7 @@ function bindLessonLinksAndPacks(root) {
   });
 }
 
-function bindScheduleControls(container, filteredItems) {
-  bindTeacherChipButtons(container);
-  bindLessonLinksAndPacks(container);
-
+function bindScheduleFilterControls(container) {
   container.querySelectorAll("[data-sched-scope]").forEach((btn) => {
     btn.addEventListener("click", () => {
       store.scheduleScope = btn.dataset.schedScope;
@@ -601,27 +793,61 @@ function bindScheduleControls(container, filteredItems) {
     });
   }
 
-  const waBtn = container.querySelector("#sched-whatsapp-btn");
-  if (waBtn) {
-    waBtn.addEventListener("click", () => {
-      copyTextToClipboard(buildWhatsAppRosterText(filteredItems), "WhatsApp roster copied!");
+  container.querySelector("#sched-clear-filters")?.addEventListener("click", () => {
+    resetScheduleFilters();
+    renderTeacherHome(container);
+  });
+}
+
+function bindScheduleControls(container, scheduleMeta = {}) {
+  const area = container.querySelector("#home-content-area") || container;
+  bindTeacherChipButtons(area);
+  bindLessonLinksAndPacks(area);
+
+  const { autoExpandAll = false, defaultExpandedKeys = new Set() } = scheduleMeta;
+  const termGroups = [...area.querySelectorAll(".term-group")];
+  const toggleAllBtn = area.querySelector("#sched-toggle-all-terms");
+
+  const syncToggleAllLabel = () => {
+    if (!toggleAllBtn || !termGroups.length) return;
+    const allOpen = termGroups.every((d) => d.open);
+    toggleAllBtn.textContent = allOpen ? "Collapse to current term" : "Expand all terms";
+  };
+
+  termGroups.forEach((details) => {
+    details.addEventListener("toggle", () => {
+      if (!autoExpandAll && details.dataset.termKey) {
+        store.termToggleOverrides.set(details.dataset.termKey, details.open);
+      }
+      syncToggleAllLabel();
+    });
+  });
+
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener("click", () => {
+      const allOpen = termGroups.every((d) => d.open);
+      if (allOpen) {
+        store.termToggleOverrides.clear();
+        termGroups.forEach((d) => {
+          d.open = defaultExpandedKeys.has(d.dataset.termKey);
+        });
+      } else {
+        termGroups.forEach((d) => {
+          d.open = true;
+          if (d.dataset.termKey) store.termToggleOverrides.set(d.dataset.termKey, true);
+        });
+      }
+      syncToggleAllLabel();
     });
   }
 
-  const icsBtn = container.querySelector("#sched-ics-btn");
-  if (icsBtn) {
-    icsBtn.addEventListener("click", () => {
-      downloadIcsEvents(filteredItems, "HopeCCC-Sunday-School.ics");
-    });
-  }
+  area.querySelector("#sched-inline-clear-filters")?.addEventListener("click", () => {
+    resetScheduleFilters();
+    renderTeacherHome(container);
+  });
 
-  const packBtn = container.querySelector("#sched-term-pack-btn");
-  if (packBtn) {
-    packBtn.addEventListener("click", () => openTermPackModal(filteredItems));
-  }
-
-  const supBtn = container.querySelector("#sched-supplies-btn");
-  if (supBtn) {
-    supBtn.addEventListener("click", () => navigate("/supplies"));
-  }
+  area.querySelector("#sched-empty-clear-filters")?.addEventListener("click", () => {
+    resetScheduleFilters();
+    renderTeacherHome(container);
+  });
 }
