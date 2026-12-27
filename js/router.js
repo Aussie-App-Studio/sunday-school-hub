@@ -11,7 +11,17 @@ export function parseRoute(pathname = window.location.pathname, hash = window.lo
 
   const clean = pathname.replace(/\/+$/, "") || "/";
   if (clean === "/" || clean === "/index.html") {
-    return { name: "home" };
+    return { name: "lessons", section: null };
+  }
+
+  if (clean === "/schedule") return { name: "schedule" };
+
+  const lessonsMatch = clean.match(/^\/lessons(?:\/([^/]+))?$/i);
+  if (lessonsMatch) {
+    return {
+      name: "lessons",
+      section: lessonsMatch[1] ? decodeURIComponent(lessonsMatch[1]).toLowerCase() : null,
+    };
   }
 
   const lessonMatch = clean.match(/^\/lesson\/([^/]+)(?:\/([^/]+))?$/i);

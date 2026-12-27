@@ -1,9 +1,10 @@
 // ============================================================================
-// MAIN APPLICATION ENTRYPOINT (Role-Aware Shell + SPA Router)
+// MAIN APPLICATION ENTRYPOINT (Crossway-Native Role-Aware Shell + SPA Router)
 // ============================================================================
 
 import { renderTeacherHome } from "./home-view.js";
 import { renderTeacherLessonView } from "./lesson-view.js";
+import { renderLessonsGalleryView } from "./lessons-gallery-view.js";
 import { renderGuideView, renderPrintablesView } from "./libraries-view.js";
 import { renderParentHome, renderParentLessonView } from "./parent-view.js";
 import { closeTermPackModal } from "./pdf-pack.js";
@@ -25,73 +26,104 @@ function renderHeader(route) {
 
   const navItems = isTeacher
     ? [
-        { path: "/", name: "home", label: "Schedule" },
+        { path: "/", name: "lessons", label: "All Lessons" },
         { path: "/printables", name: "printables", label: "Printables" },
+        { path: "/schedule", name: "schedule", label: "Schedule" },
         { path: "/supplies", name: "supplies", label: "Supplies" },
         { path: "/guide", name: "guide", label: "Guide" },
       ]
     : [
-        { path: "/", name: "home", label: "Schedule" },
+        { path: "/", name: "lessons", label: "All Stories" },
+        { path: "/schedule", name: "schedule", label: "Schedule" },
         { path: "/guide", name: "guide", label: "For Families" },
       ];
 
-  headerEl.innerHTML = `
-    <div class="container header-inner">
-      <div class="header-top-row">
-        <a href="/" class="brand-lockup" id="brand-home-link">
-          <img class="brand-emblem" src="/assets/app-icon.png" alt="" aria-hidden="true" />
-          <div class="brand-text">
-            <p class="eyebrow">${escapeHtml(store.config.churchName)}</p>
-            <h1>The Biggest Story</h1>
-          </div>
-        </a>
-        ${
-          isTeacher
-            ? `<button type="button" class="scheduler-trigger mobile-only" id="open-scheduler-btn-mobile" aria-haspopup="dialog">
-                ${ICONS.calendar}
-                <span>Scheduler</span>
-              </button>`
-            : ""
-        }
-      </div>
+  const isNavActive = (item) => {
+    if (route.name === item.name) return true;
+    if (route.name === "lesson") {
+      if (store.lastBrowseContext === "schedule" && item.name === "schedule") return true;
+      if (store.lastBrowseContext !== "schedule" && item.name === "lessons") return true;
+    }
+    return false;
+  };
 
-      <nav class="primary-nav" aria-label="Main navigation">
-        ${navItems
-          .map(
-            (n) =>
-              `<a href="${n.path}" class="primary-nav-link ${route.name === n.name || (n.name === "home" && route.name === "lesson") ? "active" : ""}" data-nav="${n.path}">${escapeHtml(n.label)}</a>`
-          )
-          .join("")}
+  headerEl.innerHTML = `
+    <div class="site-header-inner">
+      <a href="/" class="tbs-brand-link" id="brand-home-link" aria-label="${escapeHtml(store.config.churchName)} — The Biggest Story">
+        <img class="tbs-brand-logo" src="/assets/tbs/logo-en.webp" alt="The Biggest Story" height="26" />
+      </a>
+
+      <nav class="tbs-site-nav" id="tbs-site-nav" aria-label="Main navigation">
+        <button type="button" class="tbs-nav-close" id="tbs-nav-close" aria-label="Close menu">
+          ${ICONS.close}
+        </button>
+        <ul class="tbs-nav-list">
+          ${navItems
+            .map(
+              (n) => `
+                <li>
+                  <a
+                    href="${n.path}"
+                    class="tbs-nav-link ${isNavActive(n) ? "is-active" : ""}"
+                    data-nav="${n.path}"
+                    ${isNavActive(n) ? 'aria-current="page"' : ""}
+                  >${escapeHtml(n.label)}</a>
+                </li>
+              `
+            )
+            .join("")}
+        </ul>
+        <img class="tbs-nav-mobile-crossway" src="/assets/tbs/crossway.svg" alt="Crossway" height="11" width="100" />
       </nav>
 
-      ${
-        isTeacher
-          ? `<div class="header-actions desktop-only">
-              <button type="button" class="scheduler-trigger" id="open-scheduler-btn" aria-haspopup="dialog" title="Manage term dates, blockouts, roster &amp; age labels">
-                ${ICONS.calendar}
-                <span>Scheduler</span>
-                <span class="draft-dot" id="draft-dot" ${store.hasUnsavedDraft ? "" : "hidden"}></span>
-              </button>
-            </div>`
-          : ""
-      }
+      <div class="tbs-header-mobile-right">
+        <button type="button" class="tbs-nav-hamburger" id="tbs-nav-open" aria-label="Open menu" aria-expanded="false">
+          ${ICONS.menu}
+        </button>
+      </div>
     </div>
   `;
 
+  const navEl = headerEl.querySelector("#tbs-site-nav");
+  const openBtn = headerEl.querySelector("#tbs-nav-open");
+  const closeBtn = headerEl.querySelector("#tbs-nav-close");
+
+  const closeMenu = () => {
+    navEl?.classList.remove("is-open");
+    openBtn?.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("nav-menu-open");
+  };
+
+  openBtn?.addEventListener("click", () => {
+    navEl?.classList.add("is-open");
+    openBtn.setAttribute("aria-expanded", "true");
+    document.body.classList.add("nav-menu-open");
+  });
+
+  closeBtn?.addEventListener("click", closeMenu);
+
   headerEl.querySelector("#brand-home-link")?.addEventListener("click", (e) => {
     e.preventDefault();
+    closeMenu();
     navigate("/");
   });
 
   headerEl.querySelectorAll("[data-nav]").forEach((a) => {
     a.addEventListener("click", (e) => {
       e.preventDefault();
+      closeMenu();
       navigate(a.dataset.nav);
     });
   });
 
-  headerEl.querySelector("#open-scheduler-btn")?.addEventListener("click", () => openSchedulerModal("timeline"));
-  headerEl.querySelector("#open-scheduler-btn-mobile")?.addEventListener("click", () => openSchedulerModal("timeline"));
+  headerEl.querySelector("#open-scheduler-btn")?.addEventListener("click", () => {
+    closeMenu();
+    openSchedulerModal("timeline");
+  });
+  headerEl.querySelector("#open-scheduler-btn-mobile")?.addEventListener("click", () => {
+    closeMenu();
+    openSchedulerModal("timeline");
+  });
 }
 
 function renderFooter() {
@@ -99,23 +131,55 @@ function renderFooter() {
   if (!footerEl) return;
   const isTeacher = store.isTeacher();
 
+  const footerLinks = isTeacher
+    ? [
+        { path: "/", label: "All Lessons" },
+        { path: "/printables", label: "Printables" },
+        { path: "/schedule", label: "Schedule" },
+        { path: "/supplies", label: "Supplies" },
+        { path: "/guide", label: "Guide" },
+      ]
+    : [
+        { path: "/", label: "All Stories" },
+        { path: "/schedule", label: "Schedule" },
+        { path: "/guide", label: "For Families" },
+      ];
+
   footerEl.innerHTML = `
-    <div class="container footer-inner">
-      <p>
-        ${escapeHtml(store.config.churchName)} &bull; Curriculum: <strong>The Biggest Story</strong> (Crossway)
-        ${
-          isTeacher
-            ? ` &bull; <button type="button" class="footer-link-btn" id="footer-scheduler-btn">Scheduler</button>
-               &bull; <button type="button" class="footer-link-btn" id="footer-supplies-btn">Supply List</button>`
-            : ""
-        }
-        &bull; <button type="button" class="footer-link-btn" id="signout-btn">${ICONS.lock} Lock / Sign Out</button>
-      </p>
+    <div class="tbs-footer-inner">
+      <div class="tbs-footer-brand">
+        <img src="/assets/tbs/crossway.svg" alt="Crossway" height="12" width="108" />
+        <span class="tbs-footer-church">${escapeHtml(store.config.churchName)}</span>
+      </div>
+      <nav class="tbs-footer-nav" aria-label="Footer navigation">
+        <ul>
+          ${footerLinks
+            .map(
+              (l) => `<li><a href="${l.path}" data-footer-nav="${l.path}">${escapeHtml(l.label)}</a></li>`
+            )
+            .join("")}
+          ${
+            isTeacher
+              ? `<li><button type="button" class="tbs-footer-btn" id="footer-scheduler-btn">Scheduler</button></li>`
+              : ""
+          }
+          <li><button type="button" class="tbs-footer-btn" id="signout-btn">Sign Out</button></li>
+        </ul>
+      </nav>
+      <div class="tbs-footer-right">
+        <span class="tbs-footer-credit">The Biggest Story</span>
+      </div>
     </div>
   `;
 
+  footerEl.querySelectorAll("[data-footer-nav]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      navigate(a.dataset.footerNav);
+    });
+  });
+
   footerEl.querySelector("#footer-scheduler-btn")?.addEventListener("click", () => openSchedulerModal("timeline"));
-  footerEl.querySelector("#footer-supplies-btn")?.addEventListener("click", () => navigate("/supplies"));
   footerEl.querySelector("#signout-btn")?.addEventListener("click", async () => {
     try {
       await fetch("/api/logout", { method: "POST" });
@@ -138,13 +202,31 @@ async function renderActiveRoute(route) {
     return;
   }
 
-  renderHeader(route);
-  renderFooter();
-
   const main = document.getElementById("app-main");
+  const footer = document.getElementById("site-footer");
   if (!main) return;
 
   const isTeacher = store.isTeacher();
+
+  // Full-bleed routes (dark lessons gallery & lesson pages with full-bleed banner)
+  const isFullBleed = route.name === "lessons" || route.name === "lesson";
+  main.className = isFullBleed ? "app-main is-full-bleed" : "app-main container";
+  document.body.classList.toggle("is-dark-gallery", route.name === "lessons");
+  if (footer) footer.hidden = route.name === "lessons";
+
+  renderHeader(route);
+  renderFooter();
+
+  if (route.name === "lessons") {
+    renderLessonsGalleryView(main, route.section);
+    return;
+  }
+
+  if (route.name === "schedule") {
+    if (isTeacher) renderTeacherHome(main);
+    else renderParentHome(main);
+    return;
+  }
 
   if (route.name === "lesson") {
     if (isTeacher) await renderTeacherLessonView(main, route.id, route.section);
@@ -174,9 +256,8 @@ async function renderActiveRoute(route) {
     return;
   }
 
-  // Default: Home
-  if (isTeacher) renderTeacherHome(main);
-  else renderParentHome(main);
+  // Fallback: All Lessons dark gallery
+  renderLessonsGalleryView(main, null);
 }
 
 function initModals() {

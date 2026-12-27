@@ -5,7 +5,7 @@
 //   - /guide      (Teacher: How to Use + FAQ | Parent: For Families Tips)
 // ============================================================================
 
-import { VOLUMES } from "./config.js";
+import { BIBLE_SECTIONS, getBibleSectionId, VOLUMES } from "./config.js";
 import { downloadWeeklyLessonPack } from "./pdf-pack.js";
 import { navigate } from "./router.js";
 import { store } from "./store.js";
@@ -168,16 +168,17 @@ export function renderPrintablesView(container) {
     return;
   }
 
-  let activeVol = "Vol 1: Pentateuch";
+  let activeSec = "pentateuch";
   let query = "";
 
   function paint() {
     const ageFilter = store.ageFilter;
+    const q = query.trim();
     const filtered = store.lessonsIndex.filter((l) => {
-      if (activeVol !== "all" && l.volume !== activeVol) return false;
-      if (!query.trim()) return true;
+      if (!q && activeSec !== "all" && getBibleSectionId(l.id) !== activeSec) return false;
+      if (!q) return true;
       const hay = `${l.story} ${l.title} ${l.passage} ${(l.craftNames || []).join(" ")} ${getStoryKeywords(l.story)}`.toLowerCase();
-      return query
+      return q
         .toLowerCase()
         .split(/\s+/)
         .filter(Boolean)
@@ -185,76 +186,74 @@ export function renderPrintablesView(container) {
     });
 
     container.innerHTML = `
-      <div class="page-head">
-        <div>
-          <span class="phase-pill">Teacher Resources</span>
-          <h1>Printables Browser</h1>
-          <p class="page-sub">
-            Coloring pages, activity sheets, craft templates, Big Truth &amp; Verse squares, and classroom signs.
-          </p>
-        </div>
-        <div class="page-head-actions">
-          ${renderAgePills(ageFilter, store.config)}
-        </div>
-      </div>
-
-      <section class="controls">
-        <div class="nav-bar">
-          <div class="tabs-scroll-wrap">
-            <div class="term-tabs">
-              ${VOLUMES.map(
-                (v) =>
-                  `<button type="button" class="tab-btn ${activeVol === v.id ? "active" : ""}" data-pvol="${escapeHtml(v.id)}">${escapeHtml(v.short)}</button>`
-              ).join("")}
-              <button type="button" class="tab-btn ${activeVol === "all" ? "active" : ""}" data-pvol="all">All (112)</button>
-            </div>
+      <div class="tbs-single-column">
+        <div class="page-head">
+          <div>
+            <span class="tbs-kicker-meta is-engage">Teacher Resources</span>
+            <h1>Printables</h1>
+            <p class="page-sub">
+              Coloring pages, activity sheets, craft templates, Big Truth &amp; Verse squares, and classroom signs.
+            </p>
           </div>
-          <div class="search-wrap">
+          <div class="page-head-actions">
+            ${renderAgePills(ageFilter, store.config)}
+          </div>
+        </div>
+
+        <div class="tbs-printables-filter-bar" role="tablist" aria-label="Filter printables by Bible section">
+          ${BIBLE_SECTIONS.map(
+            (sec) =>
+              `<button type="button" class="tbs-filter-pill ${activeSec === sec.id && !q ? "is-active" : ""}" data-psec="${sec.id}">${escapeHtml(sec.short)}</button>`
+          ).join("")}
+          <button type="button" class="tbs-filter-pill ${activeSec === "all" && !q ? "is-active" : ""}" data-psec="all">All (112)</button>
+        </div>
+
+        <div class="tbs-printables-search-row">
+          <div class="search-wrap search-wrap-grow">
             ${ICONS.search}
-            <input type="search" id="pr-search" placeholder="Search story or craft template..." value="${escapeHtml(query)}" aria-label="Search printables" />
+            <input type="search" id="pr-search" placeholder="Search all 112 stories or craft templates..." value="${escapeHtml(query)}" aria-label="Search printables" />
           </div>
         </div>
-      </section>
 
-      <div class="printables-browser-list">
-        ${filtered
-          .map((l, idx) => {
-            const files = (l.files || []).filter(
-              (f) => ageFilter === "all" || !f.age || f.age === "all" || f.age === ageFilter
-            );
-            const extras = l.extras || [];
-            return `
-              <article class="printable-row-card">
-                <a href="/lesson/${l.id}/printables" class="printable-row-thumb" data-open-lesson="${l.id}">
-                  <img src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" ${idx >= 8 ? 'loading="lazy"' : ""} />
-                </a>
-                <div class="printable-row-body">
-                  <div class="printable-row-head">
-                    <div>
-                      <span class="story-num">${escapeHtml(formatStoryBadge(l.story))}</span>
-                      <a href="/lesson/${l.id}" class="printable-row-title" data-open-lesson="${l.id}">${escapeHtml(l.title)}</a>
-                      <span class="muted-note">(${escapeHtml(l.passage)})</span>
+        <div class="printables-browser-list">
+          ${filtered
+            .map((l, idx) => {
+              const files = (l.files || []).filter(
+                (f) => ageFilter === "all" || !f.age || f.age === "all" || f.age === ageFilter
+              );
+              const extras = l.extras || [];
+              return `
+                <article class="printable-row-card">
+                  <a href="/lesson/${l.id}/printables" class="printable-row-thumb" data-open-lesson="${l.id}">
+                    <img src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" ${idx >= 8 ? 'loading="lazy"' : ""} />
+                  </a>
+                  <div class="printable-row-body">
+                    <div class="printable-row-head">
+                      <div>
+                        <span class="tbs-printable-meta">${escapeHtml(formatStoryBadge(l.story))} &bull; ${escapeHtml(l.passage)}</span>
+                        <a href="/lesson/${l.id}" class="printable-row-title" data-open-lesson="${l.id}">${escapeHtml(l.title)}</a>
+                      </div>
                     </div>
-                    <button type="button" class="btn btn-xs btn-primary" data-pr-pack="${l.id}">${ICONS.pdf} Merged Pack</button>
+                    <div class="printable-pills">
+                      ${files
+                        .map(
+                          (f) =>
+                            `<a class="tbs-pdf-chip" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">${ICONS.pdf}<span>${escapeHtml(formatAgeLabel(f.label, store.config))}</span></a>`
+                        )
+                        .join("")}
+                      ${extras
+                        .map(
+                          (f) =>
+                            `<a class="tbs-pdf-chip is-extra" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">${ICONS.pdf}<span>${escapeHtml(f.label)}</span></a>`
+                        )
+                        .join("")}
+                      <button type="button" class="tbs-pdf-chip is-merge" data-pr-pack="${l.id}">${ICONS.download}<span>All in 1 PDF</span></button>
+                    </div>
                   </div>
-                  <div class="printable-pills">
-                    ${files
-                      .map(
-                        (f) =>
-                          `<a class="file-pill" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">${ICONS.pdf} ${escapeHtml(formatAgeLabel(f.label, store.config))}</a>`
-                      )
-                      .join("")}
-                    ${extras
-                      .map(
-                        (f) =>
-                          `<a class="file-pill file-pill-extra" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">${ICONS.pdf} ${escapeHtml(f.label)}</a>`
-                      )
-                      .join("")}
-                  </div>
-                </div>
-              </article>`;
-          })
-          .join("")}
+                </article>`;
+            })
+            .join("") || `<div class="empty-state">No printables matched “${escapeHtml(query)}”.</div>`}
+        </div>
       </div>
     `;
 
@@ -265,9 +264,10 @@ export function renderPrintablesView(container) {
       });
     });
 
-    container.querySelectorAll("[data-pvol]").forEach((btn) => {
+    container.querySelectorAll("[data-psec]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeVol = btn.dataset.pvol;
+        activeSec = btn.dataset.psec;
+        query = "";
         paint();
       });
     });

@@ -1,11 +1,10 @@
 // ============================================================================
-// STEALTH PARENT VIEW (PIN 0000)
+// STEALTH PARENT VIEW (PIN 0000) — Crossway Parchment & Full-Bleed Lesson Look
 // Clean, warm HopeCCC Sunday School site with ZERO mention of any other view.
 // Shows: Schedule (dates & titles), Video, BibleGateway link, Big Truth,
 //        Memory Verse, Family Discussion Qs, Coloring & Activity PDFs.
 // ============================================================================
 
-import { VOLUMES } from "./config.js";
 import { openPresentMode } from "./present-mode.js";
 import { navigate } from "./router.js";
 import { getLessonScheduleItem, getNextSundayContext, groupTimelineByTerm } from "./schedule-engine.js";
@@ -65,387 +64,243 @@ function getParentAdjacent(lesson) {
   };
 }
 
+function buildParentQrSvg(url) {
+  if (typeof window.qrcode !== "function") return "";
+  try {
+    const qr = window.qrcode(0, "L");
+    qr.addData(url);
+    qr.make();
+    return qr.createSvgTag({ scalable: true, margin: 0 });
+  } catch {
+    return "";
+  }
+}
+
 export function renderParentHome(container) {
   const ctx = getNextSundayContext(store.schedule);
-  const heroItem = ctx.nextTeaching;
-  const pastItem = ctx.pastTeaching;
-  const isSched = store.homeTab === "schedule";
+  const nextTeachingDate = ctx?.nextTeaching?.date || null;
 
-  const useHeroLoop = Boolean(heroItem?.lesson?.videoLoop && !prefersReducedMotion());
-  const heroHtml = heroItem?.lesson
-    ? `<section class="hero-card">
-        ${
-          ctx.isBreakThisWeek
-            ? `<div class="hero-break-banner">
-                <strong>This Sunday (${escapeHtml(formatShortDate(ctx.nextAny.date))}):</strong>
-                ${escapeHtml(ctx.nextAny.label)} &mdash; next story is on ${escapeHtml(formatDate(heroItem.date))}.
-              </div>`
-            : ""
-        }
-        <div class="hero-grid">
-          <div class="hero-art-wrap" data-play-video="${heroItem.lesson.id}" role="button" tabindex="0" aria-label="Watch ${escapeHtml(heroItem.lesson.title)} story video">
-            ${
-              useHeroLoop
-                ? `<video class="hero-art" autoplay loop muted playsinline poster="${escapeHtml(heroItem.lesson.cardImage)}">
-                    <source src="${escapeHtml(heroItem.lesson.videoLoop)}" type="video/mp4" />
-                  </video>`
-                : `<img class="hero-art" src="${escapeHtml(heroItem.lesson.cardImage)}" alt="${escapeHtml(heroItem.lesson.title)}" />`
-            }
-            <span class="hero-art-badge">${escapeHtml(formatStoryBadge(heroItem.lesson.story))}</span>
-            <span class="thumb-play-pill" aria-hidden="true">${ICONS.play} Watch</span>
-          </div>
-          <div class="hero-body">
-            <div class="hero-meta-row">
-              <span class="hero-kicker">${ctx.isBreakThisWeek ? "Coming Up Next" : "Up Next"}</span>
-              <span class="hero-date">${ICONS.calendar} ${escapeHtml(formatDate(heroItem.date, true))}</span>
-            </div>
-            <h2 class="hero-title">
-              <a href="/lesson/${heroItem.lesson.id}" data-open-lesson="${heroItem.lesson.id}" data-ctx="schedule">${escapeHtml(heroItem.lesson.title)}</a>
-            </h2>
-            <p class="hero-passage">
-              <a href="${escapeHtml(heroItem.lesson.bibleGatewayUrl)}" target="_blank" rel="noopener noreferrer" class="passage-link">
-                Read ${escapeHtml(heroItem.lesson.passage)} on BibleGateway ${ICONS.external}
-              </a>
-            </p>
-            ${heroItem.lesson.bigTruth ? `<p class="hero-truth"><strong>Big Truth:</strong> ${escapeHtml(heroItem.lesson.bigTruth)}</p>` : ""}
-            <div class="hero-actions">
-              <button type="button" class="btn btn-primary" data-play-video="${heroItem.lesson.id}">
-                ${ICONS.play} Watch Video
-              </button>
-              <button type="button" class="btn" data-open-lesson="${heroItem.lesson.id}" data-ctx="schedule">
-                ${ICONS.book} Discussion &amp; Sheets
-              </button>
-              ${
-                pastItem?.lesson
-                  ? `<button type="button" class="btn" data-open-lesson="${pastItem.lesson.id}" data-ctx="schedule">
-                      Last Week: ${escapeHtml(pastItem.lesson.title)}
-                    </button>`
-                  : ""
-              }
-            </div>
-          </div>
-        </div>
-      </section>`
-    : "";
-
-  const renderContent = () => {
+  function buildParentFiltered() {
     const q = store.searchQuery.trim();
-    if (isSched) {
-      const todayIso = getLocalIsoDate();
-      const allTimeline = store.schedule?.timeline || [];
-      const hasPastDates = allTimeline.some((item) => item.date < todayIso);
-      const timeline = allTimeline.filter((item) => {
-        if (store.scheduleScope === "upcoming" && item.date < todayIso) return false;
-        if (item.kind === "blockout") return !q;
-        return item.lesson && matchesParentSearch(item.lesson, q);
-      });
+    const todayIso = getLocalIsoDate();
+    const allTimeline = store.schedule?.timeline || [];
+    const hasPastDates = allTimeline.some((item) => item.date < todayIso);
+    const timeline = allTimeline.filter((item) => {
+      if (store.scheduleScope === "upcoming" && item.date < todayIso) return false;
+      if (item.kind === "blockout") return !q;
+      return item.lesson && matchesParentSearch(item.lesson, q);
+    });
+    const teachingCount = timeline.filter((i) => i.kind !== "blockout" && i.lesson).length;
+    const { groups } = groupTimelineByTerm(timeline, todayIso);
+    return { timeline, groups, teachingCount, hasPastDates };
+  }
 
-      const teachingCount = timeline.filter((i) => i.kind !== "blockout" && i.lesson).length;
-      const { groups, defaultExpandedKeys } = groupTimelineByTerm(timeline, todayIso);
-      const autoExpandAll = Boolean(q);
-
-      const isGroupOpen = (group) => {
-        if (autoExpandAll) return true;
-        if (store.termToggleOverrides.has(group.key)) {
-          return Boolean(store.termToggleOverrides.get(group.key));
-        }
-        return defaultExpandedKeys.has(group.key);
-      };
-
-      const renderRow = (item) => {
+  function renderParentRows(groups) {
+    if (!groups.length) {
+      return `<tr><td colspan="3" class="tbs-planner-empty">No stories matched your search.</td></tr>`;
+    }
+    const rows = [];
+    for (const group of groups) {
+      rows.push(`
+        <tr class="tbs-planner-term-row">
+          <td colspan="3">
+            <div class="tbs-planner-term-bar">
+              <strong>${escapeHtml(group.label)}</strong>
+              ${
+                group.statusTag === "current"
+                  ? `<span class="tbs-term-tag is-current">This Term</span>`
+                  : group.statusTag === "next"
+                    ? `<span class="tbs-term-tag is-current">Next Term</span>`
+                    : ""
+              }
+              <span class="tbs-planner-term-meta">
+                ${group.teachingCount} ${group.teachingCount === 1 ? "Sunday" : "Sundays"}${
+                  group.dateRange ? ` &bull; ${escapeHtml(group.dateRange)}` : ""
+                }
+              </span>
+            </div>
+          </td>
+        </tr>
+      `);
+      for (const item of group.items) {
         const yr = item.date.slice(0, 4);
         if (item.kind === "blockout") {
-          return `
-            <div class="sched-row sched-blockout">
-              <div class="sched-date-col">
-                <span class="sched-day">${escapeHtml(formatShortDate(item.date))}</span>
-                <span class="sched-year">${escapeHtml(yr)}</span>
-              </div>
-              <div class="sched-blockout-body">
-                <span class="badge-holiday">Holiday Break</span>
-                <strong>${escapeHtml(item.label)}</strong>
-              </div>
-            </div>`;
+          rows.push(`
+            <tr class="is-skipped">
+              <td class="col-date">
+                <span class="date-main">${escapeHtml(formatShortDate(item.date))}</span>
+                <span class="date-year">${escapeHtml(yr)}</span>
+              </td>
+              <td colspan="2"><span class="skip-readonly">${escapeHtml(item.label)}</span></td>
+            </tr>
+          `);
+          continue;
         }
         const l = item.lesson;
-        return `
-          <article class="sched-row ${item.kind === "special" ? "is-special" : ""}">
-            <div class="sched-date-col">
-              <span class="sched-day">${escapeHtml(formatShortDate(item.date))}</span>
-              <span class="sched-year">${escapeHtml(yr)}</span>
-            </div>
-            <button type="button" class="sched-thumb" data-play-video="${l.id}" title="Watch ${escapeHtml(l.title)} video">
-              <img src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" loading="lazy" />
-              <span class="thumb-play-dot" aria-hidden="true">${ICONS.play}</span>
-            </button>
-            <div class="sched-main">
-              <div class="sched-title-row">
-                <span class="story-num">${escapeHtml(formatStoryPrefix(l.story))}</span>
-                <a href="/lesson/${l.id}" class="sched-title" data-open-lesson="${l.id}" data-ctx="schedule">${escapeHtml(l.title)}</a>
-                <a href="${escapeHtml(l.bibleGatewayUrl)}" target="_blank" rel="noopener noreferrer" class="sched-passage passage-link">${escapeHtml(l.passage)} ${ICONS.external}</a>
-              </div>
-              ${l.bigTruth ? `<p class="sched-truth">${escapeHtml(l.bigTruth)}</p>` : ""}
-              <div class="sched-bottom-row">
-                <div class="parent-file-pills">
-                  ${(l.parentFiles || [])
-                    .map(
-                      (f) =>
-                        `<a class="file-pill" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">${ICONS.pdf} ${escapeHtml(formatAgeLabel(f.label, store.config))}</a>`
-                    )
-                    .join("")}
+        const isNext = item.date === nextTeachingDate;
+        const files = l.parentFiles || [];
+        rows.push(`
+          <tr class="${item.kind === "special" ? "is-special" : ""} ${isNext ? "is-next-sunday" : ""}">
+            <td class="col-date">
+              <span class="date-main">${escapeHtml(formatShortDate(item.date))}</span>
+              <span class="date-year">${escapeHtml(yr)}</span>
+              ${isNext ? `<span class="tbs-row-next-pill">Next Sunday</span>` : ""}
+            </td>
+            <td class="col-lesson">
+              <div class="lesson-cell">
+                <div class="lesson-top-row">
+                  <span class="lesson-badge">${escapeHtml(formatStoryPrefix(l.story))}</span>
+                  <a href="/lesson/${l.id}" class="lesson-link" data-open-lesson="${l.id}">${escapeHtml(l.title)}</a>
                 </div>
-                <div class="sched-row-actions">
-                  <button type="button" class="btn btn-xs" data-play-video="${l.id}">${ICONS.play} Video</button>
-                  <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="schedule">Open Story</button>
+                <div class="lesson-meta-row">
+                  <a href="${escapeHtml(l.bibleGatewayUrl)}" target="_blank" rel="noopener noreferrer" class="lesson-inline-link">${escapeHtml(l.passage)} ${ICONS.external}</a>
+                  <button type="button" class="lesson-inline-link" data-play-video="${l.id}">Watch Video</button>
                 </div>
               </div>
-            </div>
-          </article>`;
-      };
-
-      const groupsHtml = groups
-        .map((group) => {
-          const open = isGroupOpen(group);
-          const statusBadge =
-            group.statusTag === "current"
-              ? `<span class="term-status-pill is-current">This Term</span>`
-              : group.statusTag === "next"
-                ? `<span class="term-status-pill is-current">Next Term</span>`
-                : group.statusTag === "past"
-                  ? `<span class="term-status-pill is-past">Past</span>`
-                  : "";
-          const countLabel =
-            group.teachingCount > 0
-              ? `${group.teachingCount} ${group.teachingCount === 1 ? "Sunday" : "Sundays"}`
-              : `${group.blockoutCount} ${group.blockoutCount === 1 ? "break" : "breaks"}`;
-
-          return `
-            <details class="term-group ${group.isPast ? "is-past" : ""}" data-term-key="${escapeHtml(group.key)}" ${open ? "open" : ""}>
-              <summary class="term-group-header">
-                <span class="term-group-title-wrap">
-                  <span class="term-chevron" aria-hidden="true">${ICONS.chevron}</span>
-                  <span class="term-group-title">${escapeHtml(group.label)}</span>
-                  ${statusBadge}
-                </span>
-                <span class="term-group-meta">
-                  <span class="term-meta-dates">${escapeHtml(countLabel)}${group.dateRange ? ` &middot; ${escapeHtml(group.dateRange)}` : ""}</span>
-                  ${group.storySummary ? `<span class="term-story-pill">${escapeHtml(group.storySummary)}</span>` : ""}
-                </span>
-              </summary>
-              <div class="term-group-body">
-                ${group.items.map(renderRow).join("")}
+            </td>
+            <td class="col-parent-files no-print">
+              <div class="tbs-parent-row-files">
+                ${files
+                  .map(
+                    (f) =>
+                      `<a class="tbs-pdf-chip" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">${ICONS.pdf}<span>${escapeHtml(formatAgeLabel(f.label, store.config))}</span></a>`
+                  )
+                  .join("")}
               </div>
-            </details>`;
-        })
-        .join("");
-
-      const allExpanded = groups.length > 0 && groups.every((g) => isGroupOpen(g));
-      const showToggleAll = groups.length > 1 && !autoExpandAll;
-
-      return {
-        meta: { autoExpandAll, defaultExpandedKeys },
-        html: `
-          <div class="sched-summary-line">
-            <span class="sched-summary-left">
-              Showing <strong>${teachingCount}</strong> ${teachingCount === 1 ? "story" : "stories"}${
-                groups.length > 1 ? ` across <strong>${groups.length}</strong> terms` : ""
-              }
-            </span>
-            <span class="sched-summary-actions">
-              ${
-                hasPastDates || store.scheduleScope === "all"
-                  ? `<button type="button" class="link-btn" id="parent-toggle-past">${store.scheduleScope === "all" ? "Upcoming only" : "Show past dates"}</button>`
-                  : ""
-              }
-              ${
-                showToggleAll
-                  ? `<button type="button" class="link-btn" id="parent-toggle-all-terms">${allExpanded ? "Collapse to current term" : "Expand all terms"}</button>`
-                  : ""
-              }
-            </span>
-          </div>
-          <div class="schedule-timeline">${groupsHtml || `<div class="empty-state">No stories matched your search.</div>`}</div>
-        `,
-      };
+            </td>
+          </tr>
+        `);
+      }
     }
+    return rows.join("");
+  }
 
-    const lessons = store.lessonsIndex.filter((l) => {
-      if (store.homeTab !== "all" && l.volume !== store.homeTab) return false;
-      return matchesParentSearch(l, q);
-    });
-
-    if (!lessons.length) {
-      return {
-        meta: {},
-        html: `<div class="empty-state">No stories matched "${escapeHtml(q)}".</div>`,
-      };
-    }
-
-    return {
-      meta: {},
-      html: `
-        <div class="lesson-grid">
-          ${lessons
-            .map((l) => {
-              const sched = getLessonScheduleItem(l, store.schedule);
-              return `
-                <article class="story-card">
-                  <a href="/lesson/${l.id}" class="story-card-media" data-open-lesson="${l.id}" data-ctx="volume">
-                    <img src="${escapeHtml(l.cardImage)}" alt="${escapeHtml(l.title)}" loading="lazy" />
-                    <span class="story-card-badge">${escapeHtml(formatStoryPrefix(l.story))}</span>
-                  </a>
-                  <div class="story-card-body">
-                    <div class="story-card-meta">
-                      <span>${escapeHtml(l.passage)}</span>
-                      ${sched ? `<span class="story-card-date">${escapeHtml(formatShortDate(sched.date))}</span>` : ""}
-                    </div>
-                    <h3 class="story-card-title">
-                      <a href="/lesson/${l.id}" data-open-lesson="${l.id}" data-ctx="volume">${escapeHtml(l.title)}</a>
-                    </h3>
-                    ${l.bigTruth ? `<p class="story-card-truth">${escapeHtml(l.bigTruth)}</p>` : ""}
-                    <div class="story-card-footer">
-                      <button type="button" class="btn btn-xs btn-primary" data-open-lesson="${l.id}" data-ctx="volume">Open Story</button>
-                      <button type="button" class="btn btn-xs" data-play-video="${l.id}">${ICONS.play} Video</button>
-                    </div>
-                  </div>
-                </article>`;
-            })
-            .join("")}
-        </div>
-      `,
-    };
-  };
-
-  const initialContent = renderContent();
-
-  const browseSubbarHtml = !isSched
-    ? `<div class="browse-subbar">
-        <div class="tabs-scroll-wrap">
-          <div class="term-tabs" role="tablist" aria-label="Filter by biblical section">
-            <button type="button" class="tab-btn ${store.homeTab === "all" ? "active" : ""}" role="tab" data-vol="all">All (112)</button>
-            ${VOLUMES.map(
-              (v) =>
-                `<button type="button" class="tab-btn ${store.homeTab === v.id ? "active" : ""}" role="tab" data-vol="${escapeHtml(v.id)}">${escapeHtml(v.short)}</button>`
-            ).join("")}
-          </div>
-        </div>
-      </div>`
+  const data = buildParentFiltered();
+  const qrSvg = buildParentQrSvg(window.location.origin);
+  const rangeStr = data.timeline.length
+    ? `${formatShortDate(data.timeline[0].date)} ${data.timeline[0].date.slice(0, 4)} – ${formatShortDate(data.timeline[data.timeline.length - 1].date)} ${data.timeline[data.timeline.length - 1].date.slice(0, 4)}`
     : "";
 
   container.innerHTML = `
-    ${heroHtml}
-    <section class="controls">
-      <div class="nav-bar nav-bar-compact">
-        <div class="pill-group mode-switch" role="tablist" aria-label="Homepage view">
-          <button type="button" class="pill-btn ${isSched ? "active" : ""}" role="tab" aria-selected="${isSched}" data-home-mode="schedule">Schedule</button>
-          <button type="button" class="pill-btn ${!isSched ? "active" : ""}" role="tab" aria-selected="${!isSched}" data-home-mode="browse">Browse</button>
+    <section class="tbs-planner-wrap">
+      <div class="tbs-sched-print-header">
+        <div class="tbs-sched-print-left">
+          <div class="tbs-sched-print-eyebrow">${escapeHtml(store.config.churchName)} &bull; The Biggest Story</div>
+          <h1 class="tbs-sched-print-title">Sunday School Story Schedule</h1>
+          <div class="tbs-sched-print-range">${escapeHtml(rangeStr)}</div>
         </div>
-        <div class="search-wrap search-wrap-grow">
-          ${ICONS.search}
-          <input type="search" id="parent-search" placeholder="Search story, Bible book, or verse..." value="${escapeHtml(store.searchQuery)}" aria-label="Search stories" />
+        ${
+          qrSvg
+            ? `<div class="tbs-sched-print-qr">
+                <div class="tbs-sched-print-qr-svg">${qrSvg}</div>
+                <span class="tbs-sched-print-qr-caption">Scan to watch videos<br>&amp; print sheets</span>
+              </div>`
+            : ""
+        }
+      </div>
+
+      <div class="tbs-planner-head no-print">
+        <div>
+          <span class="tbs-kicker-meta is-teach">${escapeHtml(store.config.churchName)}</span>
+          <h1 class="tbs-planner-title">Sunday School Schedule</h1>
+          <p class="tbs-planner-sub">
+            See what Bible story your kids are learning each Sunday, watch the video together, and download coloring or activity pages.
+          </p>
+        </div>
+        <div class="tbs-planner-actions">
+          <button type="button" class="tbs-pill-btn" id="parent-print-btn">
+            ${ICONS.print}
+            <span>Print / PDF</span>
+          </button>
         </div>
       </div>
-      ${browseSubbarHtml}
+
+      <section class="tbs-planner-filters no-print" aria-label="Filter schedule">
+        <div class="tbs-planner-filter-grid">
+          <div class="search-wrap tbs-planner-search">
+            ${ICONS.search}
+            <input
+              type="search"
+              id="parent-search"
+              value="${escapeHtml(store.searchQuery)}"
+              placeholder="Search scheduled stories by title, Bible book, or verse..."
+              aria-label="Search stories"
+            />
+          </div>
+          ${
+            data.hasPastDates || store.scheduleScope === "all"
+              ? `<div class="pill-group" role="group" aria-label="Time scope">
+                  <button type="button" class="pill-btn ${store.scheduleScope === "upcoming" ? "active" : ""}" data-p-scope="upcoming">Upcoming</button>
+                  <button type="button" class="pill-btn ${store.scheduleScope === "all" ? "active" : ""}" data-p-scope="all">All Dates</button>
+                </div>`
+              : ""
+          }
+        </div>
+        <div class="tbs-planner-meta-line">
+          <span id="parent-count-text">Showing <strong>${data.teachingCount}</strong> ${data.teachingCount === 1 ? "story" : "stories"}</span>
+        </div>
+      </section>
+
+      <div class="tbs-planner-table-wrap">
+        <table class="tbs-planner-table">
+          <thead>
+            <tr>
+              <th class="col-date">Date</th>
+              <th class="col-lesson">Story</th>
+              <th class="col-parent-files no-print">At Home</th>
+            </tr>
+          </thead>
+          <tbody id="parent-tbody">
+            ${renderParentRows(data.groups)}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="tbs-sched-print-footer">
+        ${escapeHtml(store.config.churchName)} &bull; The Biggest Story (Crossway)
+      </p>
     </section>
-    <section id="parent-home-area">${initialContent.html}</section>
   `;
 
-  const bindArea = (root, meta = {}) => {
-    const { autoExpandAll = false, defaultExpandedKeys = new Set() } = meta;
-    const termGroups = [...root.querySelectorAll(".term-group")];
-    const toggleAllBtn = root.querySelector("#parent-toggle-all-terms");
-
-    const syncToggleAllLabel = () => {
-      if (!toggleAllBtn || !termGroups.length) return;
-      const allOpen = termGroups.every((d) => d.open);
-      toggleAllBtn.textContent = allOpen ? "Collapse to current term" : "Expand all terms";
-    };
-
-    termGroups.forEach((details) => {
-      details.addEventListener("toggle", () => {
-        if (!autoExpandAll && details.dataset.termKey) {
-          store.termToggleOverrides.set(details.dataset.termKey, details.open);
-        }
-        syncToggleAllLabel();
-      });
-    });
-
-    if (toggleAllBtn) {
-      toggleAllBtn.addEventListener("click", () => {
-        const allOpen = termGroups.every((d) => d.open);
-        if (allOpen) {
-          store.termToggleOverrides.clear();
-          termGroups.forEach((d) => {
-            d.open = defaultExpandedKeys.has(d.dataset.termKey);
-          });
-        } else {
-          termGroups.forEach((d) => {
-            d.open = true;
-            if (d.dataset.termKey) store.termToggleOverrides.set(d.dataset.termKey, true);
-          });
-        }
-        syncToggleAllLabel();
-      });
-    }
-
+  function bindRows(root) {
     root.querySelectorAll("[data-open-lesson]").forEach((el) => {
       el.addEventListener("click", (e) => {
         e.preventDefault();
-        store.lastBrowseContext = el.dataset.ctx || "schedule";
+        store.lastBrowseContext = "schedule";
         navigate(`/lesson/${el.dataset.openLesson}`);
       });
     });
-    root.querySelector("#parent-toggle-past")?.addEventListener("click", () => {
-      store.scheduleScope = store.scheduleScope === "all" ? "upcoming" : "all";
-      renderParentHome(container);
-    });
-    root.querySelectorAll("[data-play-video]").forEach((el) => {
-      const play = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const lesson = store.lessonsIndex.find((l) => l.id === Number(el.dataset.playVideo));
+    root.querySelectorAll("[data-play-video]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lesson = store.lessonsIndex.find((l) => Number(l.id) === Number(btn.dataset.playVideo));
         if (lesson) openVideoModal(lesson);
-      };
-      el.addEventListener("click", play);
-      if (el.getAttribute("role") === "button") {
-        el.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") play(e);
-        });
-      }
+      });
     });
-  };
+  }
 
-  bindArea(container, initialContent.meta);
+  const tbody = container.querySelector("#parent-tbody");
+  if (tbody) bindRows(tbody);
 
-  container.querySelectorAll("[data-home-mode]").forEach((btn) => {
+  container.querySelector("#parent-print-btn")?.addEventListener("click", () => window.print());
+
+  container.querySelectorAll("[data-p-scope]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (btn.dataset.homeMode === "schedule") {
-        store.homeTab = "schedule";
-      } else {
-        store.homeTab = store.lastBrowseTab || "all";
-      }
-      renderParentHome(container);
-    });
-  });
-
-  container.querySelectorAll("[data-vol]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      store.homeTab = btn.dataset.vol;
-      store.lastBrowseTab = btn.dataset.vol;
+      store.scheduleScope = btn.dataset.pScope;
       renderParentHome(container);
     });
   });
 
   const inp = container.querySelector("#parent-search");
-  if (inp) {
+  const countEl = container.querySelector("#parent-count-text");
+  if (inp && tbody) {
     inp.addEventListener("input", () => {
       store.searchQuery = inp.value;
-      const area = container.querySelector("#parent-home-area");
-      if (area) {
-        const next = renderContent();
-        area.innerHTML = next.html;
-        bindArea(area, next.meta);
+      const next = buildParentFiltered();
+      tbody.innerHTML = renderParentRows(next.groups);
+      if (countEl) {
+        countEl.innerHTML = `Showing <strong>${next.teachingCount}</strong> ${next.teachingCount === 1 ? "story" : "stories"}`;
       }
+      bindRows(tbody);
     });
   }
 }
@@ -453,18 +308,18 @@ export function renderParentHome(container) {
 export async function renderParentLessonView(container, lessonIdToken) {
   const meta = store.findLessonMetaByIdOrStory(lessonIdToken);
   if (!meta) {
-    container.innerHTML = `<div class="empty-state">Story not found. <button type="button" class="btn btn-primary" id="p-nf-home">Back to Schedule</button></div>`;
+    container.innerHTML = `<div class="container"><div class="empty-state">Story not found. <button type="button" class="btn btn-primary" id="p-nf-home">Back to Schedule</button></div></div>`;
     container.querySelector("#p-nf-home")?.addEventListener("click", () => navigate("/"));
     return;
   }
 
-  container.innerHTML = `<div class="loading-state">Loading ${escapeHtml(meta.title)}...</div>`;
+  container.innerHTML = `<div class="container"><div class="loading-state">Loading ${escapeHtml(meta.title)}...</div></div>`;
 
   let lesson;
   try {
     lesson = await store.loadLesson(meta.id);
   } catch {
-    container.innerHTML = `<div class="empty-state">Could not load this story.</div>`;
+    container.innerHTML = `<div class="container"><div class="empty-state">Could not load this story.</div></div>`;
     return;
   }
 
@@ -478,16 +333,11 @@ export async function renderParentLessonView(container, lessonIdToken) {
     const questions = lesson.discussion?.questions || [];
 
     container.innerHTML = `
-      <div class="lesson-page parent-lesson-page">
-        <div class="lesson-breadcrumb-bar">
-          <button type="button" class="btn btn-sm" id="parent-back-btn">${ICONS.back} Back to Schedule</button>
-          ${sched ? `<span class="context-date">${ICONS.calendar} <strong>${escapeHtml(formatDate(sched.date, true))}</strong></span>` : ""}
-        </div>
-
-        <section class="lesson-hero">
+      <div class="tbs-lesson-landing parent-lesson-page">
+        <div class="tbs-graphic-banner">
           ${
             playingHeroVideo
-              ? `<div class="lesson-hero-video-embed">
+              ? `<div class="tbs-banner-video-embed">
                   <iframe
                     src="https://www.youtube.com/embed/${encodeURIComponent(lesson.youtubeId)}?autoplay=1&rel=0"
                     title="${escapeHtml(lesson.title)}"
@@ -496,134 +346,141 @@ export async function renderParentLessonView(container, lessonIdToken) {
                   ></iframe>
                   <button type="button" class="hero-video-close" id="p-close-video">&times; Close Video</button>
                 </div>`
-              : `<div class="lesson-hero-media">
-                  ${
-                    useLoopVideo
-                      ? `<video class="lesson-hero-loop" autoplay loop muted playsinline poster="${escapeHtml(lesson.artwork?.banner || lesson.artwork?.card || "")}">
-                          <source src="${escapeHtml(lesson.videoLoop)}" type="video/mp4" />
-                        </video>`
-                      : `<img class="lesson-hero-img" src="${escapeHtml(lesson.artwork?.banner || lesson.artwork?.card || "")}" alt="${escapeHtml(lesson.title)}" />`
-                  }
-                  <div class="lesson-hero-scrim"></div>
-                  <div class="lesson-hero-content">
-                    <div class="lesson-hero-meta">
-                      <span class="hero-pill">${escapeHtml(formatStoryBadge(lesson.story))}</span>
-                      <a href="${escapeHtml(lesson.bibleGatewayUrl)}" target="_blank" rel="noopener noreferrer" class="hero-passage-link">
-                        Read ${escapeHtml(lesson.passage)} on BibleGateway ${ICONS.external}
-                      </a>
-                    </div>
-                    <h1 class="lesson-hero-title">${escapeHtml(lesson.title)}</h1>
-                    <div class="lesson-hero-cta">
-                      <button type="button" class="btn btn-play-hero" id="p-play-video">${ICONS.play} Watch Story Video</button>
-                      <a href="${escapeHtml(lesson.bibleGatewayUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
-                        ${ICONS.book} Read ${escapeHtml(lesson.passage)} ${ICONS.external}
-                      </a>
-                    </div>
+              : `${
+                  useLoopVideo
+                    ? `<video class="tbs-banner-media" autoplay loop muted playsinline poster="${escapeHtml(lesson.artwork?.banner || lesson.artwork?.card || "")}">
+                        <source src="${escapeHtml(lesson.videoLoop)}" type="video/mp4" />
+                      </video>`
+                    : `<img class="tbs-banner-media" src="${escapeHtml(lesson.artwork?.banner || lesson.artwork?.card || "")}" alt="${escapeHtml(lesson.title)}" />`
+                }
+                <div class="tbs-graphic-overlay">
+                  <span class="tbs-banner-meta">
+                    ${escapeHtml(formatStoryBadge(lesson.story))} &bull; ${escapeHtml(lesson.passage)}${sched ? ` &bull; ${escapeHtml(formatDate(sched.date))}` : ""}
+                  </span>
+                  <h1 class="tbs-banner-title">${escapeHtml(lesson.title)}</h1>
+                  <div class="tbs-banner-cta">
+                    <button type="button" class="tbs-banner-btn is-play" id="p-play-video">
+                      ${ICONS.play} <span>Watch Story Video</span>
+                    </button>
+                    <a href="${escapeHtml(lesson.bibleGatewayUrl)}" target="_blank" rel="noopener noreferrer" class="tbs-banner-btn">
+                      ${ICONS.book} <span>Read ${escapeHtml(lesson.passage)}</span> ${ICONS.external}
+                    </a>
                   </div>
                 </div>`
           }
-        </section>
-
-        <div class="parent-cards-stack">
-          <div class="overview-truth-grid">
-            <div class="callout-card callout-teach">
-              <div class="callout-head">
-                <span class="phase-pill phase-teach">The Big Truth</span>
-                <button type="button" class="btn btn-xs" data-p-present="big-truth">${ICONS.present} Full Screen</button>
-              </div>
-              <blockquote class="callout-quote">${escapeHtml(lesson.bigTruth?.text || "")}</blockquote>
-            </div>
-            <div class="callout-card callout-engage">
-              <div class="callout-head">
-                <span class="phase-pill phase-engage">Memory Verse</span>
-                <button type="button" class="btn btn-xs" data-p-present="memory-verse">${ICONS.present} Full Screen</button>
-              </div>
-              <blockquote class="callout-quote">“${escapeHtml(lesson.memoryVerse?.text || "")}”</blockquote>
-              <p class="callout-ref">${escapeHtml(lesson.memoryVerse?.reference || "")}</p>
-            </div>
-          </div>
-
-          <section class="lesson-article phase-accent-engage">
-            <div class="article-head">
-              <div>
-                <span class="phase-pill phase-engage">Talk Together</span>
-                <h2>Family Discussion Questions</h2>
-                <p class="article-meta">Great for the drive home, dinner table, or bedtime.</p>
-              </div>
-              <div class="article-head-actions">
-                <button type="button" class="btn btn-sm" id="p-disc-expand">Show All Takeaways</button>
-                <button type="button" class="btn btn-sm" id="p-disc-collapse">Hide All</button>
-              </div>
-            </div>
-            <ol class="discussion-list">
-              ${questions
-                .map(
-                  (q, i) => `
-                  <li class="discussion-item">
-                    <div class="discussion-q-row">
-                      <span class="disc-num-badge">${i + 1}</span>
-                      <div class="discussion-q-text">${escapeHtml(q.question)}</div>
-                    </div>
-                    ${
-                      q.takeaway
-                        ? `<details class="takeaway-drawer">
-                            <summary>Takeaway</summary>
-                            <p>${escapeHtml(q.takeaway)}</p>
-                          </details>`
-                        : ""
-                    }
-                  </li>`
-                )
-                .join("")}
-            </ol>
-          </section>
-
-          <section class="lesson-article">
-            <span class="phase-pill">At-Home Printables</span>
-            <h2>Coloring &amp; Activity Sheets</h2>
-            <p class="article-meta">Download and print at home for coloring time or catching up.</p>
-            <div class="pdf-grid">
-              ${files
-                .map(
-                  (f) => `
-                  <a class="pdf-card" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">
-                    <span class="pdf-card-icon">${ICONS.pdf}</span>
-                    <span class="pdf-card-info">
-                      <strong>${escapeHtml(formatAgeLabel(f.label, store.config))}</strong>
-                      <small>${escapeHtml(ageGroupLabel(f.age || "all", store.config))}</small>
-                    </span>
-                    <span class="pdf-card-dl">${ICONS.download}</span>
-                  </a>`
-                )
-                .join("")}
-            </div>
-          </section>
         </div>
 
-        <nav class="lesson-prev-next" aria-label="Adjacent stories">
-          <div class="prev-next-grid">
+        <section class="tbs-marketing-row tbs-parent-content">
+          <div class="tbs-overview-strip">
+            <div class="tbs-overview-card is-truth">
+              <div class="tbs-overview-card-head">
+                <span class="tbs-overview-kicker">The Big Truth</span>
+                <button type="button" class="tbs-mini-present" data-p-present="big-truth">
+                  ${ICONS.present} Full Screen
+                </button>
+              </div>
+              <p class="tbs-overview-quote">${escapeHtml(lesson.bigTruth?.text || "")}</p>
+            </div>
+            <div class="tbs-overview-card is-verse">
+              <div class="tbs-overview-card-head">
+                <span class="tbs-overview-kicker">Memory Verse</span>
+                <button type="button" class="tbs-mini-present" data-p-present="memory-verse">
+                  ${ICONS.present} Full Screen
+                </button>
+              </div>
+              <p class="tbs-overview-quote">“${escapeHtml(lesson.memoryVerse?.text || "")}”</p>
+              <span class="tbs-overview-ref">${escapeHtml(lesson.memoryVerse?.reference || "")}</span>
+            </div>
+          </div>
+
+          <div class="tbs-parent-sections">
+            <section class="tbs-parent-card">
+              <div class="tbs-article-head">
+                <div>
+                  <span class="tbs-kicker-meta is-engage">Talk Together</span>
+                  <h2>Family Discussion Questions</h2>
+                  <p class="tbs-article-meta">Great for the drive home, dinner table, or bedtime.</p>
+                </div>
+                <div class="article-head-actions">
+                  <button type="button" class="tbs-pill-btn" id="p-disc-expand">Show Takeaways</button>
+                  <button type="button" class="tbs-pill-btn" id="p-disc-collapse">Hide All</button>
+                </div>
+              </div>
+              <ol class="discussion-list">
+                ${questions
+                  .map(
+                    (q, i) => `
+                    <li class="discussion-item">
+                      <div class="discussion-q-row">
+                        <span class="disc-num-badge">${i + 1}</span>
+                        <div class="discussion-q-text">${escapeHtml(q.question)}</div>
+                      </div>
+                      ${
+                        q.takeaway
+                          ? `<details class="takeaway-drawer">
+                              <summary>Takeaway</summary>
+                              <p>${escapeHtml(q.takeaway)}</p>
+                            </details>`
+                          : ""
+                      }
+                    </li>`
+                  )
+                  .join("")}
+              </ol>
+            </section>
+
             ${
-              adj.prev
-                ? `<button type="button" class="prev-next-card" data-p-jump="${adj.prev.lesson.id}">
-                    <small>&larr; Previous${adj.prev.date ? ` &bull; ${escapeHtml(formatDate(adj.prev.date))}` : ""}</small>
-                    <strong>${escapeHtml(formatStoryBadge(adj.prev.lesson.story))}: ${escapeHtml(adj.prev.lesson.title)}</strong>
-                  </button>`
-                : `<div></div>`
-            }
-            ${
-              adj.next
-                ? `<button type="button" class="prev-next-card align-right" data-p-jump="${adj.next.lesson.id}">
-                    <small>Next${adj.next.date ? ` &bull; ${escapeHtml(formatDate(adj.next.date))}` : ""} &rarr;</small>
-                    <strong>${escapeHtml(formatStoryBadge(adj.next.lesson.story))}: ${escapeHtml(adj.next.lesson.title)}</strong>
-                  </button>`
-                : `<div></div>`
+              files.length
+                ? `<section class="tbs-parent-card">
+                    <span class="tbs-kicker-meta is-read">At-Home Printables</span>
+                    <h2>Coloring &amp; Activity Sheets</h2>
+                    <p class="tbs-article-meta">Download and print at home for coloring time or catching up.</p>
+                    <div class="pdf-grid">
+                      ${files
+                        .map(
+                          (f) => `
+                          <a class="pdf-card" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">
+                            <span class="pdf-card-icon">${ICONS.pdf}</span>
+                            <span class="pdf-card-info">
+                              <strong>${escapeHtml(formatAgeLabel(f.label, store.config))}</strong>
+                              <small>${escapeHtml(ageGroupLabel(f.age || "all", store.config))}</small>
+                            </span>
+                            <span class="pdf-card-dl">${ICONS.download}</span>
+                          </a>`
+                        )
+                        .join("")}
+                    </div>
+                  </section>`
+                : ""
             }
           </div>
-        </nav>
+
+          ${
+            adj.prev || adj.next
+              ? `<nav class="tbs-lesson-nav" aria-label="Adjacent stories">
+                  ${
+                    adj.prev
+                      ? `<a href="/lesson/${adj.prev.lesson.id}" class="tbs-lesson-nav-link is-prev" data-p-jump="${adj.prev.lesson.id}">
+                          <span class="tbs-lesson-nav-dir">&larr; Previous${adj.prev.date ? ` • ${escapeHtml(formatDate(adj.prev.date))}` : ""}</span>
+                          <span class="tbs-lesson-nav-title">${escapeHtml(formatStoryBadge(adj.prev.lesson.story))}: ${escapeHtml(adj.prev.lesson.title)}</span>
+                        </a>`
+                      : `<span></span>`
+                  }
+                  ${
+                    adj.next
+                      ? `<a href="/lesson/${adj.next.lesson.id}" class="tbs-lesson-nav-link is-next" data-p-jump="${adj.next.lesson.id}">
+                          <span class="tbs-lesson-nav-dir">Next${adj.next.date ? ` • ${escapeHtml(formatDate(adj.next.date))}` : ""} &rarr;</span>
+                          <span class="tbs-lesson-nav-title">${escapeHtml(formatStoryBadge(adj.next.lesson.story))}: ${escapeHtml(adj.next.lesson.title)}</span>
+                        </a>`
+                      : ""
+                  }
+                </nav>`
+              : ""
+          }
+        </section>
       </div>
     `;
 
-    container.querySelector("#parent-back-btn")?.addEventListener("click", () => navigate("/"));
     container.querySelector("#p-play-video")?.addEventListener("click", () => {
       playingHeroVideo = true;
       paint();
@@ -645,8 +502,11 @@ export async function renderParentLessonView(container, lessonIdToken) {
         d.open = false;
       });
     });
-    container.querySelectorAll("[data-p-jump]").forEach((btn) => {
-      btn.addEventListener("click", () => navigate(`/lesson/${btn.dataset.pJump}`));
+    container.querySelectorAll("[data-p-jump]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigate(`/lesson/${el.dataset.pJump}`);
+      });
     });
   }
 

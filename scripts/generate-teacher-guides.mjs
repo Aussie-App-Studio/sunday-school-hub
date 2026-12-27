@@ -205,8 +205,7 @@ function renderOptionCards(rawItems, kindLabel) {
 function renderLessonHtml(lesson) {
   const badge = formatStoryBadge(lesson.story);
   const volume = formatVolumeLabel(lesson);
-  const banner = lesson.artwork?.banner || lesson.artwork?.card || "";
-  const cardArt = lesson.artwork?.card || "";
+  const cardArt = lesson.artwork?.card || lesson.artwork?.banner || "";
   const questions = lesson.engage?.discussion?.questions || [];
   const activities = lesson.engage?.activities?.items || [];
   const crafts = lesson.engage?.crafts?.items || [];
@@ -219,39 +218,44 @@ function renderLessonHtml(lesson) {
   <title>${escapeHtml(badge)}: ${escapeHtml(lesson.title)} — Teacher Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     @page {
       size: A4 portrait;
-      margin: 11.5mm 13mm 14mm 13mm;
+      margin: 12mm 14mm 14mm 14mm;
     }
     @page :first {
-      margin-top: 9mm;
+      margin-top: 10mm;
     }
 
     :root {
-      --serif: "Fraunces", Georgia, "Times New Roman", serif;
-      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: "Lora", Georgia, "Times New Roman", serif;
+      --sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-      --ink: #1e2a24;
-      --muted: #56655d;
-      --soft-bg: #faf8f4;
-      --paper-tint: #f4f1ea;
-      --border: #e3ded4;
-      --border-strong: #cfc9bc;
+      --ink: #313838;
+      --muted: #787356;
+      --bg-light: #fbfaeb;
+      --bg-alt: #f3f1dd;
+      --border: #dad6b8;
+      --border-light: #e8e5cd;
+      --border-strong: #c9c4a3;
 
-      --green: #1b4332;
-      --green-mid: #2d6a4f;
-      --green-soft: #eef5f1;
-      --green-border: #c3dbd0;
+      /* Crossway 3-phase accents: Read = Plum, Teach = Forest Green, Engage = Teal */
+      --read: #ac2d68;
+      --read-soft: #fae3ee;
+      --read-border: #e4bfd0;
 
-      --amber: #9c5711;
-      --amber-soft: #fdf6e9;
-      --amber-border: #ebd0a1;
+      --teach: #4a8032;
+      --teach-soft: #f6fce8;
+      --teach-border: #c5dfb6;
 
-      --plum: #8d2948;
-      --plum-soft: #faf0f3;
-      --plum-border: #e5c0cd;
+      --engage: #048c95;
+      --engage-soft: #effefd;
+      --engage-border: #b3e1e4;
+
+      --amber: #8d6812;
+      --amber-soft: #fdf7e2;
+      --amber-border: #e8cf7c;
     }
 
     * {
@@ -266,12 +270,12 @@ function renderLessonHtml(lesson) {
       background: #ffffff;
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 9.05pt;
-      line-height: 1.48;
+      font-size: 8.95pt;
+      line-height: 1.5;
     }
 
     a {
-      color: var(--green);
+      color: var(--engage);
       text-decoration: none;
     }
 
@@ -293,116 +297,78 @@ function renderLessonHtml(lesson) {
       font-style: italic;
     }
 
-    /* ============ PAGE 1 HERO MASTHEAD ============ */
+    /* ============ INK-FRIENDLY CROSSWAY PARCHMENT MASTHEAD ============ */
     .hero-card {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      min-height: 38mm;
-      background: var(--green);
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 11pt 15pt 12pt;
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-top: 3.5pt solid var(--ink);
+      border-radius: 8px;
+      padding: 10pt 12pt;
       margin-bottom: 8pt;
-      border: 1px solid #163829;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: 0;
-    }
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        102deg,
-        rgba(14, 39, 28, 0.92) 0%,
-        rgba(22, 56, 41, 0.80) 56%,
-        rgba(22, 56, 41, 0.42) 100%
-      );
-      z-index: 1;
-    }
-    .hero-top, .hero-bottom {
-      position: relative;
-      z-index: 2;
-    }
-    .hero-top {
-      display: flex;
+      display: grid;
+      grid-template-columns: ${cardArt ? "1fr 56mm" : "1fr"};
+      gap: 11pt;
       align-items: center;
-      justify-content: space-between;
-      gap: 10pt;
-      margin-bottom: 10pt;
-    }
-    .hero-brand {
-      display: flex;
-      align-items: center;
-      gap: 7pt;
-    }
-    .hero-emblem {
-      width: 21pt;
-      height: 21pt;
-      border-radius: 5pt;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      object-fit: cover;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     .hero-eyebrow {
-      font-size: 7.2pt;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-size: 7pt;
+      font-weight: 800;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.88);
-    }
-    .hero-vol-pill {
-      font-size: 7.3pt;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.94);
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 2.5pt 8pt;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .hero-story-row {
-      display: flex;
-      align-items: center;
-      gap: 6pt;
+      color: var(--muted);
       margin-bottom: 5pt;
     }
-    .hero-story-badge {
-      display: inline-block;
-      font-size: 7.5pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      background: #f5c26b;
-      color: #1c2821;
-      padding: 2pt 7.5pt;
-      border-radius: 999px;
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4.5pt;
+      margin-bottom: 5pt;
     }
-    .hero-passage-link {
+    .badge {
       display: inline-block;
-      font-size: 7.8pt;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.95);
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 1.8pt 8pt;
+      font-size: 7.2pt;
+      font-weight: 700;
+      padding: 1.8pt 6.5pt;
       border-radius: 999px;
+      line-height: 1.25;
+    }
+    .badge-story {
+      background: var(--ink);
+      color: var(--bg-light);
+    }
+    .badge-vol {
+      background: var(--bg-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .badge-passage {
+      background: var(--read-soft);
+      color: var(--read);
+      border: 1px solid var(--read-border);
     }
     .hero-title {
-      margin: 0;
+      margin: 0 0 6pt;
       font-family: var(--serif);
-      font-size: 20pt;
-      line-height: 1.12;
+      font-size: 18pt;
+      line-height: 1.15;
       font-weight: 700;
-      letter-spacing: -0.015em;
-      color: #ffffff;
+      color: var(--ink);
+    }
+    .hero-art-wrap {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3pt;
+    }
+    .hero-art {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 4px;
     }
 
     /* ============ SUNDAY PREP STRIP ============ */
@@ -411,12 +377,12 @@ function renderLessonHtml(lesson) {
       align-items: center;
       justify-content: space-between;
       gap: 10pt;
-      background: var(--soft-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5.5pt 10pt;
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 5pt 10pt;
       margin-bottom: 8pt;
-      font-size: 7.9pt;
+      font-size: 7.7pt;
       color: var(--muted);
     }
     .prep-flow {
@@ -427,16 +393,16 @@ function renderLessonHtml(lesson) {
     }
     .flow-dot {
       display: inline-block;
-      width: 6pt;
-      height: 6pt;
+      width: 5.5pt;
+      height: 5.5pt;
       border-radius: 50%;
       margin-right: 3pt;
       vertical-align: 0.5pt;
     }
-    .dot-read { background: var(--green); }
-    .dot-teach { background: var(--amber); }
-    .dot-engage { background: var(--plum); }
-    .flow-sep { color: #b5afa3; }
+    .dot-read { background: var(--read); }
+    .dot-teach { background: var(--teach); }
+    .dot-engage { background: var(--engage); }
+    .flow-sep { color: var(--border); }
     .prep-writein {
       display: flex;
       align-items: center;
@@ -446,7 +412,7 @@ function renderLessonHtml(lesson) {
     }
     .writein-line {
       display: inline-block;
-      width: 58pt;
+      width: 56pt;
       border-bottom: 1px solid var(--border-strong);
       height: 9pt;
       vertical-align: -1pt;
@@ -456,40 +422,42 @@ function renderLessonHtml(lesson) {
     .truth-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8.5pt;
+      gap: 8pt;
       margin-bottom: 10pt;
       break-inside: avoid;
+      page-break-inside: avoid;
     }
     .callout-card {
-      border-radius: 8px;
-      padding: 8.5pt 11pt;
+      border-radius: 7px;
+      padding: 8pt 10pt;
       border: 1px solid var(--border);
       break-inside: avoid;
+      page-break-inside: avoid;
     }
     .callout-truth {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      border-top: 3px solid var(--amber);
+      background: var(--teach-soft);
+      border-color: var(--teach-border);
+      border-top: 3pt solid var(--teach);
     }
     .callout-verse {
-      background: var(--plum-soft);
-      border-color: var(--plum-border);
-      border-top: 3px solid var(--plum);
+      background: var(--engage-soft);
+      border-color: var(--engage-border);
+      border-top: 3pt solid var(--engage);
     }
     .callout-kicker {
-      font-size: 7.2pt;
-      font-weight: 700;
+      font-size: 7pt;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      margin-bottom: 4.5pt;
+      margin-bottom: 4pt;
     }
-    .callout-truth .callout-kicker { color: var(--amber); }
-    .callout-verse .callout-kicker { color: var(--plum); }
+    .callout-truth .callout-kicker { color: var(--teach); }
+    .callout-verse .callout-kicker { color: var(--engage); }
     .callout-quote {
       margin: 0;
       font-family: var(--serif);
-      font-size: 10.6pt;
-      line-height: 1.38;
+      font-size: 10.2pt;
+      line-height: 1.4;
       font-weight: 600;
       color: var(--ink);
     }
@@ -498,10 +466,10 @@ function renderLessonHtml(lesson) {
       font-weight: 500;
     }
     .callout-ref {
-      margin: 4.5pt 0 0;
-      font-size: 8.2pt;
+      margin: 4pt 0 0;
+      font-size: 8pt;
       font-weight: 700;
-      color: var(--plum);
+      color: var(--engage);
     }
 
     /* ============ PHASE HEADERS ============ */
@@ -511,7 +479,7 @@ function renderLessonHtml(lesson) {
       justify-content: space-between;
       gap: 8pt;
       padding: 5.5pt 9.5pt;
-      border-radius: 8px;
+      border-radius: 7px;
       margin: 11pt 0 7.5pt;
       break-after: avoid;
       page-break-after: avoid;
@@ -520,19 +488,19 @@ function renderLessonHtml(lesson) {
       margin-top: 2pt;
     }
     .phase-read {
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      border-left: 4px solid var(--green);
+      background: var(--read-soft);
+      border: 1px solid var(--read-border);
+      border-left: 4pt solid var(--read);
     }
     .phase-teach {
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      border-left: 4px solid var(--amber);
+      background: var(--teach-soft);
+      border: 1px solid var(--teach-border);
+      border-left: 4pt solid var(--teach);
     }
     .phase-engage {
-      background: var(--plum-soft);
-      border: 1px solid var(--plum-border);
-      border-left: 4px solid var(--plum);
+      background: var(--engage-soft);
+      border: 1px solid var(--engage-border);
+      border-left: 4pt solid var(--engage);
     }
     .phase-banner-left {
       display: flex;
@@ -540,32 +508,31 @@ function renderLessonHtml(lesson) {
       gap: 7pt;
     }
     .phase-num {
-      width: 17pt;
-      height: 17pt;
+      width: 16pt;
+      height: 16pt;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 8.5pt;
+      font-size: 8.2pt;
       font-weight: 700;
       color: #ffffff;
       flex-shrink: 0;
     }
-    .phase-read .phase-num { background: var(--green); }
-    .phase-teach .phase-num { background: var(--amber); }
-    .phase-engage .phase-num { background: var(--plum); }
+    .phase-read .phase-num { background: var(--read); }
+    .phase-teach .phase-num { background: var(--teach); }
+    .phase-engage .phase-num { background: var(--engage); }
     .phase-title {
       margin: 0;
       font-family: var(--serif);
-      font-size: 12.2pt;
+      font-size: 12pt;
       font-weight: 700;
-      letter-spacing: -0.01em;
     }
-    .phase-read .phase-title { color: var(--green); }
-    .phase-teach .phase-title { color: var(--amber); }
-    .phase-engage .phase-title { color: var(--plum); }
+    .phase-read .phase-title { color: var(--read); }
+    .phase-teach .phase-title { color: var(--teach); }
+    .phase-engage .phase-title { color: var(--engage); }
     .phase-sub {
-      font-size: 7.8pt;
+      font-size: 7.5pt;
       font-weight: 600;
       color: var(--muted);
     }
@@ -592,25 +559,25 @@ function renderLessonHtml(lesson) {
     .sub-head h3 {
       margin: 0;
       font-family: var(--serif);
-      font-size: 10.9pt;
+      font-size: 10.8pt;
       font-weight: 700;
       color: var(--ink);
     }
     .time-pill {
-      font-size: 7.2pt;
+      font-size: 7pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 1.5pt 6pt;
+      padding: 1.5pt 6.5pt;
       border-radius: 999px;
-      background: var(--paper-tint);
+      background: var(--bg-alt);
       color: var(--muted);
       border: 1px solid var(--border);
       white-space: nowrap;
     }
     .sub-meta {
-      margin: 0 0 7.5pt;
-      font-size: 8.1pt;
+      margin: 0 0 7pt;
+      font-size: 8pt;
       font-style: italic;
       color: var(--muted);
       line-height: 1.4;
@@ -632,28 +599,28 @@ function renderLessonHtml(lesson) {
       align-items: center;
       justify-content: space-between;
       gap: 10pt;
-      background: var(--soft-bg);
-      border: 1px solid var(--green-border);
-      border-radius: 8px;
+      background: var(--bg-light);
+      border: 1px solid var(--read-border);
+      border-radius: 7px;
       padding: 6pt 9.5pt;
       margin-bottom: 8.5pt;
       break-inside: avoid;
     }
     .bible-ref-text {
-      font-size: 8.6pt;
+      font-size: 8.5pt;
       color: var(--ink);
     }
     .bible-ref-text strong {
-      color: var(--green);
+      color: var(--read);
     }
     .bible-ref-btn {
-      font-size: 7.8pt;
+      font-size: 7.6pt;
       font-weight: 700;
-      color: var(--green);
+      color: var(--read);
       background: #ffffff;
-      border: 1px solid var(--green-border);
-      border-radius: 6px;
-      padding: 3.5pt 8pt;
+      border: 1px solid var(--read-border);
+      border-radius: 5px;
+      padding: 3pt 8pt;
       white-space: nowrap;
     }
 
@@ -666,36 +633,36 @@ function renderLessonHtml(lesson) {
       float: right;
       width: 44mm;
       margin: 2pt 0 7pt 12pt;
-      background: var(--soft-bg);
+      background: var(--bg-light);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4pt;
+      border-radius: 7px;
+      padding: 3.5pt;
       break-inside: avoid;
     }
     .storybook-art-box img {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 5px;
+      border-radius: 4px;
     }
     .storybook-art-cap {
-      margin-top: 3.5pt;
-      font-size: 7.2pt;
+      margin-top: 3pt;
+      font-size: 7.1pt;
       color: var(--muted);
       text-align: center;
       line-height: 1.3;
     }
     .prose {
-      font-size: 9pt;
+      font-size: 8.95pt;
       line-height: 1.5;
       color: var(--ink);
     }
 
     /* ============ TELL THE STORY STRIP ============ */
     .tell-strip {
-      background: var(--soft-bg);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--amber);
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-left: 3pt solid var(--teach);
       border-radius: 7px;
       padding: 6.5pt 9.5pt;
       margin-bottom: 9pt;
@@ -709,22 +676,22 @@ function renderLessonHtml(lesson) {
     }
     .tell-strip-head strong {
       font-family: var(--serif);
-      font-size: 10.2pt;
+      font-size: 10pt;
       color: var(--ink);
     }
     .tell-strip p {
-      font-size: 8.5pt;
+      font-size: 8.4pt;
       color: var(--muted);
       margin: 0;
     }
 
     /* ============ GOSPEL CONNECTION BOX ============ */
     .gospel-box {
-      background: #fdf9f1;
-      border: 1px solid var(--amber-border);
-      border-left: 3.5px solid var(--amber);
-      border-radius: 8px;
-      padding: 9pt 11pt;
+      background: var(--teach-soft);
+      border: 1px solid var(--teach-border);
+      border-left: 3.5pt solid var(--teach);
+      border-radius: 7px;
+      padding: 8.5pt 10.5pt;
       margin-top: 4pt;
     }
 
@@ -736,13 +703,13 @@ function renderLessonHtml(lesson) {
     }
     .disc-item {
       display: grid;
-      grid-template-columns: 17pt 1fr;
+      grid-template-columns: 16.5pt 1fr;
       gap: 7pt;
       padding: 5.5pt 8pt;
       margin-bottom: 5pt;
-      background: var(--soft-bg);
-      border: 1px solid var(--border);
-      border-radius: 7px;
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -750,9 +717,9 @@ function renderLessonHtml(lesson) {
       width: 16pt;
       height: 16pt;
       border-radius: 50%;
-      background: var(--plum);
+      background: var(--engage);
       color: #ffffff;
-      font-size: 7.8pt;
+      font-size: 7.6pt;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -760,19 +727,21 @@ function renderLessonHtml(lesson) {
       margin-top: 1pt;
     }
     .disc-q {
-      font-size: 8.9pt;
+      font-size: 8.8pt;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.4;
+      line-height: 1.42;
       margin-bottom: 2.5pt;
     }
     .disc-takeaway {
-      font-size: 8.2pt;
+      font-size: 8.1pt;
+      font-style: italic;
       color: var(--muted);
       line-height: 1.4;
     }
     .disc-takeaway strong {
-      color: var(--plum);
+      font-style: normal;
+      color: var(--engage);
       font-weight: 700;
     }
 
@@ -780,7 +749,7 @@ function renderLessonHtml(lesson) {
     .option-card {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 7pt 9pt;
       margin-bottom: 6pt;
       break-inside: avoid;
@@ -799,36 +768,36 @@ function renderLessonHtml(lesson) {
       flex-wrap: wrap;
     }
     .age-badge {
-      font-size: 7pt;
+      font-size: 6.9pt;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 1pt 6.5pt;
+      letter-spacing: 0.03em;
+      padding: 1.2pt 6.5pt;
       border-radius: 999px;
     }
     .age-all {
-      background: #1b4332;
-      color: #ffffff;
-      border: 1px solid #1b4332;
+      background: var(--bg-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
     }
     .age-k2 {
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid var(--green-border);
+      background: var(--teach-soft);
+      color: var(--teach);
+      border: 1px solid var(--teach-border);
     }
     .age-36 {
-      background: var(--plum-soft);
-      color: var(--plum);
-      border: 1px solid var(--plum-border);
+      background: var(--engage-soft);
+      color: var(--engage);
+      border: 1px solid var(--engage-border);
     }
     .opt-num {
-      font-size: 7.3pt;
+      font-size: 7.2pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
     }
     .template-badge {
-      font-size: 7pt;
+      font-size: 6.9pt;
       font-weight: 600;
       color: var(--amber);
       background: var(--amber-soft);
@@ -839,7 +808,7 @@ function renderLessonHtml(lesson) {
     .option-title {
       margin: 0 0 4pt;
       font-family: var(--serif);
-      font-size: 10.2pt;
+      font-size: 10pt;
       font-weight: 700;
       color: var(--ink);
     }
@@ -853,38 +822,38 @@ function renderLessonHtml(lesson) {
       display: flex;
       flex-direction: column;
       gap: 2.5pt;
-      background: var(--soft-bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
       padding: 4pt 7pt;
       margin-bottom: 4.5pt;
-      font-size: 8pt;
-      line-height: 1.35;
+      font-size: 7.9pt;
+      line-height: 1.36;
     }
     .meta-chip-label {
       font-weight: 700;
-      color: var(--green);
+      color: var(--engage);
       text-transform: uppercase;
-      font-size: 6.9pt;
+      font-size: 6.8pt;
       letter-spacing: 0.05em;
       margin-right: 4pt;
     }
     .meta-chip-label.meta-prep {
-      color: var(--amber);
+      color: var(--teach);
     }
     .meta-chip-val {
       color: var(--ink);
     }
     .option-prose {
-      font-size: 8.55pt;
-      line-height: 1.44;
+      font-size: 8.5pt;
+      line-height: 1.45;
       color: var(--ink);
     }
     .option-thumb-wrap {
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 2.5pt;
-      background: var(--soft-bg);
+      background: var(--bg-light);
     }
     .option-thumb {
       display: block;
@@ -896,19 +865,20 @@ function renderLessonHtml(lesson) {
     /* ============ PRINTABLES CHECKLIST FOOTER CARD ============ */
     .printables-card {
       margin-top: 7pt;
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-left: 3pt solid var(--engage);
       border-radius: 7px;
       padding: 6.5pt 9.5pt;
       break-inside: avoid;
       page-break-inside: avoid;
     }
     .printables-card-title {
-      font-size: 7.5pt;
-      font-weight: 700;
+      font-size: 7.3pt;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--green);
+      color: var(--engage);
       margin-bottom: 4pt;
     }
     .printables-pills {
@@ -917,11 +887,11 @@ function renderLessonHtml(lesson) {
       gap: 4.5pt;
     }
     .printable-pill {
-      font-size: 7.6pt;
+      font-size: 7.5pt;
       font-weight: 600;
       color: var(--ink);
       background: #ffffff;
-      border: 1px solid var(--green-border);
+      border: 1px solid var(--border);
       border-radius: 5px;
       padding: 2pt 6.5pt;
     }
@@ -929,9 +899,9 @@ function renderLessonHtml(lesson) {
     /* ============ OPTIONAL TEACHER NOTES & PRAYER BOX ============ */
     .notes-card {
       margin-top: 8pt;
-      background: var(--soft-bg);
+      background: var(--bg-light);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 7.5pt 10pt 9pt;
       break-inside: avoid;
       page-break-inside: avoid;
@@ -943,46 +913,46 @@ function renderLessonHtml(lesson) {
       margin-bottom: 4pt;
     }
     .notes-card-title {
-      font-size: 7.4pt;
-      font-weight: 700;
+      font-size: 7.2pt;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
     }
     .notes-line {
       height: 15.5pt;
-      border-bottom: 0.75pt solid #ddd7cb;
+      border-bottom: 0.75pt solid var(--border);
     }
     .notes-card.compact .notes-line:nth-child(n+5) {
       display: none;
     }
 
     .muted-empty {
-      font-size: 8.6pt;
+      font-size: 8.5pt;
       color: var(--muted);
       font-style: italic;
     }
   </style>
 </head>
 <body>
-  <!-- COVER MASTHEAD -->
+  <!-- INK-FRIENDLY CROSSWAY PARCHMENT MASTHEAD -->
   <header class="hero-card">
-    ${banner ? `<img class="hero-bg" src="${escapeHtml(banner)}" alt="" />` : ""}
-    <div class="hero-scrim"></div>
-    <div class="hero-top">
-      <div class="hero-brand">
-        <img class="hero-emblem" src="/assets/app-icon.png" alt="" />
-        <span class="hero-eyebrow">${escapeHtml(CHURCH_NAME)} &bull; Teacher Prep Guide</span>
-      </div>
-      ${volume ? `<span class="hero-vol-pill">${escapeHtml(volume)}</span>` : ""}
-    </div>
-    <div class="hero-bottom">
-      <div class="hero-story-row">
-        <span class="hero-story-badge">${escapeHtml(badge)}</span>
-        <a class="hero-passage-link" href="${escapeHtml(lesson.bibleGatewayUrl)}">${escapeHtml(lesson.passage)} (ESV)</a>
+    <div class="hero-main">
+      <div class="hero-eyebrow">${escapeHtml(CHURCH_NAME)} &bull; The Biggest Story Teacher Guide</div>
+      <div class="hero-badges">
+        <span class="badge badge-story">${escapeHtml(badge)}</span>
+        ${volume ? `<span class="badge badge-vol">${escapeHtml(volume)}</span>` : ""}
+        <a class="badge badge-passage" href="${escapeHtml(lesson.bibleGatewayUrl)}">${escapeHtml(lesson.passage)} (ESV)</a>
       </div>
       <h1 class="hero-title">${escapeHtml(lesson.title)}</h1>
     </div>
+    ${
+      cardArt
+        ? `<div class="hero-art-wrap">
+            <img class="hero-art" src="${escapeHtml(cardArt)}" alt="${escapeHtml(lesson.title)}" />
+          </div>`
+        : ""
+    }
   </header>
 
   <!-- AT-A-GLANCE FLOW + PRINT WRITE-IN -->
@@ -1038,14 +1008,6 @@ function renderLessonHtml(lesson) {
       <p class="sub-meta">Familiarize yourself with Kevin DeYoung’s storybook chapter before class.</p>
     </div>
     <div class="storybook-wrap">
-      ${
-        cardArt
-          ? `<figure class="storybook-art-box">
-              <img src="${escapeHtml(cardArt)}" alt="${escapeHtml(lesson.title)}" />
-              <figcaption class="storybook-art-cap">${escapeHtml(badge)} &bull; ${escapeHtml(lesson.passage)}</figcaption>
-            </figure>`
-          : ""
-      }
       <div class="prose">${lesson.read?.storybookHtml || ""}</div>
     </div>
   </section>
@@ -1355,7 +1317,7 @@ function buildFooterTemplate(lesson) {
   const title = escapeHtml(lesson.title);
   const passage = escapeHtml(lesson.passage);
   return `
-    <div style="width:100%; padding:0 13mm; font-family:'Plus Jakarta Sans',-apple-system,Segoe UI,sans-serif; font-size:7.5pt; color:#6b7a72; display:flex; align-items:center; justify-content:space-between; border-top:0.5pt solid #ddd7cb; padding-top:4pt; margin-bottom:2pt;">
+    <div style="width:100%; padding:0 14mm; font-family:'Montserrat',-apple-system,Segoe UI,sans-serif; font-size:7.4pt; color:#787356; display:flex; align-items:center; justify-content:space-between; border-top:0.5pt solid #dad6b8; padding-top:4pt; margin-bottom:2pt;">
       <span><strong>${escapeHtml(CHURCH_NAME)}</strong> &bull; ${badge}: ${title} (${passage})</span>
       <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>
     </div>

@@ -112,6 +112,30 @@ export const VOLUMES = [
   { id: "Special", short: "Special" },
 ];
 
+export const BIBLE_SECTIONS = [
+  { id: "pentateuch", label: "Pentateuch", short: "Pentateuch", min: 1, max: 20 },
+  { id: "history", label: "History", short: "History", min: 21, max: 36 },
+  { id: "poetry", label: "Poetry", short: "Poetry", min: 37, max: 40 },
+  { id: "prophets", label: "Prophets", short: "Prophets", min: 41, max: 52 },
+  { id: "gospels", label: "Gospels", short: "Gospels", min: 53, max: 84 },
+  { id: "acts-epistles", label: "Acts & Epistles", short: "Acts & Epistles", min: 85, max: 100 },
+  { id: "revelation", label: "Revelation", short: "Revelation", min: 101, max: 104 },
+  { id: "special", label: "Special Lessons", short: "Special", min: 200, max: 999 },
+];
+
+export function getBibleSectionId(lessonOrId) {
+  const raw = typeof lessonOrId === "object" && lessonOrId ? lessonOrId.id : lessonOrId;
+  const n = Number(raw);
+  if (n >= 1 && n <= 20) return "pentateuch";
+  if (n >= 21 && n <= 36) return "history";
+  if (n >= 37 && n <= 40) return "poetry";
+  if (n >= 41 && n <= 52) return "prophets";
+  if (n >= 53 && n <= 84) return "gospels";
+  if (n >= 85 && n <= 100) return "acts-epistles";
+  if (n >= 101 && n <= 104) return "revelation";
+  return "special";
+}
+
 export const STORY_KEYWORDS = {
   "1": "creation adam eve garden eden beginning world light animals",
   "2": "fall sin snake serpent adam eve forbidden fruit tree temptation",

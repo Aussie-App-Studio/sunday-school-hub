@@ -10,6 +10,8 @@ const PUBLIC_ASSETS = new Set([
   "/assets/app-icon.png",
   "/assets/pin-banner.jpg",
   "/assets/header-bg.jpg",
+  "/assets/tbs/logo-en.webp",
+  "/assets/tbs/crossway.svg",
 ]);
 
 const PARENT_PRINTABLE_RE =
@@ -115,21 +117,21 @@ function renderPinGateHtml(redirectPath, pinLength) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1b4332" />
+  <meta name="theme-color" content="#f3f1dd" />
   <title>HopeCCC Sunday School — The Biggest Story</title>
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/app-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #f3efe6 0%, #faf8f4 60%);
-      color: #1f2924;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #f3f1dd 0%, #fbfaeb 65%);
+      color: #313838;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -137,68 +139,50 @@ function renderPinGateHtml(redirectPath, pinLength) {
       -webkit-font-smoothing: antialiased;
     }
     .card {
-      background: #fff;
-      border: 1px solid #e4e0d8;
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(27, 67, 50, 0.12);
+      background: #fffff7;
+      border: 1px solid #dad6b8;
+      border-radius: 16px;
+      box-shadow: 0 18px 44px rgba(49, 56, 56, 0.1);
       max-width: 400px;
       width: 100%;
       overflow: hidden;
       text-align: center;
     }
-    .banner-wrap {
-      position: relative;
-      height: 158px;
-      background: #1b4332;
+    .card-top {
+      background: #f3f1dd;
+      border-bottom: 1px solid #dad6b8;
+      padding: 28px 24px 24px;
     }
-    .banner-img {
+    .logo {
+      max-width: 248px;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       display: block;
-    }
-    .emblem-badge {
-      position: absolute;
-      left: 50%;
-      bottom: -28px;
-      transform: translateX(-50%);
-      width: 58px;
-      height: 58px;
-      border-radius: 15px;
-      border: 3px solid #fff;
-      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.24);
-      background: #1b4332;
-      overflow: hidden;
-    }
-    .emblem-badge img {
-      width: 100%;
-      height: 100%;
-      display: block;
+      margin: 0 auto;
     }
     .card-body {
-      padding: 38px 26px 26px;
+      padding: 28px 26px 26px;
     }
     .eyebrow {
-      margin: 0;
-      font-size: 0.74rem;
-      letter-spacing: 0.09em;
+      margin: 0 0 6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #5c6b63;
-      font-weight: 700;
+      color: #4a8032;
+      font-weight: 800;
     }
     h1 {
-      margin: 6px 0 6px;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.55rem;
+      margin: 0 0 8px;
+      font-family: "Lora", Georgia, serif;
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
-      color: #1b4332;
+      color: #313838;
     }
     .sub {
       margin: 0 0 22px;
-      font-size: 0.89rem;
-      line-height: 1.45;
-      color: #5c6b63;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #787356;
     }
     .pin-boxes {
       display: flex;
@@ -223,23 +207,23 @@ function renderPinGateHtml(redirectPath, pinLength) {
       font-size: 1.7rem;
       font-weight: 700;
       text-align: center;
-      color: #1b4332;
-      background: #faf8f4;
-      border: 2px solid #d7d2c8;
-      border-radius: 14px;
+      color: #313838;
+      background: #fbfaeb;
+      border: 2px solid #dad6b8;
+      border-radius: 12px;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s, background 0.15s, transform 0.12s;
-      caret-color: #1b4332;
+      caret-color: #4a8032;
     }
     .pin-digit:focus {
       background: #fff;
-      border-color: #1b4332;
-      box-shadow: 0 0 0 4px rgba(27, 67, 50, 0.12);
+      border-color: #4a8032;
+      box-shadow: 0 0 0 4px rgba(74, 128, 50, 0.14);
       transform: translateY(-1px);
     }
     .pin-digit.filled {
       background: #fff;
-      border-color: #79a78e;
+      border-color: #8eb378;
     }
     .remember {
       display: inline-flex;
@@ -247,36 +231,38 @@ function renderPinGateHtml(redirectPath, pinLength) {
       justify-content: center;
       gap: 8px;
       margin: 18px 0 18px;
-      font-size: 0.85rem;
-      color: #5c6b63;
+      font-size: 0.84rem;
+      color: #787356;
       cursor: pointer;
     }
     .remember input {
-      accent-color: #1b4332;
-      width: 17px;
-      height: 17px;
+      accent-color: #4a8032;
+      width: 16px;
+      height: 16px;
       cursor: pointer;
     }
     .btn {
       width: 100%;
-      padding: 13px 16px;
+      height: 48px;
       border: none;
-      border-radius: 12px;
-      background: #1b4332;
-      color: #fff;
+      border-radius: 10px;
+      background: #4a8032;
+      color: #fbfaeb;
       font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 700;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       cursor: pointer;
       transition: background 0.15s, transform 0.1s;
     }
-    .btn:hover:not(:disabled) { background: #143326; }
+    .btn:hover:not(:disabled) { background: #3d6b29; }
     .btn:active:not(:disabled) { transform: scale(0.99); }
     .btn:disabled { opacity: 0.65; cursor: wait; }
     .error {
       margin: 12px 0 0;
-      color: #9b2c4e;
-      font-size: 0.85rem;
+      color: #db4535;
+      font-size: 0.84rem;
       font-weight: 600;
       min-height: 1.25em;
     }
@@ -284,15 +270,12 @@ function renderPinGateHtml(redirectPath, pinLength) {
 </head>
 <body>
   <main class="card">
-    <div class="banner-wrap">
-      <img class="banner-img" src="/assets/pin-banner.jpg" alt="" />
-      <div class="emblem-badge">
-        <img src="/assets/app-icon.png" alt="Sunday School Hub" />
-      </div>
+    <div class="card-top">
+      <img class="logo" src="/assets/tbs/logo-en.webp" alt="The Biggest Story" />
     </div>
     <div class="card-body">
       <p class="eyebrow">HopeCCC Sunday School</p>
-      <h1>The Biggest Story</h1>
+      <h1>Enter Access PIN</h1>
       <p class="sub">Enter your ${count}-digit access PIN to view lessons, videos, and resources.</p>
       <form id="pin-form" novalidate>
         <div class="pin-boxes" id="pin-boxes" role="group" aria-label="${count}-digit access PIN">
@@ -835,10 +818,10 @@ export default {
       if (res.status !== 404) {
         return res;
       }
-      // SPA fallback for extensionless GET routes
+      // SPA fallback for extensionless GET routes (fetch "/" directly to avoid 307 /index.html -> / redirect)
       const hasExt = /\.[a-z0-9]{1,8}$/i.test(url.pathname);
       if (request.method === "GET" && !hasExt) {
-        const indexReq = new Request(new URL("/index.html", url.origin), request);
+        const indexReq = new Request(new URL("/", url.origin), request);
         return env.ASSETS.fetch(indexReq);
       }
       return res;
